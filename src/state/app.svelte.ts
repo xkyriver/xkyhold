@@ -164,7 +164,7 @@ export function explain(err: unknown): string {
     case 'missing':
       return t('This backup is no longer in your Google Drive. It may have been deleted there.')
     case 'read-only':
-      return t('This backup was made by XkyHold-lx on Linux. You can restore from it here, but not add to it.')
+      return t('This backup was made by the app for Windows or Linux (XkyHold-wd or XkyHold-lx). You can restore from it here, but not add to it.')
     case 'refused':
       return t('Google Drive refused the request. Your Drive may be full.')
     case 'network':

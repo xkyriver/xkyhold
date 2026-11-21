@@ -78,7 +78,7 @@
 
     {#if app.readOnly}
       <p class="small muted">
-        {t('This backup was made by XkyHold-lx on Linux. You can restore from it here; new backups to it are made by XkyHold-lx.')}
+        {t('This backup was made by the app for Windows or Linux (XkyHold-wd or XkyHold-lx). You can restore from it here; new backups to it are made by that app.')}
       </p>
     {:else if caps.folderAccess}
       <div>

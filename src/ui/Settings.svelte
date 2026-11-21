@@ -81,7 +81,7 @@
   <h2>{t('Password')}</h2>
   {#if !changing}
     {#if app.readOnly}
-      <p class="small muted">{t('The password of this backup is changed in XkyHold-lx.')}</p>
+      <p class="small muted">{t('The password of this backup is changed in the app that made it, XkyHold-wd or XkyHold-lx.')}</p>
     {:else}
       <div><button class="btn" onclick={() => ((changing = true), (message = null))} disabled={!app.connected}>{t('Change password…')}</button></div>
     {/if}

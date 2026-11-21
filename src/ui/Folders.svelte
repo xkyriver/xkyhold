@@ -13,7 +13,7 @@
   import type { ScanResult } from '../fs/scan'
   import { formatBytes } from '../lib/format'
   import { fileCount, t } from '../lib/i18n.svelte'
-  import { isLinuxDesktop, linuxHref } from '../lib/landing'
+  import { isLinuxDesktop, isWindowsDesktop, linuxHref, windowsHref } from '../lib/landing'
   import { app, refreshFolders } from '../state/app.svelte'
   import type { FolderStatus } from '../state/app.svelte'
   import DropZone from './DropZone.svelte'
@@ -297,6 +297,12 @@
   <p class="small muted">
     {t('On Linux, XkyHold-lx saves your whole personal folder, settings and keys included.')}
     <a href={linuxHref()}>XkyHold-lx</a>
+  </p>
+{/if}
+{#if isWindowsDesktop()}
+  <p class="small muted">
+    {t('On Windows, XkyHold-wd saves your whole user folder, AppData included.')}
+    <a href={windowsHref()}>XkyHold-wd</a>
   </p>
 {/if}
 {#if error}<p class="small" style:color="var(--warn)" role="alert">{error}</p>{/if}

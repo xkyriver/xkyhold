@@ -781,25 +781,35 @@ details p {
   padding-top: 12px;
 }
 
-/* The Linux link stays in sight when the navigation folds away. */
+/* The Windows and Linux links stay in sight when the navigation folds away. */
+.nav-windows,
 .nav-linux {
   display: none;
 }
 
-/* Visitors on Linux (landing-os.js): the Linux app comes first. Without
-   the script both ways keep the same weight. */
+/* Visitors on Linux or Windows (landing-os.js): their app comes first and
+   the other ways become secondary. Without the script every way keeps the
+   same weight. */
 .os-linux .btn-linux,
-.os-linux .way-linux {
+.os-linux .way-linux,
+.os-windows .btn-windows,
+.os-windows .way-windows {
   order: -1;
 }
 
-.os-linux .btn-web {
+.os-linux .btn-web,
+.os-linux .btn-windows,
+.os-windows .btn-web,
+.os-windows .btn-linux {
   background: transparent;
   color: var(--text);
   border-color: var(--border);
 }
 
-.os-linux .btn-web:hover {
+.os-linux .btn-web:hover,
+.os-linux .btn-windows:hover,
+.os-windows .btn-web:hover,
+.os-windows .btn-linux:hover {
   background: var(--surface);
 }
 
@@ -838,9 +848,14 @@ details p {
     display: none;
   }
 
+  .nav-windows,
   .nav-linux {
     display: inline-block;
     margin-left: auto;
+  }
+
+  .nav-windows + .nav-linux {
+    margin-left: 0;
   }
 
   .nav-linux + .lang {

@@ -39,8 +39,9 @@ export default defineConfig({
   },
   // The OAuth client only accepts registered origins, so the dev port is fixed.
   server: { port: 5173, strictPort: true },
-  // The landing page in English (/) and Portuguese (/pt/), the Linux app's
-  // page (/linux/, /pt/linux/), and the app itself (/app/).
+  // The landing page in English (/) and Portuguese (/pt/), the Linux and
+  // Windows apps' pages (/linux/, /windows/ and their /pt/ twins), and the
+  // app itself (/app/).
   build: {
     rollupOptions: {
       input: {
@@ -48,6 +49,8 @@ export default defineConfig({
         'landing-pt': 'pt/index.html',
         linux: 'linux/index.html',
         'linux-pt': 'pt/linux/index.html',
+        windows: 'windows/index.html',
+        'windows-pt': 'pt/windows/index.html',
         app: 'app/index.html',
       },
     },

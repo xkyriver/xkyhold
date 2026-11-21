@@ -8,7 +8,7 @@
     <title>XkyHold — Your folders, backed up. Readable only by you.</title>
     <meta
       name="description"
-      content="Free, encrypted backups to your own Google Drive: the folders you choose, from your browser, or your whole personal folder on Linux. Files are encrypted on your computer before they leave it. No account."
+      content="Free, encrypted backups to your own Google Drive: the folders you choose, from your browser, or your whole personal folder on Windows or Linux. Files are encrypted on your computer before they leave it. No account."
     />
     <link rel="canonical" href="https://xkyhold.xkyriver.com/" />
     <link rel="alternate" hreflang="en" href="https://xkyhold.xkyriver.com/" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="XkyHold — Your folders, backed up. Readable only by you." />
     <meta
       property="og:description"
-      content="Free, encrypted backups to your own Google Drive, in your browser or on Linux."
+      content="Free, encrypted backups to your own Google Drive, in your browser, on Windows or on Linux."
     />
     <meta property="og:url" content="https://xkyhold.xkyriver.com/" />
     <meta property="og:image" content="https://xkyhold.xkyriver.com/og.png" />
@@ -40,11 +40,13 @@
       <div class="wrap top-row">
         <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> XkyHold</a>
         <nav class="nav" aria-label="Sections">
+          <a href="/windows/">Windows</a>
           <a href="/linux/">Linux</a>
           <a href="#how">How it works</a>
           <a href="#google">Privacy</a>
           <a href="#faq">FAQ</a>
         </nav>
+        <a class="lang nav-windows" href="/windows/">Windows</a>
         <a class="lang nav-linux" href="/linux/">Linux</a>
         <a class="lang" href="/pt/" hreflang="pt-PT" lang="pt-PT" data-set-lang="pt-PT">PT</a>
         <a class="btn small" href="/app/">Open app</a>
@@ -55,15 +57,16 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-text">
-            <p class="eyebrow">Encrypted backups · In your browser or on Linux</p>
+            <p class="eyebrow">Encrypted backups · In your browser, on Windows or on Linux</p>
             <h1>Your folders, backed up. <span class="accent">Readable only by you.</span></h1>
             <p class="lead">
-              XkyHold copies your folders to your own Google Drive, from your browser or with the app for Linux, which
-              can also save your whole personal folder. Every file is encrypted on your computer before it leaves it,
+              XkyHold copies your folders to your own Google Drive, from your browser or with the apps for Windows and
+              Linux, which can also save your whole personal folder. Every file is encrypted on your computer before it leaves it,
               so Google keeps your backup but cannot read it.
             </p>
             <div class="cta">
               <a class="btn btn-web" href="/app/">Start in your browser</a>
+              <a class="btn btn-windows" href="/windows/">Download for Windows</a>
               <a class="btn btn-linux" href="/linux/">Download for Linux</a>
             </div>
             <p class="fine"><span class="dot" aria-hidden="true"></span> Free. No account.</p>
@@ -116,7 +119,7 @@
         <ul class="wrap strip-row">
           <li>Encrypted before upload</li>
           <li>Your own Google Drive</li>
-          <li>In your browser or on Linux</li>
+          <li>In your browser, on Windows or Linux</li>
           <li>Open source</li>
         </ul>
       </section>
@@ -136,6 +139,19 @@
               </ul>
               <div class="way-actions"><a class="btn" href="/app/">Start in your browser</a></div>
             </article>
+            <article class="way way-windows">
+              <h3>On Windows: XkyHold-wd</h3>
+              <ul>
+                <li>Your whole user folder, with AppData, settings and file attributes</li>
+                <li>Google Drive or a disk</li>
+                <li>A reminder, or automatic backups if you want them</li>
+                <li>Installs for your user, no administrator rights</li>
+              </ul>
+              <div class="way-actions">
+                <a class="btn" href="/windows/">Download for Windows</a>
+                <a href="/windows/">See what it saves</a>
+              </div>
+            </article>
             <article class="way way-linux">
               <h3>On Linux: XkyHold-lx</h3>
               <ul>
@@ -150,7 +166,7 @@
               </div>
             </article>
           </div>
-          <p class="note center">Backups made on Linux can be restored in any browser.</p>
+          <p class="note center">Backups made on Windows or Linux can be restored in any browser, and each app reads the others' backups.</p>
         </div>
       </section>
 
@@ -177,7 +193,7 @@
             <article class="card">
               <svg class="icon" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
               <h3>Reminds you, never decides for you</h3>
-              <p>XkyHold tells you when a backup is due and never starts one unasked. On Linux, you can choose automatic backups.</p>
+              <p>XkyHold tells you when a backup is due and never starts one unasked. On Windows and Linux, you can choose automatic backups.</p>
             </article>
           </div>
         </div>
@@ -204,7 +220,7 @@
               <p>One click. Restore one file or everything, whenever you need it.</p>
             </li>
           </ol>
-          <p class="note"><a href="/linux/#install">On Linux: how to install <span aria-hidden="true">→</span></a></p>
+          <p class="note"><a href="/windows/#install">On Windows: how to install <span aria-hidden="true">→</span></a> · <a href="/linux/#install">On Linux: how to install <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -243,14 +259,14 @@
           <details>
             <summary>Which one should I use?</summary>
             <p>
-              On Linux, <a href="/linux/">XkyHold-lx</a>: it saves your whole personal folder, with settings and keys,
-              and can back up by itself. On any other computer, or one where you cannot install apps, XkyHold in your
+              On Windows, <a href="/windows/">XkyHold-wd</a>, and on Linux, <a href="/linux/">XkyHold-lx</a>: they save
+              your whole personal folder, with settings, and can back up by themselves. On any other computer, or one where you cannot install apps, XkyHold in your
               browser: it saves the folders you choose, with nothing to install.
             </p>
           </details>
           <details>
             <summary>Is it free?</summary>
-            <p>Yes. No ads and no paid features. Your backup uses the space in your Google Drive, or on a disk with XkyHold-lx.</p>
+            <p>Yes. No ads and no paid features. Your backup uses the space in your Google Drive, or on a disk with XkyHold-wd or XkyHold-lx.</p>
           </details>
           <details>
             <summary>Which browsers can I use?</summary>
@@ -271,23 +287,24 @@
             <summary>Does it back up while I am away?</summary>
             <p>
               In your browser, no: a backup runs only while the XkyHold page is open, and only when you start it;
-              XkyHold reminds you when one is due. On Linux, XkyHold-lx can back up by itself, also with the window
-              closed, if you turn on automatic backups.
+              XkyHold reminds you when one is due. On Windows and Linux, XkyHold-wd and XkyHold-lx can back up by
+              themselves, also with the window closed, if you turn on automatic backups.
             </p>
           </details>
           <details>
             <summary>Does it back up my whole computer?</summary>
             <p>
               No. In your browser it backs up the folders you choose, such as documents, pictures or work, without file
-              permissions or shortcuts (symbolic links). XkyHold-lx backs up your whole personal folder, permissions
-              and links included, but not the system or the programs installed.
+              permissions or shortcuts (symbolic links). XkyHold-wd and XkyHold-lx back up your whole personal folder,
+              attributes or permissions and links included, but not the system or the programs installed.
             </p>
           </details>
           <details>
             <summary>Does it save my whole personal folder, with settings and keys?</summary>
             <p>
               Not in your browser: browsers do not let a web page read the settings, keys and other configuration files
-              in your personal folder, and they do not keep file permissions. On Linux,
+              in your personal folder, and they do not keep file permissions. On Windows,
+              <a href="/windows/">XkyHold-wd</a> saves your whole user folder, AppData included; on Linux,
               <a href="/linux/">XkyHold-lx</a> saves your whole personal folder, with settings, keys and permissions.
             </p>
           </details>
@@ -314,6 +331,7 @@
           <p class="section-lead">It takes a couple of minutes to set up.</p>
 <div class="cta center-cta">
               <a class="btn btn-web" href="/app/">Start in your browser</a>
+              <a class="btn btn-windows" href="/windows/">Download for Windows</a>
               <a class="btn btn-linux" href="/linux/">Download for Linux</a>
             </div>
         </div>
@@ -327,6 +345,7 @@
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms of use</a>
           <a href="mailto:privacy@xkyhold.xkyriver.com">Contact</a>
+          <a href="/windows/">For Windows</a>
           <a href="/linux/">For Linux</a>
           <a href="https://github.com/xkyriver/xkyhold">Source code</a>
           <a href="https://xkyriver.com/">More apps by XKYRIVER</a>

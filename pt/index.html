@@ -8,7 +8,7 @@
     <title>XkyHold — As tuas pastas, guardadas. Só tu as consegues ler.</title>
     <meta
       name="description"
-      content="Cópias de segurança gratuitas e encriptadas no teu próprio Google Drive: as pastas que escolheres, no navegador, ou a pasta pessoal inteira no Linux. Os ficheiros são encriptados no teu computador antes de saírem dele. Sem conta."
+      content="Cópias de segurança gratuitas e encriptadas no teu próprio Google Drive: as pastas que escolheres, no navegador, ou a pasta pessoal inteira no Windows ou no Linux. Os ficheiros são encriptados no teu computador antes de saírem dele. Sem conta."
     />
     <link rel="canonical" href="https://xkyhold.xkyriver.com/pt/" />
     <link rel="alternate" hreflang="en" href="https://xkyhold.xkyriver.com/" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="XkyHold — As tuas pastas, guardadas. Só tu as consegues ler." />
     <meta
       property="og:description"
-      content="Cópias de segurança gratuitas e encriptadas no teu próprio Google Drive, no navegador ou no Linux."
+      content="Cópias de segurança gratuitas e encriptadas no teu próprio Google Drive, no navegador, no Windows ou no Linux."
     />
     <meta property="og:url" content="https://xkyhold.xkyriver.com/pt/" />
     <meta property="og:image" content="https://xkyhold.xkyriver.com/og-pt.png" />
@@ -40,11 +40,13 @@
       <div class="wrap top-row">
         <a class="brand" href="/pt/"><img src="/favicon.svg" alt="" width="28" height="28" /> XkyHold</a>
         <nav class="nav" aria-label="Secções">
+          <a href="/pt/windows/">Windows</a>
           <a href="/pt/linux/">Linux</a>
           <a href="#how">Como funciona</a>
           <a href="#google">Privacidade</a>
           <a href="#faq">Perguntas</a>
         </nav>
+        <a class="lang nav-windows" href="/pt/windows/">Windows</a>
         <a class="lang nav-linux" href="/pt/linux/">Linux</a>
         <a class="lang" href="/" hreflang="en" lang="en" data-set-lang="en">EN</a>
         <a class="btn small" href="/app/">Abrir app</a>
@@ -55,15 +57,16 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-text">
-            <p class="eyebrow">Cópias encriptadas · No navegador ou no Linux</p>
+            <p class="eyebrow">Cópias encriptadas · No navegador, no Windows ou no Linux</p>
             <h1>As tuas pastas, guardadas. <span class="accent">Só tu as consegues ler.</span></h1>
             <p class="lead">
-              O XkyHold copia as tuas pastas para o teu próprio Google Drive, a partir do navegador ou com a app para
-              Linux, que também consegue guardar a pasta pessoal inteira. Cada ficheiro é encriptado no teu computador
+              O XkyHold copia as tuas pastas para o teu próprio Google Drive, a partir do navegador ou com as apps para
+              Windows e Linux, que também conseguem guardar a pasta pessoal inteira. Cada ficheiro é encriptado no teu computador
               antes de sair dele, por isso a Google guarda a tua cópia mas não a consegue ler.
             </p>
             <div class="cta">
               <a class="btn btn-web" href="/app/">Começar no navegador</a>
+              <a class="btn btn-windows" href="/pt/windows/">Descarregar para Windows</a>
               <a class="btn btn-linux" href="/pt/linux/">Descarregar para Linux</a>
             </div>
             <p class="fine"><span class="dot" aria-hidden="true"></span> Grátis. Sem conta.</p>
@@ -116,7 +119,7 @@
         <ul class="wrap strip-row">
           <li>Encriptado antes de enviar</li>
           <li>O teu próprio Google Drive</li>
-          <li>No navegador ou no Linux</li>
+          <li>No navegador, no Windows ou no Linux</li>
           <li>Código aberto</li>
         </ul>
       </section>
@@ -136,6 +139,19 @@
               </ul>
               <div class="way-actions"><a class="btn" href="/app/">Começar no navegador</a></div>
             </article>
+            <article class="way way-windows">
+              <h3>No Windows: XkyHold-wd</h3>
+              <ul>
+                <li>A tua pasta de utilizador inteira, com o AppData, definições e atributos dos ficheiros</li>
+                <li>Google Drive ou um disco</li>
+                <li>Um lembrete, ou cópias automáticas se as quiseres</li>
+                <li>Instala-se para o teu utilizador, sem direitos de administrador</li>
+              </ul>
+              <div class="way-actions">
+                <a class="btn" href="/pt/windows/">Descarregar para Windows</a>
+                <a href="/pt/windows/">Ver o que guarda</a>
+              </div>
+            </article>
             <article class="way way-linux">
               <h3>No Linux: XkyHold-lx</h3>
               <ul>
@@ -150,7 +166,7 @@
               </div>
             </article>
           </div>
-          <p class="note center">As cópias feitas no Linux restauram-se em qualquer navegador.</p>
+          <p class="note center">As cópias feitas no Windows ou no Linux restauram-se em qualquer navegador, e cada app lê as cópias das outras.</p>
         </div>
       </section>
 
@@ -177,7 +193,7 @@
             <article class="card">
               <svg class="icon" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
               <h3>Lembra-te, nunca decide por ti</h3>
-              <p>O XkyHold avisa quando está na hora de uma cópia e nunca começa uma sem pedires. No Linux, podes escolher cópias automáticas.</p>
+              <p>O XkyHold avisa quando está na hora de uma cópia e nunca começa uma sem pedires. No Windows e no Linux, podes escolher cópias automáticas.</p>
             </article>
           </div>
         </div>
@@ -204,7 +220,7 @@
               <p>Um clique. Restaura um ficheiro ou tudo, quando precisares.</p>
             </li>
           </ol>
-          <p class="note"><a href="/pt/linux/#install">No Linux: como instalar <span aria-hidden="true">→</span></a></p>
+          <p class="note"><a href="/pt/windows/#install">No Windows: como instalar <span aria-hidden="true">→</span></a> · <a href="/pt/linux/#install">No Linux: como instalar <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -243,14 +259,14 @@
           <details>
             <summary>Qual devo usar?</summary>
             <p>
-              No Linux, o <a href="/pt/linux/">XkyHold-lx</a>: guarda a pasta pessoal inteira, com configurações e
-              chaves, e pode fazer cópias sozinho. Em qualquer outro computador, ou num onde não podes instalar apps, o
+              No Windows, o <a href="/pt/windows/">XkyHold-wd</a>, e no Linux, o <a href="/pt/linux/">XkyHold-lx</a>:
+              guardam a pasta pessoal inteira, com as configurações, e podem fazer cópias sozinhos. Em qualquer outro computador, ou num onde não podes instalar apps, o
               XkyHold no navegador: guarda as pastas que escolheres, sem nada para instalar.
             </p>
           </details>
           <details>
             <summary>É grátis?</summary>
-            <p>Sim. Sem anúncios nem funcionalidades pagas. A tua cópia usa o espaço do teu Google Drive, ou de um disco com o XkyHold-lx.</p>
+            <p>Sim. Sem anúncios nem funcionalidades pagas. A tua cópia usa o espaço do teu Google Drive, ou de um disco com o XkyHold-wd ou o XkyHold-lx.</p>
           </details>
           <details>
             <summary>Que navegadores posso usar?</summary>
@@ -272,25 +288,27 @@
             <summary>Faz cópias enquanto não estou?</summary>
             <p>
               No navegador, não: uma cópia só corre enquanto a página do XkyHold está aberta, e só quando a começas; o
-              XkyHold lembra-te quando está na hora. No Linux, o XkyHold-lx pode fazer cópias sozinho, mesmo com a
-              janela fechada, se ligares as cópias automáticas.
+              XkyHold lembra-te quando está na hora. No Windows e no Linux, o XkyHold-wd e o XkyHold-lx podem fazer
+              cópias sozinhos, mesmo com a janela fechada, se ligares as cópias automáticas.
             </p>
           </details>
           <details>
             <summary>Guarda o computador inteiro?</summary>
             <p>
               Não. No navegador guarda as pastas que escolheres, como documentos, fotografias ou trabalho, sem as
-              permissões dos ficheiros nem atalhos (ligações simbólicas). O XkyHold-lx guarda a tua pasta pessoal
-              inteira, com permissões e ligações, mas não o sistema nem os programas instalados.
+              permissões dos ficheiros nem atalhos (ligações simbólicas). O XkyHold-wd e o XkyHold-lx guardam a tua
+              pasta pessoal inteira, com atributos ou permissões e ligações, mas não o sistema nem os programas
+              instalados.
             </p>
           </details>
           <details>
             <summary>Guarda a pasta pessoal inteira, com configurações e chaves?</summary>
             <p>
               No navegador, não: os navegadores não deixam uma página web ler as configurações, chaves e outros
-              ficheiros de configuração da tua pasta pessoal, nem guardam as permissões dos ficheiros. No Linux, o
-              <a href="/pt/linux/">XkyHold-lx</a> guarda a tua pasta pessoal inteira, com configurações, chaves e
-              permissões.
+              ficheiros de configuração da tua pasta pessoal, nem guardam as permissões dos ficheiros. No Windows, o
+              <a href="/pt/windows/">XkyHold-wd</a> guarda a tua pasta de utilizador inteira, incluindo o AppData; no
+              Linux, o <a href="/pt/linux/">XkyHold-lx</a> guarda a tua pasta pessoal inteira, com configurações, chaves
+              e permissões.
             </p>
           </details>
           <details>
@@ -316,6 +334,7 @@
           <p class="section-lead">Fica pronto em poucos minutos.</p>
 <div class="cta center-cta">
               <a class="btn btn-web" href="/app/">Começar no navegador</a>
+              <a class="btn btn-windows" href="/pt/windows/">Descarregar para Windows</a>
               <a class="btn btn-linux" href="/pt/linux/">Descarregar para Linux</a>
             </div>
         </div>
@@ -329,6 +348,7 @@
           <a href="/privacy.html#pt">Privacidade</a>
           <a href="/terms.html#pt">Termos de utilização</a>
           <a href="mailto:privacy@xkyhold.xkyriver.com">Contacto</a>
+          <a href="/pt/windows/">Para Windows</a>
           <a href="/pt/linux/">Para Linux</a>
           <a href="https://github.com/xkyriver/xkyhold">Código-fonte</a>
           <a href="https://xkyriver.com/pt/">Mais apps da XKYRIVER</a>

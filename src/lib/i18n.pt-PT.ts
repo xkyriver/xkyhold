@@ -269,18 +269,19 @@ export const ptPT: Record<string, string> = {
   'Source code': 'Código-fonte',
   'Yes, remove': 'Sim, remover',
 
-  // Backups made by XkyHold-lx (format 2)
-  'This backup was made by XkyHold-lx on Linux. You can restore from it here, but not add to it.': 'Esta cópia de segurança foi feita pelo XkyHold-lx no Linux. Podes restaurar a partir dela aqui, mas não acrescentar nada.',
+  // Backups made by XkyHold-lx or XkyHold-wd (format 2)
+  'This backup was made by the app for Windows or Linux (XkyHold-wd or XkyHold-lx). You can restore from it here, but not add to it.': 'Esta cópia de segurança foi feita pela app para Windows ou Linux (XkyHold-wd ou XkyHold-lx). Podes restaurar a partir dela aqui, mas não acrescentar nada.',
   '{n} symbolic links were not restored: a browser cannot create them. Download as .zip to keep them.': '{n} ligações simbólicas não foram restauradas: um navegador não as consegue criar. Transfere em .zip para as manter.',
   '{n} symbolic links are in the .zip as links.': '{n} ligações simbólicas estão no .zip como ligações.',
   '{n} items of a kind this version does not know were not restored.': '{n} itens de um tipo que esta versão não conhece não foram restaurados.',
   '{n} items got a changed name, because their names look the same here.': '{n} itens ficaram com outro nome, porque os nomes aparecem iguais aqui.',
-  'This backup was made by XkyHold-lx on Linux. You can restore from it here; new backups to it are made by XkyHold-lx.': 'Esta cópia de segurança foi feita pelo XkyHold-lx no Linux. Podes restaurar a partir dela aqui; as cópias novas são feitas pelo XkyHold-lx.',
+  'This backup was made by the app for Windows or Linux (XkyHold-wd or XkyHold-lx). You can restore from it here; new backups to it are made by that app.': 'Esta cópia de segurança foi feita pela app para Windows ou Linux (XkyHold-wd ou XkyHold-lx). Podes restaurar a partir dela aqui; as cópias novas são feitas por essa app.',
   'another disk, not in the backup': 'outro disco, fora da cópia',
   'link': 'ligação',
-  'The password of this backup is changed in XkyHold-lx.': 'A palavra-passe desta cópia muda-se no XkyHold-lx.',
+  'The password of this backup is changed in the app that made it, XkyHold-wd or XkyHold-lx.': 'A palavra-passe desta cópia muda-se na app que a fez, o XkyHold-wd ou o XkyHold-lx.',
   'There is a new version of XkyHold.': 'Há uma versão nova do XkyHold.',
   'You can update when this finishes.': 'Podes atualizar quando isto terminar.',
   'Update': 'Atualizar',
   'On Linux, XkyHold-lx saves your whole personal folder, settings and keys included.': 'No Linux, o XkyHold-lx guarda a pasta pessoal inteira, incluindo configurações e chaves.',
+  'On Windows, XkyHold-wd saves your whole user folder, AppData included.': 'No Windows, o XkyHold-wd guarda a pasta de utilizador inteira, incluindo o AppData.',
 }
