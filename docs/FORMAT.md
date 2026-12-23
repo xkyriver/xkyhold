@@ -329,6 +329,11 @@ One per completed backup. Before compression and encryption:
 }
 ```
 
+- `device` tells apart the computers that share a repository; retention
+  (10.3) relies on it. A browser cannot read the computer's name, so
+  XkyHold web writes the repository's name and a random tag kept in that
+  browser: `Laptop (3f9a01c2)`. Older snapshots hold the repository's name
+  alone, the same in every browser.
 - `roots` holds one entry per folder the user chose. Only the folder's own
   name is known to the browser, never its full path.
 - A root can also be a folder the user created in XkyHold to group chosen

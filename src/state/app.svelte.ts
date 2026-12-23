@@ -18,6 +18,7 @@ import { DEFAULT_KEEP_MONTHS, DEFAULT_REMINDER_DAYS } from '../lib/reminder'
 import { markReturning } from '../lib/returning'
 import { backupRoots } from './roots'
 import { clearStore, settings } from './db'
+import { deviceName } from './device'
 
 export type View = 'home' | 'restore' | 'settings'
 export type JobKind = 'backup' | 'restore' | 'check'
@@ -408,7 +409,8 @@ export async function backupNow(): Promise<void> {
   }
   const roots = backupRoots(app.folders.map((f) => f.folder))
   await runJob('backup', async (job) => {
-    const done = await engine.call('backup', { roots, device: app.repoName, keepMonths: app.keepMonths }, job)
+    const device = await deviceName(settings, app.repoName)
+    const done = await engine.call('backup', { roots, device, keepMonths: app.keepMonths }, job)
     const { snapshot } = done
     setSnapshots(done.snapshots)
     app.notice = [
