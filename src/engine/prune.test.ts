@@ -71,6 +71,28 @@ describe('expired', () => {
     expect(expired(all, 3, new Date('2030-01-01T00:00:00Z')).map((s) => s.id)).toEqual(['a', 'b'])
     expect(expired([all[0]], 3, new Date('2030-01-01T00:00:00Z'))).toEqual([])
   })
+
+  it('keeps the newest snapshot of each computer and home folder', () => {
+    const of = (id: string, time: string, device: string, more: Partial<Snapshot> = {}) => ({ id, time, device, ...more }) as Snapshot
+    const home = (path: string) => ({ home: { path, user: 'u', uid: 1000, gid: 1000 } })
+    const shared = [
+      // Format 1: only the device tells them apart.
+      of('idle-1', '2026-01-01T10:00:00Z', 'idle'),
+      of('idle-2', '2026-01-02T10:00:00Z', 'idle'),
+      // Two people on one Linux computer.
+      of('ana-1', '2026-01-03T10:00:00Z', 'linux', home('/home/ana')),
+      of('ana-2', '2026-01-04T10:00:00Z', 'linux', home('/home/ana')),
+      of('rui-1', '2026-01-05T10:00:00Z', 'linux', home('/home/rui')),
+      // Two people on one Windows computer.
+      of('eva-1', '2026-01-06T10:00:00Z', 'windows', { origin: { path: 'C:\\Users\\eva' } }),
+      of('eva-2', '2026-01-07T10:00:00Z', 'windows', { origin: { path: 'C:\\Users\\eva' } }),
+      of('gil-1', '2026-01-08T10:00:00Z', 'windows', { origin: { path: 'C:\\Users\\gil' } }),
+      of('busy-1', '2026-11-10T10:00:00Z', 'busy'),
+    ]
+    const ids = ['idle-1', 'ana-1', 'eva-1']
+    expect(expired(shared, 3, now).map((s) => s.id)).toEqual(ids)
+    expect(expired([...shared].reverse(), 3, now).map((s) => s.id)).toEqual(ids)
+  })
 })
 
 describe('forget and prune', () => {
@@ -92,6 +114,25 @@ describe('forget and prune', () => {
       expect(await restored(r, h.second)).toEqual(h.secondView)
       expect(await restored(r, h.third)).toEqual(h.thirdView)
     }
+  })
+
+  it('keeps the only backup of a computer that has been off, in a shared repository', async () => {
+    const files = tree
+    const backupOf = (device: string, dir: FakeDir, when: string) =>
+      backup(repo, [{ name: dir.name, handle: dir }], { device, chunkSize: CHUNK, now: at(when) })
+    const idle = await backupOf('idle', new FakeDir('Photos', [new FakeFile('only-here.bin', noise(9000, 7))]), '2026-01-10T10:00:00Z')
+    const idleView = await restored(repo, idle)
+    const old = await backupOf('busy', files, '2026-02-10T10:00:00Z')
+    files.children = files.children.filter((c) => c.name !== 'old.bin')
+    const latest = await backupOf('busy', files, '2026-11-10T10:00:00Z')
+
+    const { removed } = await forget(repo, await repo.listSnapshots(), 6, new Date('2026-11-12T12:00:00Z'))
+    expect(removed.map((s) => s.id)).toEqual([old.id])
+    expect((await prune(repo)).packsRemoved).toBeGreaterThan(0)
+
+    const fresh = await reopen()
+    expect((await fresh.listSnapshots()).map((s) => s.id)).toEqual([idle.id, latest.id])
+    expect(await restored(fresh, idle)).toEqual(idleView)
   })
 
   it('never deletes: everything it removes is in the trash', async () => {

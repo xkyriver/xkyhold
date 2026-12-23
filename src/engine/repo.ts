@@ -70,6 +70,8 @@ export interface Snapshot {
   device: string
   /** Format 2: the home folder the backup came from. */
   home?: { path: string; user: string; uid: number; gid: number }
+  /** Format 2, written on Windows instead of `home`: the folder the backup came from. */
+  origin?: { path: string }
   roots: { name: string; tree: string; source?: { kind: string; path: string } }[]
   stats: { files: number; bytes: number; skipped: number }
   parent: string | null

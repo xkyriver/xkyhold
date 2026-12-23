@@ -10,13 +10,25 @@ import { FormatError } from './crypto'
 import { knownEntry } from './repo'
 import type { Repository, Snapshot } from './repo'
 
-/** Snapshots older than `keepMonths`, oldest first. Never the newest one. */
+/**
+ * The computer and home folder a snapshot is of: each has its own line of
+ * backups. Format 1 snapshots have no path, so only the device counts.
+ */
+const originOf = (s: Snapshot): string => JSON.stringify([s.device, s.home?.path ?? s.origin?.path ?? ''])
+
+/**
+ * Snapshots older than `keepMonths`, oldest first. Never the newest one of
+ * each computer and home folder: a repository may be shared, and a computer
+ * that was off for long must not lose its only backups.
+ */
 export function expired(snapshots: Snapshot[], keepMonths: number, now: Date): Snapshot[] {
-  if (keepMonths <= 0 || snapshots.length <= 1) return []
+  if (keepMonths <= 0) return []
   const cutoff = new Date(now)
   cutoff.setMonth(cutoff.getMonth() - keepMonths)
   const sorted = [...snapshots].sort((a, b) => a.time.localeCompare(b.time))
-  return sorted.slice(0, -1).filter((s) => Date.parse(s.time) < cutoff.getTime())
+  // Sorted by time, so the last one seen of each origin is its newest.
+  const newest = new Map(sorted.map((s) => [originOf(s), s.id]))
+  return sorted.filter((s) => newest.get(originOf(s)) !== s.id && Date.parse(s.time) < cutoff.getTime())
 }
 
 /** Trashes expired snapshots. Returns the ones kept and the ones removed. */
