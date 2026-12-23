@@ -382,7 +382,10 @@ unverified data.
 ### 10.3 Retention and prune
 
 Retention ("keep at least N months") moves snapshots older than the window
-to the trash, always keeping the most recent one.
+to the trash, always keeping the most recent one **of each computer and
+home folder** (`device` together with `home.path` or `origin.path`). A
+repository may be shared: a computer that has been off for longer than the
+window must not lose its only backups because another one kept backing up.
 
 Prune then reclaims space:
 
