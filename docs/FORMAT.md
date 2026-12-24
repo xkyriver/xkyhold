@@ -449,10 +449,14 @@ small plaintext JSON object with a random name in `locks/`:
   confirm every pack named in the index exists. No downloads.
 - **Full check**: additionally download and verify every blob.
 - **Rebuild index**: read every pack header and write a fresh index. This
-  is the recovery path if index files are lost.
+  is the recovery path if index files are lost or damaged. An index file or
+  snapshot that does not decrypt does not stop the others from being used,
+  but nothing is pruned until it is repaired: its packs may still be needed.
+  A snapshot that stays unreadable is moved to the trash by repair.
 - **Repair**: a blob the index names is never uploaded again, so a backup
   alone does not replace lost data. With the exclusive lock (10.4), confirm
-  each missing or damaged pack again (one listing is not proof), write
+  each missing or damaged pack again (one listing is not proof), write the
+  blobs of a damaged pack that still decrypt into a new pack, write
   one index without them (a blob another pack also holds stays, at that
   place), trash the other index files, then trash the
   damaged packs. The next backup uploads again whatever still exists on
