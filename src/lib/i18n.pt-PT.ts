@@ -71,6 +71,8 @@ export const ptPT: Record<string, string> = {
   'Looking for your backups…': 'À procura das tuas cópias de segurança…',
   'Try again': 'Tentar novamente',
   'Connect to a backup you already have, or start a new one.': 'Liga-te a uma cópia que já tens, ou começa uma nova.',
+  'Connect to a backup you already have. To start a new one, open XkyHold in Chrome or Edge on a computer.':
+    'Liga-te a uma cópia que já tens. Para começar uma nova, abre o XkyHold no Chrome ou no Edge num computador.',
   'Start a new backup': 'Começar uma cópia nova',
   'There is no backup in this Google account yet.': 'Ainda não há nenhuma cópia de segurança nesta conta Google.',
   'To make one, open XkyHold in Chrome or Edge on a computer. Then you can restore from it here.':

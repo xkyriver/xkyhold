@@ -184,7 +184,11 @@
       {#if error}<button class="btn" onclick={loadBackups} disabled={busy}>{t('Try again')}</button>{/if}
     {:else}
       {#if existing.length > 0}
-        <p class="muted">{t('Connect to a backup you already have, or start a new one.')}</p>
+        <p class="muted">
+          {canCreate
+            ? t('Connect to a backup you already have, or start a new one.')
+            : t('Connect to a backup you already have. To start a new one, open XkyHold in Chrome or Edge on a computer.')}
+        </p>
         <div class="stack tight" role="radiogroup">
           {#each existing as backupName}
             <label class="option"><input type="radio" bind:group={choice} value={backupName} /> {backupName}</label>
