@@ -107,7 +107,7 @@
             <button class="pick grow" onclick={() => open(s)}>
               <strong>{formatWhen(s.time)}</strong>
               <span class="small muted">
-                {fileCount(s.stats.files)} · {formatBytes(s.stats.bytes)}
+                {fileCount(s.stats.files)} · {formatBytes(s.stats.bytes)}{#if app.damage[s.id] === 'lost'}&nbsp;· {t('incomplete')}{/if}
               </span>
             </button>
             <button class="link small" onclick={() => checkSnapshot(s)} disabled={!!app.job}>{t('Check')}</button>

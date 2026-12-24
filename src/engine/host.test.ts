@@ -4,6 +4,7 @@ import { utf8 } from './bytes'
 import { EngineClient } from './client'
 import { EngineError } from './errors'
 import { createHost } from './host'
+import { Lock } from './lock'
 import type { Request, Response } from './host'
 import type { TreeDir, TreeEntry } from './repo'
 import { fromBase64 } from './bytes'
@@ -218,6 +219,59 @@ describe('engine over messages', () => {
     const later = await client.call('backup', { roots: roots(files), device: 'laptop', keepMonths: 0 })
     expect(later.removed).toBe(0)
     expect(later.snapshots).toHaveLength(2)
+  })
+
+  /** A first backup with big.bin, then one without it: two dates in Drive. */
+  async function twoBackups() {
+    const { client, destinations } = page
+    await client.call('create', { repoName: 'laptop', password: 'correct horse' })
+    const files = tree()
+    const run = (more = {}) => client.call('backup', { roots: roots(files), device: 'laptop', keepMonths: 0, ...more })
+    const first = await run()
+    files.children = files.children.filter((c) => c.name !== 'big.bin')
+    page.clock.now = new Date('2026-11-13T10:00:00Z')
+    const second = await run()
+    page.clock.now = new Date('2026-11-14T10:00:00Z')
+    return { client, dest: destinations.get('laptop')!, first: first.snapshot, second: second.snapshot, run }
+  }
+
+  it('sends lost data again before a backup, without a check, and says which older backup stays incomplete', async () => {
+    const { client, dest, first, second, run } = await twoBackups()
+    for (const name of dest.names('packs')) await dest.trash('packs', name)
+
+    const done = await run()
+    expect(done.repaired).toBeGreaterThan(0)
+    expect(done.incomplete).toEqual([first.id]) // big.bin is nowhere any more
+    expect(dest.names('locks')).toEqual([])
+    // The new backup restores, and so does the one that shared its files.
+    const intact = { files: 2, bytes: 3011 }
+    expect(await client.call('check', { entries: asDirs(done.snapshot) })).toMatchObject(intact)
+    expect(await client.call('check', { entries: asDirs(second) })).toMatchObject(intact)
+    await expect(client.call('check', { entries: asDirs(first) })).rejects.toMatchObject({ kind: 'damaged' })
+
+    // Nothing left to repair; a failed check still gets its answer.
+    expect(await run()).toMatchObject({ repaired: 0, incomplete: undefined })
+    expect(await run({ checkFailed: true })).toMatchObject({ repaired: 0, incomplete: [first.id] })
+  })
+
+  it('does not remove old backups right after a repair', async () => {
+    const { dest, run } = await twoBackups()
+    await dest.trash('packs', dest.names('packs')[0])
+    page.clock.now = new Date('2027-11-14T10:00:00Z')
+    expect(await run({ keepMonths: 3 })).toMatchObject({ removed: 0 })
+    expect((await run({ keepMonths: 3 })).removed).toBeGreaterThan(0)
+  })
+
+  it('makes no backup with holes when the repair has to give way to another device', async () => {
+    const { dest, run } = await twoBackups()
+    await dest.trash('packs', dest.names('packs')[0])
+    const other = await Lock.acquire(dest, 'backup', 'desktop')
+    const snapshots = dest.names('snapshots').length
+    await expect(run()).rejects.toMatchObject({ kind: 'busy' })
+    expect(dest.names('snapshots')).toHaveLength(snapshots)
+    await other.release()
+    expect(dest.names('locks')).toEqual([])
+    expect((await run()).repaired).toBe(1)
   })
 
   it('still reports a good backup when tidying up cannot run', async () => {

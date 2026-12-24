@@ -227,6 +227,26 @@ export const ptPT: Record<string, string> = {
   'Time for a backup': 'Está na altura de fazer uma cópia',
   'Removing old backups…': 'A remover cópias antigas…',
   'Your new backup is already safe.': 'A nova cópia já está segura.',
+  'Repairing your backup…': 'A reparar a tua cópia de segurança…',
+  'Some of its data is missing or damaged in Google Drive. XkyHold sends again everything this computer still has.':
+    'Alguns dos dados estão em falta ou danificados no Google Drive. O XkyHold envia outra vez tudo o que este computador ainda tem.',
+  'Checking your older backups…': 'A verificar as cópias mais antigas…',
+  'Your backup needs repair': 'A tua cópia de segurança precisa de reparação',
+  'A check found missing or damaged data in Google Drive. Make a new backup now: it sends again everything this computer still has.':
+    'Uma verificação encontrou dados em falta ou danificados no Google Drive. Faz agora uma cópia nova: envia outra vez tudo o que este computador ainda tem.',
+  'Part of this backup is damaged or missing in Google Drive. Make a new backup now: it sends again everything this computer still has.':
+    'Parte desta cópia de segurança está danificada ou em falta no Google Drive. Faz agora uma cópia nova: envia outra vez tudo o que este computador ainda tem.',
+  'This older backup is incomplete: some of its data was lost from Google Drive, and this computer no longer has it.':
+    'Esta cópia mais antiga está incompleta: perderam-se alguns dos seus dados no Google Drive e este computador já não os tem.',
+  'Some data was lost from Google Drive. Your new backup has everything it needs.':
+    'Perderam-se alguns dados no Google Drive. A nova cópia tem tudo o que precisa.',
+  'Check your backups again to make sure that nothing is missing.':
+    'Verifica outra vez as tuas cópias para teres a certeza de que não falta nada.',
+  '1 older backup is incomplete: this computer no longer has some of its files.':
+    '1 cópia mais antiga está incompleta: este computador já não tem alguns dos seus ficheiros.',
+  '{n} older backups are incomplete: this computer no longer has some of their files.':
+    '{n} cópias mais antigas estão incompletas: este computador já não tem alguns dos seus ficheiros.',
+  incomplete: 'incompleta',
   '1 old backup removed.': '1 cópia antiga removida.',
   '{n} old backups removed.': '{n} cópias antigas removidas.',
   'Another device is using this backup right now. Try again in a few minutes.':

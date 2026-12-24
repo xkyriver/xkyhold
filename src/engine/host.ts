@@ -8,6 +8,7 @@ import type { WritableDir } from '../fs/restore-target'
 import type { Destination } from '../storage/destination'
 import { NotFoundError } from '../storage/destination'
 import { backup } from './backup'
+import { findLost, incomplete, repair } from './check'
 import type { Argon2Params, Credential, RepoKeys } from './crypto'
 import { classify, EngineError } from './errors'
 import { Lock } from './lock'
@@ -26,6 +27,10 @@ export interface Progress {
   current: string
   /** Set while old backups are being removed after a backup. */
   cleaning?: boolean
+  /** Set while lost data is being taken out of the index, before a backup. */
+  repairing?: boolean
+  /** Set while older backups are being looked over, after a repair. */
+  checking?: boolean
 }
 
 /** Every call the page can make, with its arguments and its result. */
@@ -40,13 +45,30 @@ export interface EngineApi {
     device: string
     /** Remove backups older than this many months afterwards; 0 keeps all. */
     keepMonths: number
-  }): { snapshot: Snapshot; snapshots: Snapshot[]; sentBytes: number; removed: number; freedBytes: number }
+    /** A check found damage since the last backup: say which backups still have it. */
+    checkFailed?: boolean
+  }): BackupResult
   loadTree(args: { tree: string }): TreeEntry[]
   restore(args: { entries: TreeEntry[]; folder: unknown }): RestoreCounts
   check(args: { entries: TreeEntry[] }): RestoreCounts
   /** Restores into a ZIP archive, for browsers that cannot write to folders. */
   restoreZip(args: { entries: TreeEntry[] }): RestoreCounts & ZipResult
   changePassword(args: { repoName: string; credential: Credential; newPassword: string }): void
+}
+
+export interface BackupResult {
+  snapshot: Snapshot
+  snapshots: Snapshot[]
+  sentBytes: number
+  removed: number
+  freedBytes: number
+  /** Packs found lost before this backup, whose data it sent again if it could. */
+  repaired: number
+  /**
+   * Backups that need data nobody has sent again. Only looked for when
+   * something was found lost or a check failed; undefined when that was not done or failed.
+   */
+  incomplete?: string[]
 }
 
 /** What a restore did, including what a browser could not restore. */
@@ -198,7 +220,7 @@ export function createHost(env: HostEnvironment, post: (message: Response) => vo
       snapshots = []
     },
 
-    async backup({ roots, device, keepMonths }, { signal, progress }) {
+    async backup({ roots, device, keepMonths, checkFailed }, { signal, progress }) {
       const r = opened()
       // Format 2 is XkyHold-lx's: restore only (FORMAT-v2.md, section 8).
       if (r.format !== 1) throw new EngineError('read-only')
@@ -207,11 +229,33 @@ export function createHost(env: HostEnvironment, post: (message: Response) => vo
       let snapshot: Snapshot
       let last = { files: 0, bytes: 0, current: '' }
 
-      const lock = await Lock.acquire(r.dest, 'backup', device)
+      let repaired = 0
+      let suspect = !!checkFailed
+      let lock = await Lock.acquire(r.dest, 'backup', device)
       try {
         // Another device may have backed up or tidied since we last looked.
         await r.refreshIndex()
-        snapshots = await r.listSnapshots()
+        // Data the index names is never sent again, so what is gone from
+        // Drive has to be found first. It is one listing of the packs.
+        const [listed, lost] = await Promise.all([r.listSnapshots(), findLost(r)])
+        snapshots = listed
+        if (lost.missing.length + lost.damaged.length > 0) {
+          suspect = true
+          progress({ ...last, repairing: true })
+          // Repairing needs the repository to itself. If it fails, so does
+          // the backup: going on would report a backup with holes as good.
+          await lock.release()
+          const alone = await Lock.acquire(r.dest, 'prune', device)
+          try {
+            repaired = await repair(r, lost, signal)
+          } finally {
+            await alone.release()
+          }
+          lock = await Lock.acquire(r.dest, 'backup', device)
+          await r.refreshIndex()
+          snapshots = await r.listSnapshots()
+          progress(last)
+        }
         snapshot = await backup(r, roots, {
           device,
           parent: snapshots.at(-1) ?? null,
@@ -225,11 +269,24 @@ export function createHost(env: HostEnvironment, post: (message: Response) => vo
       }
       const sentBytes = r.uploadedBytes - before
 
+      // Which older backups could not be completed. The new one is safe.
+      let holes: string[] | undefined
+      if (suspect) {
+        progress({ ...last, current: '', checking: true })
+        try {
+          holes = await incomplete(r, snapshots, signal)
+        } catch (err) {
+          console.warn('Looking over older backups did not finish', err)
+        }
+      }
+
       // Tidying up is best effort: the backup above is already safe, so a
       // failure here must not turn a good backup into an error.
       let removed = 0
       let freedBytes = 0
-      if (expired(snapshots, keepMonths, now()).length > 0) {
+      // Not right after a repair: what it took out of the index would be
+      // cleared away at once.
+      if (repaired === 0 && expired(snapshots, keepMonths, now()).length > 0) {
         progress({ ...last, current: '', cleaning: true })
         try {
           const pruning = await Lock.acquire(r.dest, 'prune', device)
@@ -245,7 +302,7 @@ export function createHost(env: HostEnvironment, post: (message: Response) => vo
           console.warn('Tidying up old backups was skipped', err)
         }
       }
-      return { snapshot, snapshots, sentBytes, removed, freedBytes }
+      return { snapshot, snapshots, sentBytes, removed, freedBytes, repaired, incomplete: holes }
     },
 
     loadTree: ({ tree }) => opened().loadTree(tree),

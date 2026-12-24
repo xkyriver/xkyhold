@@ -2,12 +2,14 @@
   import { formatBytes } from '../lib/format'
   import { fileCount, formatWhen, t } from '../lib/i18n.svelte'
   import { reminder } from '../lib/reminder'
+  import { needsRepair } from '../state/damage'
   import { allowFolders, app, backupNow, canBackUp, caps, retryOpen, signIn, stopJob } from '../state/app.svelte'
 
   const last = $derived(app.lastBackup)
   const blocked = $derived(app.folders.filter((f) => f.permission !== 'granted').length)
   const working = $derived(app.job?.kind === 'backup')
   const overdue = $derived(!!last && reminder(last.time, app.remindDays).due)
+  const damaged = $derived(canBackUp() && needsRepair(app.damage))
 </script>
 
 {#if !app.connected && !last}
@@ -30,10 +32,10 @@
 {/if}
 
 <section class="card center stack">
-  <div class="mark" class:ok={!!last && !working && !overdue} class:due={overdue && !working} class:busy={working} aria-hidden="true">
+  <div class="mark" class:ok={!!last && !working && !overdue && !damaged} class:due={(overdue || damaged) && !working} class:busy={working} aria-hidden="true">
     {#if working}
       <span class="spinner"></span>
-    {:else if overdue}
+    {:else if overdue || damaged}
       !
     {:else if last}
       ✓
@@ -42,7 +44,14 @@
     {/if}
   </div>
 
-  {#if working && app.job?.cleaning}
+  {#if working && app.job?.repairing}
+    <h1>{t('Repairing your backup…')}</h1>
+    <p class="small muted">{t('Some of its data is missing or damaged in Google Drive. XkyHold sends again everything this computer still has.')}</p>
+    <div><button class="btn" onclick={stopJob}>{t('Stop')}</button></div>
+  {:else if working && app.job?.checking}
+    <h1>{t('Checking your older backups…')}</h1>
+    <p class="small muted">{t('Your new backup is already safe.')}</p>
+  {:else if working && app.job?.cleaning}
     <h1>{t('Removing old backups…')}</h1>
     <p class="small muted">{t('Your new backup is already safe.')}</p>
   {:else if working && app.job}
@@ -56,6 +65,9 @@
   {:else}
     {#if app.opening}
       <h1>{t('Opening your backup…')}</h1>
+    {:else if last && damaged}
+      <h1>{t('Your backup needs repair')}</h1>
+      <p class="muted">{t('A check found missing or damaged data in Google Drive. Make a new backup now: it sends again everything this computer still has.')}</p>
     {:else if last && overdue}
       <h1>{t('Time for a backup')}</h1>
       <p class="muted">

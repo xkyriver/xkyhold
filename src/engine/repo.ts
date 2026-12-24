@@ -197,7 +197,8 @@ export class Repository {
     await this.loadIndex()
   }
 
-  async loadIndex(): Promise<void> {
+  /** Reads every index file, leaving out the packs in `without`. */
+  async loadIndex(without?: Set<string>): Promise<void> {
     const names = (await this.dest.list('index', true)).map((o) => o.name)
     const files = await Promise.all(
       names.map(async (name) => {
@@ -209,6 +210,7 @@ export class Repository {
     this.indexNames = new Set(names)
     for (const file of files) {
       for (const pack of file.packs) {
+        if (without?.has(pack.id)) continue
         for (const blob of pack.blobs) this.index.set(blob.id, { ...blob, pack: pack.id })
       }
     }
@@ -252,6 +254,21 @@ export class Repository {
   /** Forgets every blob that still lives in one of these packs. */
   dropPacks(names: Set<string>): void {
     for (const [id, located] of this.index) if (names.has(located.pack)) this.index.delete(id)
+  }
+
+  /**
+   * Takes lost packs out of the stored index. It is read again without them,
+   * instead of dropping them from memory, because a blob may also be in
+   * another pack that is still there.
+   */
+  async forgetPacks(names: Set<string>, signal?: AbortSignal): Promise<void> {
+    await this.loadIndex(names)
+    try {
+      await this.consolidateIndex(signal)
+    } catch (err) {
+      this.indexNames.clear() // the stored index still names them: read it again next time
+      throw err
+    }
   }
 
   /**

@@ -17,6 +17,8 @@ import { t } from '../lib/i18n.svelte'
 import { DEFAULT_KEEP_MONTHS, DEFAULT_REMINDER_DAYS } from '../lib/reminder'
 import { markReturning } from '../lib/returning'
 import { backupRoots } from './roots'
+import { afterBackup, afterCheck, needsRepair } from './damage'
+import type { Damage } from './damage'
 import { clearStore, settings } from './db'
 import { deviceName } from './device'
 
@@ -30,6 +32,10 @@ export interface Job {
   current: string
   /** Old backups are being removed after a backup. */
   cleaning?: boolean
+  /** Lost data is being taken care of before a backup. */
+  repairing?: boolean
+  /** Older backups are being looked over after a repair. */
+  checking?: boolean
 }
 
 /** What is known about the latest backup without asking Google Drive. */
@@ -83,6 +89,8 @@ export const app = $state({
   snapshots: [] as Snapshot[],
   /** The latest backup as last seen on this device; known before connecting. */
   lastBackup: null as LastBackup | null,
+  /** Backups a check found damaged; the next backup repairs what it can. */
+  damage: {} as Damage,
   folders: [] as FolderStatus[],
   job: null as Job | null,
   /** Remind to back up after this many days; 0 never reminds. */
@@ -127,6 +135,11 @@ function setSnapshots(snapshots: Snapshot[]): void {
   const last = snapshots.at(-1)
   app.lastBackup = last ? { time: last.time, ...last.stats } : null
   void settings.set('lastBackup', $state.snapshot(app.lastBackup)).catch(console.error)
+}
+
+async function setDamage(damage: Damage): Promise<void> {
+  app.damage = damage
+  await settings.set('damage', damage).catch(console.error)
 }
 
 /** Gives the engine the current Google token, or tells it there is none. */
@@ -262,6 +275,7 @@ export async function start(): Promise<void> {
     }
     markReturning(!!saved)
     app.lastBackup = (await settings.get<LastBackup>('lastBackup')) ?? null
+    app.damage = (await settings.get<Damage>('damage')) ?? {}
     const prefs = await settings.get<Preferences>('preferences')
     if (prefs) {
       app.remindDays = prefs.remindDays
@@ -351,6 +365,7 @@ export async function forgetBackup(): Promise<void> {
   await engine.call('close', undefined)
   await settings.delete('setup')
   await settings.delete('lastBackup')
+  await settings.delete('damage')
   markReturning(false)
   keys = null
   Object.assign(app, {
@@ -360,6 +375,7 @@ export async function forgetBackup(): Promise<void> {
     loaded: false,
     snapshots: [],
     lastBackup: null,
+    damage: {},
     readOnly: false,
     missing: false,
     notice: null,
@@ -410,9 +426,20 @@ export async function backupNow(): Promise<void> {
   const roots = backupRoots(app.folders.map((f) => f.folder))
   await runJob('backup', async (job) => {
     const device = await deviceName(settings, app.repoName)
-    const done = await engine.call('backup', { roots, device, keepMonths: app.keepMonths }, job)
+    const checkFailed = needsRepair(app.damage)
+    const onProgress = (p: Progress) => {
+      // Remembered until a backup finishes: if this one is stopped after the
+      // repair, the next still has to say which older backups are incomplete.
+      const latest = app.snapshots.at(-1)
+      if (p.repairing && latest) void setDamage(afterCheck($state.snapshot(app.damage) as Damage, latest.id, false))
+      job.onProgress(p)
+    }
+    const done = await engine.call('backup', { roots, device, keepMonths: app.keepMonths, checkFailed }, { ...job, onProgress })
     const { snapshot } = done
     setSnapshots(done.snapshots)
+    const damage = $state.snapshot(app.damage) as Damage
+    await setDamage(afterBackup(damage, done.snapshots.map((s) => s.id), done.incomplete))
+    const holes = done.incomplete?.length ?? 0
     app.notice = [
       snapshot.stats.files === 1
         ? t('Backup complete: 1 file, {sent} sent to Google Drive.', { sent: formatBytes(done.sentBytes) })
@@ -421,6 +448,16 @@ export async function backupNow(): Promise<void> {
             sent: formatBytes(done.sentBytes),
           }),
       snapshot.stats.skipped ? t('{n} could not be read.', { n: snapshot.stats.skipped }) : '',
+      done.repaired
+        ? t('Some data was lost from Google Drive. Your new backup has everything it needs.')
+        : checkFailed && done.incomplete && !holes
+          ? t('Check your backups again to make sure that nothing is missing.')
+          : '',
+      holes === 1
+        ? t('1 older backup is incomplete: this computer no longer has some of its files.')
+        : holes
+          ? t('{n} older backups are incomplete: this computer no longer has some of their files.', { n: holes })
+          : '',
       done.removed === 1
         ? t('1 old backup removed.')
         : done.removed
@@ -517,7 +554,20 @@ export async function restoreAsZip(entries: TreeEntry[]): Promise<void> {
 export async function checkSnapshot(snapshot: Snapshot): Promise<void> {
   const entries: TreeEntry[] = snapshot.roots.map((r) => ({ name: r.name, type: 'dir', subtree: r.tree }))
   await runJob('check', async (job) => {
-    const done = await engine.call('check', { entries }, job)
+    let done: RestoreCounts
+    try {
+      done = await engine.call('check', { entries }, job)
+    } catch (err) {
+      if (!(err instanceof EngineError && err.kind === 'damaged') || !canBackUp()) throw err
+      console.error(err)
+      await setDamage(afterCheck($state.snapshot(app.damage) as Damage, snapshot.id, false))
+      app.error =
+        app.damage[snapshot.id] === 'lost'
+          ? t('This older backup is incomplete: some of its data was lost from Google Drive, and this computer no longer has it.')
+          : t('Part of this backup is damaged or missing in Google Drive. Make a new backup now: it sends again everything this computer still has.')
+      return
+    }
+    await setDamage(afterCheck($state.snapshot(app.damage) as Damage, snapshot.id, true))
     const size = formatBytes(done.bytes)
     app.notice =
       done.files === 1
@@ -564,6 +614,7 @@ export async function forgetDevice(): Promise<void> {
     loaded: false,
     snapshots: [],
     lastBackup: null,
+    damage: {},
     folders: [],
     remindDays: DEFAULT_REMINDER_DAYS,
     keepMonths: DEFAULT_KEEP_MONTHS,
