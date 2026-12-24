@@ -104,6 +104,14 @@ export class Drive {
     return res.json()
   }
 
+  /** Is this file there and out of the trash? Unlike a listing, this answer does not lag. */
+  async exists(token: string, id: string): Promise<boolean> {
+    const res = await this.fetch(`${API}/files/${id}?fields=trashed`, { headers: this.headers(token) })
+    if (res.status === 404) return false
+    if (!res.ok) await fail(res)
+    return !(await res.json()).trashed
+  }
+
   async trashFile(token: string, id: string): Promise<void> {
     const res = await this.fetch(`${API}/files/${id}`, {
       method: 'PATCH',

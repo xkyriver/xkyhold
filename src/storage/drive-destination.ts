@@ -32,6 +32,8 @@ export class DriveDestination implements Destination {
    * a second ago or still show one just trashed. Without this, a lock could
    * not be released (it is not "there") and a released one would still
    * look taken, which made tidying up old backups give way to itself.
+   * A written file that a listing misses is asked about by id: it may be
+   * lag, or someone may have removed it in Drive.
    */
   private readonly written = new Map<Dir, Map<string, DriveFile>>()
   private readonly trashed = new Map<Dir, Set<string>>()
@@ -131,7 +133,12 @@ export class DriveDestination implements Destination {
         // Drive allows duplicate names; any one will do (see FORMAT.md, 3).
         const gone = this.trashed.get(dir)
         for (const file of files) if (file.mimeType !== DRIVE_FOLDER_MIME && !gone?.has(file.name)) map.set(file.name, file)
-        for (const [name, file] of this.written.get(dir) ?? []) if (!map.has(name)) map.set(name, file)
+        const written = this.written.get(dir)
+        for (const [name, file] of [...(written ?? [])]) {
+          if (map.has(name) || (await this.retry(async () => this.drive.exists(await this.token(), file.id)))) continue
+          if (written!.get(name) === file) written!.delete(name)
+        }
+        for (const [name, file] of written ?? []) if (!map.has(name)) map.set(name, file)
         return map
       })()
       this.listings.set(dir, listing)

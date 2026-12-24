@@ -80,6 +80,7 @@ function fakeDrive() {
       if (!range) return new Response(node.data as Uint8Array<ArrayBuffer>)
       return new Response(node.data.slice(Number(range[1]), Number(range[2]) + 1), { status: 206 })
     }
+    if (method === 'GET' && nodes.has(id)) return Response.json({ ...describeNode(nodes.get(id)!), trashed: nodes.get(id)!.trashed })
     return new Response(null, { status: 404 })
   })
   return { drive, nodes, log, create, failNext, unlisted, stillListed }
@@ -200,6 +201,23 @@ describe('DriveDestination', () => {
     // Another device's file shows up as usual.
     fake.create('theirs', node('locks').id, 'application/octet-stream', utf8('x'))
     expect((await dest.list('locks', true)).map((o) => o.name)).toEqual(['theirs'])
+  })
+
+  it('notices when someone else removes a file it wrote', async () => {
+    const fake = fakeDrive()
+    const dest = (await DriveDestination.forName(fake.drive, token, 'repo', true))!
+    const node = (name: string) => [...fake.nodes.values()].find((n) => n.name === name)!
+    for (const name of ['kept', 'trashed', 'deleted']) await dest.put('packs', name, utf8(name))
+
+    // Moved to the trash in Drive's own page, and deleted for good.
+    node('trashed').trashed = true
+    fake.nodes.delete(node('deleted').id)
+    expect((await dest.list('packs', true)).map((o) => o.name)).toEqual(['kept'])
+    await expect(dest.get('packs', 'trashed')).rejects.toThrow(NotFoundError)
+
+    // So it can be sent again.
+    await dest.put('packs', 'trashed', utf8('trashed'))
+    expect((await dest.list('packs', true)).map((o) => o.name).sort()).toEqual(['kept', 'trashed'])
   })
 
   it('lists repositories, ignoring loose files and folders without a config', async () => {
