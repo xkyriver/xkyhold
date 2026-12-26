@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AuthError } from '../auth/google'
 import { EngineError } from '../engine/errors'
-import { clearProblems, compose, details, mailto, noteProblem, problemKind, SUPPORT } from './report'
+import { clearProblems, compose, details, gmail, mailto, noteProblem, problemKind, SUPPORT } from './report'
 
 const context = {
   version: '1.2.0',
@@ -51,6 +51,15 @@ describe('the email', () => {
     expect(url.searchParams.get('subject')).toBe('XkyHold 1.2.0: a & b')
     expect(url.searchParams.get('body')).toBe('Não abre?\r\n\r\n---\r\nx: 1\r\ny: 2')
     expect([...url.searchParams.keys()]).toEqual(['subject', 'body'])
+  })
+
+  it('opens in Gmail with the same address, subject and text', () => {
+    const url = new URL(gmail('a & b', 'Não abre?\nx: 1')!)
+    expect(url.origin + url.pathname).toBe('https://mail.google.com/mail/')
+    expect(url.searchParams.get('to')).toBe(SUPPORT)
+    expect(url.searchParams.get('su')).toBe('a & b')
+    expect(url.searchParams.get('body')).toBe('Não abre?\nx: 1')
+    expect(gmail('s', 'é'.repeat(4000))).toBeNull()
   })
 
   it('leaves the details out when asked', () => {

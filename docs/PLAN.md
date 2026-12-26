@@ -322,5 +322,7 @@ A pedido do proprietário, por publicar (versão 1.2.0). "Reportar um problema",
 
 - Endereço próprio, `support@xkyhold.xkyriver.com`, por decisão do proprietário; `privacy@` fica só para privacidade e termos. Regra criada a 26/12/2026 no Email Routing do Cloudflare, com o mesmo destino da de `privacy@`.
 - Detalhes técnicos à vista e opcionais: versão, navegador, idioma, e tipo e hora dos últimos erros (só em memória). Nunca o texto dos erros, que pode ter nomes de ficheiros.
-- Um endereço `mailto:` com mais de 1900 caracteres não abre em todos os programas: nesse caso o relatório é copiado e cola-se no email.
+- O botão principal abre uma mensagem nova no Gmail (quem usa o XkyHold tem conta Google); "Outro programa de email" usa o do sistema. Mudou no teste do proprietário: no PC dele, os links de email abriam o HEY, sem o texto.
+- O proprietário confirmou a 26/12/2026 que um email para `support@` chega.
+- Um endereço `mailto:` com mais de 1900 caracteres não abre em todos os programas, e o Gmail recusa endereços muito longos (limite usado: 6000): nesses casos o relatório é copiado e cola-se no email.
 - A página de privacidade explica o relatório e indica os dois endereços.

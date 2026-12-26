@@ -1,6 +1,6 @@
 <script lang="ts">
   import { i18n, t } from '../lib/i18n.svelte'
-  import { compose, details, mailto, SUPPORT } from '../lib/report'
+  import { compose, details, gmail, mailto, SUPPORT } from '../lib/report'
   import { app, caps } from '../state/app.svelte'
 
   let { close }: { close: () => void } = $props()
@@ -34,23 +34,24 @@
     }
   }
 
-  async function email() {
+  async function email(address: typeof gmail) {
     said = ''
-    let url = mailto(subject, body)
+    let url = address(subject, body)
     if (!url) {
-      // Too long for the mail program to receive: it is pasted instead.
+      // Too long to be handed over: it is pasted instead.
       if (!(await copy())) return
       said = t('The report is long, so it was copied. Paste it into the email.')
-      url = mailto(subject, t('(Paste the report here.)'))!
+      url = address(subject, t('(Paste the report here.)'))!
     }
-    location.href = url
+    if (address === gmail) window.open(url, '_blank', 'noopener')
+    else location.href = url
   }
 </script>
 
 <dialog bind:this={dialog} onclose={close} aria-labelledby="report-title">
   <div class="stack">
     <h2 id="report-title">{t('Report a problem')}</h2>
-    <p class="small muted">{t('The report goes by email, from your own address, so we can answer you. Nothing is sent until you send it.')}</p>
+    <p class="small muted">{t('The report goes by email, from your own address, so we can answer you. We get nothing until you send it.')}</p>
     <div>
       <label for="report-message">{t('What happened, and what were you doing?')}</label>
       <textarea id="report-message" rows="5" maxlength="4000" bind:value={message}></textarea>
@@ -65,12 +66,15 @@
         </details>
       {/if}
     </div>
-    <p class="small muted">{t('If your email does not open, copy the report and send it to {address}.', { address: SUPPORT })}</p>
+    <p class="small muted">
+      {t('If neither opens, send the report to {address} yourself.', { address: SUPPORT })}
+      <button class="link" onclick={copy} disabled={!message.trim()}>{t('Copy report')}</button>
+    </p>
     {#if said}<div class="banner info" role="status"><span>{said}</span></div>{/if}
     <div class="row end">
       <button class="btn" onclick={() => dialog?.close()}>{t('Close')}</button>
-      <button class="btn" onclick={copy} disabled={!message.trim()}>{t('Copy report')}</button>
-      <button class="btn primary" onclick={email} disabled={!message.trim()}>{t('Open in email')}</button>
+      <button class="btn" onclick={() => email(mailto)} disabled={!message.trim()}>{t('Other email app')}</button>
+      <button class="btn primary" onclick={() => email(gmail)} disabled={!message.trim()}>{t('Open in Gmail')}</button>
     </div>
   </div>
 </dialog>
@@ -107,6 +111,10 @@
   summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  .link {
+    font-size: inherit;
   }
 
   .check {
