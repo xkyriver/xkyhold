@@ -311,6 +311,7 @@ export const ptPT: Record<string, string> = {
   // The Google account at the top, and moving to another one
   'Google account': 'Conta Google',
   'Signed in': 'Sessão iniciada',
+  'Sign in': 'Iniciar sessão',
   'Not signed in': 'Sem sessão iniciada',
   'Change account…': 'Mudar de conta…',
   'Change Google account': 'Mudar de conta Google',

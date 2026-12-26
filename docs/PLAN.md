@@ -334,3 +334,7 @@ A pedido do proprietário; publicado no mesmo dia na versão 1.2.1 (`9b5bf22`). 
 - Saiu o "Contacto": o endereço é o de "Reportar um problema". Saiu "Atualizado": o rodapé só fala de versões quando há uma nova, com o botão.
 - O idioma passou do rodapé para as Definições. Antes de haver uma cópia não há Definições: vale o idioma do navegador ou o escolhido antes.
 - A página de privacidade e as páginas do Windows dizem que a XkyHold-wd procura versões novas a partir da 1.0.7. A 1.0.7 saiu no mesmo dia, antes da web.
+
+## 20. Conta no topo mais discreta (26/12/2026)
+
+A pedido do proprietário, como na XkyMD; por publicar. Um círculo com a inicial do endereço em vez do endereço inteiro, que passa a estar no painel e no Início, por baixo do botão. Sem sessão, o círculo fica cinzento, com "Iniciar sessão". Usa a inicial do endereço porque a app não pede o nome à Google.

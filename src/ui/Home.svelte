@@ -99,6 +99,7 @@
     {:else}
       <p class="small muted">{t('This browser can restore files. To make backups, open XkyHold in Chrome or Edge on a computer.')}</p>
     {/if}
+    {#if app.account}<p class="small muted place">Google Drive · {app.repoName} · {app.account}</p>{/if}
   {/if}
 </section>
 
@@ -111,6 +112,10 @@
 {/if}
 
 <style>
+  .place {
+    overflow-wrap: anywhere;
+  }
+
   .mark {
     width: 64px;
     height: 64px;

@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Which Google account the backup is in, on every screen, with the way to
+  // The Google account the backup is in, on every screen, as a letter; its
+  // address is one click away, with the way to
   // sign out or move to another one.
   import { t } from '../lib/i18n.svelte'
   import { app, disconnect, signIn } from '../state/app.svelte'
@@ -10,6 +11,8 @@
   let box = $state<HTMLElement>()
   let button = $state<HTMLElement>()
   const label = $derived(app.account ?? (app.connected ? t('Google account') : t('Not signed in')))
+  /** Google Drive gives the address only, so the letter is the address's. */
+  const initial = $derived((app.account ?? 'G').charAt(0).toUpperCase())
   const working = $derived(!!app.job || app.opening)
 
   function run(action: () => unknown) {
@@ -27,10 +30,9 @@
 <svelte:window {onkeydown} onpointerdown={(e) => !box?.contains(e.target as Node) && (open = false)} />
 
 <div class="box" bind:this={box}>
-  <button class="who" bind:this={button} aria-expanded={open} aria-label={`${t('Google account')}: ${label}`} title={label} onclick={() => (open = !open)}>
-    <span class="dot" class:on={app.connected} aria-hidden="true"></span>
-    <span class="email">{label}</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6" /></svg>
+  <button class="who" class:out={!app.connected} bind:this={button} aria-expanded={open} aria-label={`${t('Google account')}: ${label}${app.connected ? '' : ` · ${t('Sign in')}`}`} title={label} onclick={() => (open = !open)}>
+    <span class="avatar" aria-hidden="true">{initial}</span>
+    {#if !app.connected}<span>{t('Sign in')}</span>{/if}
   </button>
   {#if open}
     <div class="panel">
@@ -67,48 +69,49 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    max-width: 240px;
-    padding: 6px 12px;
+    padding: 0;
     font: inherit;
     font-size: 0.875rem;
     color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
+    white-space: nowrap;
+    background: none;
+    border: 0;
     border-radius: 999px;
     cursor: pointer;
   }
 
-  .who:hover,
-  .who[aria-expanded='true'] {
+  /* Signed out is a problem to see: the words come back. */
+  .who.out {
+    padding: 3px 12px 3px 3px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 50%;
+  }
+
+  .out .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.875rem;
+    color: var(--muted);
     background: var(--surface-2);
   }
 
-  .dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--border);
-  }
-
-  .dot.on {
-    background: var(--ok);
-  }
-
-  .email {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  svg {
-    flex: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .who:hover .avatar,
+  .who[aria-expanded='true'] .avatar {
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .panel {
