@@ -410,6 +410,7 @@ export async function connectBackup(repoName: string, credential: Credential): P
 async function openBackup(): Promise<void> {
   if (!keys || app.opening || app.loaded) return
   app.opening = true
+  app.missing = false
   app.error = null
   try {
     const opened = await engine.call('open', { repoName: app.repoName, keys })
@@ -418,8 +419,10 @@ async function openBackup(): Promise<void> {
     app.loaded = true
   } catch (err) {
     noteSession(err)
+    // Not a message to dismiss: every screen says it until another is chosen.
     app.missing = err instanceof EngineError && err.kind === 'missing'
-    app.error = explain(err)
+    const message = explain(err)
+    if (!app.missing) app.error = message
   } finally {
     app.opening = false
   }

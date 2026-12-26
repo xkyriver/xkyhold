@@ -5,6 +5,7 @@
   import { fileCount, formatWhen, t } from '../lib/i18n.svelte'
   import {
     app,
+    retryOpen,
     caps,
     checkSnapshot,
     explain,
@@ -15,6 +16,7 @@
     signIn,
     stopJob,
   } from '../state/app.svelte'
+  import MissingBackup from './MissingBackup.svelte'
 
   interface Level {
     name: string
@@ -86,12 +88,16 @@
     <p class="small muted current">{app.job.current || ' '}</p>
     <div><button class="btn" onclick={stopJob}>{t('Stop')}</button></div>
   </section>
+{:else if app.missing}
+  <MissingBackup />
 {:else if !app.loaded}
   <section class="card stack">
     <h1>{t('Restore')}</h1>
-    <p class="muted">{app.opening ? t('Opening your backup…') : t('Connect to Google Drive to back up or restore.')}</p>
+    <p class="muted">{app.opening ? t('Opening your backup…') : app.connected ? t('Your backup could not be opened.') : t('Connect to Google Drive to back up or restore.')}</p>
     {#if !app.opening && !app.connected}
       <div><button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button></div>
+    {:else if !app.opening}
+      <div><button class="btn primary" onclick={retryOpen}>{t('Try again')}</button></div>
     {/if}
   </section>
 {:else if !snapshot}

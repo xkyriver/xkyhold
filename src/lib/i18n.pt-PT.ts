@@ -279,6 +279,11 @@ export const ptPT: Record<string, string> = {
   Cancel: 'Cancelar',
   'Sign in again': 'Entrar de novo',
   'Choose another backup': 'Escolher outra cópia',
+  'Your backup was not found': 'A tua cópia não foi encontrada',
+  '“{name}” is no longer in your Google Drive. It may have been deleted there.':
+    '“{name}” já não está no teu Google Drive. Pode ter sido apagada lá.',
+  'If it is in the Drive trash, restore it there and look again. Your folders and settings stay as they are.':
+    'Se estiver no lixo do Drive, restaura-a lá e procura de novo. As tuas pastas e definições ficam como estão.',
   'This backup is no longer in your Google Drive. It may have been deleted there.':
     'Esta cópia de segurança já não está no teu Google Drive. Pode ter sido apagada lá.',
   'Your password was changed.': 'A palavra-passe foi alterada.',

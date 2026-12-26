@@ -338,3 +338,11 @@ A pedido do proprietário; publicado no mesmo dia na versão 1.2.1 (`9b5bf22`). 
 ## 20. Conta no topo mais discreta (26/12/2026)
 
 A pedido do proprietário, como na XkyMD; publicado a 27/12/2026 na versão 1.2.2 (`5bc3705`). Um círculo com a inicial do endereço em vez do endereço inteiro, que passa a estar no painel e no Início, por baixo do botão. Sem sessão, o círculo fica cinzento, com "Iniciar sessão". Usa a inicial do endereço porque a app não pede o nome à Google.
+
+## 21. Cópia que já não está no Drive (27/12/2026)
+
+Encontrado pelo proprietário na 1.2.2; corrigido, por publicar. Com sessão iniciada e a cópia apagada do Drive, fechar o aviso deixava o Início e o Restaurar a pedir uma ligação que já existia (e o Início dizia "Os teus ficheiros estão seguros" se houvesse uma cópia anterior).
+
+- `src/ui/MissingBackup.svelte`, no Início e no Restaurar: "A tua cópia não foi encontrada", com "Escolher outra cópia" e "Procurar de novo". Nas Definições é um aviso que não se fecha. O lembrete de cópia cala-se.
+- Outros erros ao abrir (rede): o Restaurar diz que não conseguiu abrir, com "Tentar novamente".
+- Visto no navegador com um Google inventado. Na lx e na wd o caso é mais leve ("Tentar novamente" está sempre no Início); por melhorar, se o proprietário quiser: o Início diz "Ainda sem cópia de segurança" e o Restaurar não tem botão.

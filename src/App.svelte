@@ -50,7 +50,7 @@
   // Home already says it, with its own button.
   const remind = $derived(
     // Before connecting, only what this device remembers is known.
-    canBackUp() && (app.loaded || !!app.lastBackup) && !app.job && !app.opening && due.due && !app.reminderDismissed && app.view !== 'home',
+    canBackUp() && !app.missing && (app.loaded || !!app.lastBackup) && !app.job && !app.opening && due.due && !app.reminderDismissed && app.view !== 'home',
   )
 
   function backUpFromReminder() {
@@ -106,12 +106,17 @@
     {:else if inWizard}
       <Wizard bind:this={wizard} done={finishWizard} {switching} />
     {:else}
+      {#if app.missing && app.view === 'settings'}
+        <!-- Home and Restore say it themselves. -->
+        <div class="banner warn" role="alert">
+          <span>{t('This backup is no longer in your Google Drive. It may have been deleted there.')}</span>
+          <button class="btn" onclick={forgetBackup}>{t('Choose another backup')}</button>
+        </div>
+      {/if}
       {#if app.error}
         <div class="banner warn" role="alert">
           <span>{app.error}</span>
-          {#if app.missing}
-            <button class="btn" onclick={forgetBackup}>{t('Choose another backup')}</button>
-          {:else if app.configured && !app.connected}
+          {#if app.configured && !app.connected}
             <button class="btn" onclick={signIn}>{t('Sign in again')}</button>
           {:else}
             <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
