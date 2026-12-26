@@ -329,7 +329,7 @@ A pedido do proprietário, publicado no mesmo dia na versão 1.2.0 (`d5e7ba3`). 
 
 ## 19. Rodapé igual nas três apps (26/12/2026)
 
-A pedido do proprietário; por publicar. Nome, versão e crédito, "Reportar um problema", "Privacidade", "Termos" e "Código-fonte", como na XkyHold-lx e na XkyHold-wd.
+A pedido do proprietário; na versão 1.2.1, por publicar. Nome, versão e crédito, "Reportar um problema", "Privacidade", "Termos" e "Código-fonte", como na XkyHold-lx e na XkyHold-wd.
 
 - Saiu o "Contacto": o endereço é o de "Reportar um problema". Saiu "Atualizado": o rodapé só fala de versões quando há uma nova, com o botão.
 - O idioma passou do rodapé para as Definições. Antes de haver uma cópia não há Definições: vale o idioma do navegador ou o escolhido antes.
