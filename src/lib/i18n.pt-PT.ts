@@ -287,7 +287,6 @@ export const ptPT: Record<string, string> = {
     'Remove as definições do XkyHold deste navegador. A cópia de segurança continua no Google Drive, e podes voltar a ligar-te a ela com a palavra-passe.',
   'Remove from this browser…': 'Remover deste navegador…',
   Terms: 'Termos',
-  Contact: 'Contacto',
   'Source code': 'Código-fonte',
   'Yes, remove': 'Sim, remover',
 
@@ -308,7 +307,6 @@ export const ptPT: Record<string, string> = {
   'On Windows, XkyHold-wd saves your whole user folder, AppData included.': 'No Windows, o XkyHold-wd guarda a pasta de utilizador inteira, incluindo o AppData.',
   'There is a new version of XkyHold: {version}.': 'Há uma versão nova do XkyHold: {version}.',
   'Update to {version}': 'Atualizar para a {version}',
-  'Up to date': 'Atualizado',
 
   // The Google account at the top, and moving to another one
   'Google account': 'Conta Google',

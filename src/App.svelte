@@ -1,9 +1,7 @@
 <script lang="ts">
-  import { i18n, LANGUAGES, setLanguage, t } from './lib/i18n.svelte'
-  import type { Lang } from './lib/i18n.svelte'
+  import { i18n, t } from './lib/i18n.svelte'
   import { landingHref } from './lib/landing'
   import { reminder } from './lib/reminder'
-  import { SUPPORT } from './lib/report'
   import { app, backupNow, canBackUp, caps, forgetBackup, signIn, start } from './state/app.svelte'
   import type { View } from './state/app.svelte'
   import { notNow, reloadForUpdate, startUpdateChecks, update } from './state/update.svelte'
@@ -156,25 +154,15 @@
 
   <footer class="footer">
     <span>
-      XkyHold v{__APP_VERSION__}
+      XkyHold v{__APP_VERSION__} <span class="credit">by xkyriver on xion</span>
       {#if update.newer}
-        · <button class="link" onclick={reloadForUpdate} disabled={!!app.job}>{update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}</button>
-      {:else if update.checked}
-        · {t('Up to date')}
+        · <button class="link update" onclick={reloadForUpdate} disabled={!!app.job}>{update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}</button>
       {/if}
     </span>
-    <a href="/privacy.html">{t('Privacy')}</a>
-    <a href="/terms.html">{t('Terms')}</a>
-    <a href="mailto:{SUPPORT}">{t('Contact')}</a>
     <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
+    <a href="/privacy.html{i18n.lang === 'pt-PT' ? '#pt' : ''}">{t('Privacy')}</a>
+    <a href="/terms.html{i18n.lang === 'pt-PT' ? '#pt' : ''}">{t('Terms')}</a>
     <a href="https://github.com/xkyriver/xkyhold">{t('Source code')}</a>
-    <select
-      aria-label={t('Language')}
-      value={i18n.lang}
-      onchange={(e) => setLanguage(e.currentTarget.value as Lang)}
-    >
-      {#each LANGUAGES as language}<option value={language.id}>{language.name}</option>{/each}
-    </select>
   </footer>
 </div>
 

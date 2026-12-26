@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t } from '../lib/i18n.svelte'
+  import { i18n, LANGUAGES, setLanguage, t } from '../lib/i18n.svelte'
+  import type { Lang } from '../lib/i18n.svelte'
   import { KEEP_CHOICES, REMINDER_CHOICES } from '../lib/reminder'
   import { app, canBackUp, caps, changePassword, disconnect, explain, forgetDevice, savePreferences, signIn } from '../state/app.svelte'
   import Folders from './Folders.svelte'
@@ -116,6 +117,15 @@
   {#if message}
     <div class="banner {message.ok ? 'ok' : 'warn'}" role="status"><span>{message.text}</span></div>
   {/if}
+</section>
+
+<section class="card stack">
+  <h2 id="lang">{t('Language')}</h2>
+  <div>
+    <select aria-labelledby="lang" value={i18n.lang} onchange={(e) => setLanguage(e.currentTarget.value as Lang)}>
+      {#each LANGUAGES as language}<option value={language.id}>{language.name}</option>{/each}
+    </select>
+  </div>
 </section>
 
 <section class="card stack">

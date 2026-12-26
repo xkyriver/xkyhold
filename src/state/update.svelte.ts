@@ -21,13 +21,10 @@ export const update = $state({
   version: null as string | null,
   /** A newer build is deployed, set aside or not: the footer says so. */
   newer: false,
-  /** The last look got an answer: without a newer build, this one is up to date. */
-  checked: false,
 })
 
 async function check() {
   const deployed = await fetchDeployed()
-  update.checked = deployed !== null
   if (!deployed) return
   update.newer = updateWaiting(__APP_BUILD__, deployed, null)
   if (update.newer) {
