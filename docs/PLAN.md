@@ -318,7 +318,7 @@ Critérios da secção 1 do `LAUNCH.md`: 1 (segunda conta, sem avisos) e 2 (nome
 
 ## 18. Reportar um problema (26/12/2026)
 
-A pedido do proprietário, por publicar (versão 1.2.0). "Reportar um problema", nas Definições, no rodapé e junto dos erros, prepara um email que é a pessoa a enviar (`src/lib/report.ts`, `src/ui/Report.svelte`). Não há servidor nem dados guardados: o modelo do XkyNext (Supabase, com conta) não serve, porque o XkyHold não tem contas.
+A pedido do proprietário, publicado no mesmo dia na versão 1.2.0 (`d5e7ba3`). "Reportar um problema", nas Definições, no rodapé e junto dos erros, prepara um email que é a pessoa a enviar (`src/lib/report.ts`, `src/ui/Report.svelte`). Não há servidor nem dados guardados: o modelo do XkyNext (Supabase, com conta) não serve, porque o XkyHold não tem contas.
 
 - Endereço próprio, `support@xkyhold.xkyriver.com`, por decisão do proprietário; `privacy@` fica só para privacidade e termos. Regra criada a 26/12/2026 no Email Routing do Cloudflare, com o mesmo destino da de `privacy@`.
 - Detalhes técnicos à vista e opcionais: versão, navegador, idioma, e tipo e hora dos últimos erros (só em memória). Nunca o texto dos erros, que pode ter nomes de ficheiros.
