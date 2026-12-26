@@ -315,3 +315,12 @@ Critérios da secção 1 do `LAUNCH.md`: 1 (segunda conta, sem avisos) e 2 (nome
 - Entrar outra vez com uma conta que não é a da cópia diz isso mesmo, em vez de "Esta cópia de segurança já não está no teu Google Drive".
 - **Versão 1.1.0.** O número estava em 1.0.0 desde 12/11/2026, com todas as correções entretanto publicadas. A partir de agora sobe em cada deploy: `npm run deploy` começa por `scripts/check-version.mjs`, que recusa um número que não seja maior do que o do site. O rodapé diz "Atualizado" ou "Atualizar para a x.y.z", e a faixa diz qual é a versão nova.
 - **Visto** no browser com um Google inventado (duas contas): criar, copiar, mudar, cancelar, voltar com palavra-passe errada e certa, conta errada, aviso de versão, largura de telemóvel. **Testado pelo proprietário a 26/12/2026** no Chrome (`localhost:5173`), com o Google a sério e duas contas: criar, cancelar, mudar e voltar correram bem.
+
+## 18. Reportar um problema (26/12/2026)
+
+A pedido do proprietário, por publicar (versão 1.2.0). "Reportar um problema", nas Definições, no rodapé e junto dos erros, prepara um email que é a pessoa a enviar (`src/lib/report.ts`, `src/ui/Report.svelte`). Não há servidor nem dados guardados: o modelo do XkyNext (Supabase, com conta) não serve, porque o XkyHold não tem contas.
+
+- Endereço próprio, `support@xkyhold.xkyriver.com`, por decisão do proprietário; `privacy@` fica só para privacidade e termos. Regra criada a 26/12/2026 no Email Routing do Cloudflare, com o mesmo destino da de `privacy@`.
+- Detalhes técnicos à vista e opcionais: versão, navegador, idioma, e tipo e hora dos últimos erros (só em memória). Nunca o texto dos erros, que pode ter nomes de ficheiros.
+- Um endereço `mailto:` com mais de 1900 caracteres não abre em todos os programas: nesse caso o relatório é copiado e cola-se no email.
+- A página de privacidade explica o relatório e indica os dois endereços.

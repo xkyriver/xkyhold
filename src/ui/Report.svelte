@@ -1,0 +1,130 @@
+<script lang="ts">
+  import { i18n, t } from '../lib/i18n.svelte'
+  import { compose, details, mailto, SUPPORT } from '../lib/report'
+  import { app, caps } from '../state/app.svelte'
+
+  let { close }: { close: () => void } = $props()
+
+  const subject = `XkyHold ${__APP_VERSION__}: ${t('problem')}`
+  const technical = details({
+    version: __APP_VERSION__,
+    userAgent: navigator.userAgent,
+    language: i18n.lang,
+    mode: caps.mode,
+    backup: !app.configured ? 'none' : app.readOnly ? 'app' : 'browser',
+    connected: app.connected,
+  })
+
+  let dialog = $state<HTMLDialogElement>()
+  let message = $state('')
+  let include = $state(true)
+  let said = $state('')
+  const body = $derived(compose(message, include ? technical : null))
+
+  $effect(() => dialog?.showModal())
+
+  async function copy(): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(body)
+      said = t('Report copied.')
+      return true
+    } catch {
+      said = t('The report could not be copied. Select the text and copy it yourself.')
+      return false
+    }
+  }
+
+  async function email() {
+    said = ''
+    let url = mailto(subject, body)
+    if (!url) {
+      // Too long for the mail program to receive: it is pasted instead.
+      if (!(await copy())) return
+      said = t('The report is long, so it was copied. Paste it into the email.')
+      url = mailto(subject, t('(Paste the report here.)'))!
+    }
+    location.href = url
+  }
+</script>
+
+<dialog bind:this={dialog} onclose={close} aria-labelledby="report-title">
+  <div class="stack">
+    <h2 id="report-title">{t('Report a problem')}</h2>
+    <p class="small muted">{t('The report goes by email, from your own address, so we can answer you. Nothing is sent until you send it.')}</p>
+    <div>
+      <label for="report-message">{t('What happened, and what were you doing?')}</label>
+      <textarea id="report-message" rows="5" maxlength="4000" bind:value={message}></textarea>
+    </div>
+    <div>
+      <label class="check"><input type="checkbox" bind:checked={include} /> {t('Include technical details')}</label>
+      <p class="small muted">{t('They help find the cause. They never have names of files or folders, your account, your password or your keys.')}</p>
+      {#if include}
+        <details class="small">
+          <summary>{t('See the technical details')}</summary>
+          <pre>{technical}</pre>
+        </details>
+      {/if}
+    </div>
+    <p class="small muted">{t('If your email does not open, copy the report and send it to {address}.', { address: SUPPORT })}</p>
+    {#if said}<div class="banner info" role="status"><span>{said}</span></div>{/if}
+    <div class="row end">
+      <button class="btn" onclick={() => dialog?.close()}>{t('Close')}</button>
+      <button class="btn" onclick={copy} disabled={!message.trim()}>{t('Copy report')}</button>
+      <button class="btn primary" onclick={email} disabled={!message.trim()}>{t('Open in email')}</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 24px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 45%);
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    resize: vertical;
+  }
+
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  pre {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+  }
+</style>

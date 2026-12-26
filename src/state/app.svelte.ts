@@ -12,6 +12,7 @@ import { checkPermission, listFolders, pickRestoreFolder, requestPermission } fr
 import type { SavedFolder } from '../fs/folders'
 import type { PermissionState } from '../fs/handles'
 import { detectCapabilities } from '../lib/capabilities'
+import { noteProblem } from '../lib/report'
 import { pretendOffset, setClockOffset } from '../lib/clock'
 import { formatBytes } from '../lib/format'
 import { t } from '../lib/i18n.svelte'
@@ -102,6 +103,8 @@ export const app = $state({
   reminderDismissed: false,
   notice: null as string | null,
   error: null as string | null,
+  /** "Report a problem" is open. */
+  reporting: false,
   /**
    * The backup was made by XkyHold-lx (format 2): XkyHold restores from it
    * but does not back up into it or remove old backups
@@ -162,6 +165,7 @@ const sessionExpired = (err: unknown) => err instanceof AuthError || (err instan
 /** A sentence for the user. The raw error goes to the console. */
 export function explain(err: unknown): string {
   console.error(err)
+  noteProblem(err)
   if (err instanceof AuthError) return t('Your Google session expired. Sign in again to continue: nothing already sent is lost.')
   if (!(err instanceof EngineError)) return t('Something went wrong. Please try again.')
   switch (err.kind) {

@@ -119,6 +119,12 @@
 </section>
 
 <section class="card stack">
+  <h2>{t('Help')}</h2>
+  <p class="muted small">{t('Something not working? Tell us what happened. The report goes by email and you see everything it has.')}</p>
+  <div><button class="btn" onclick={() => (app.reporting = true)}>{t('Report a problem…')}</button></div>
+</section>
+
+<section class="card stack">
   <h2>{t('This browser')}</h2>
   <p class="muted small">
     {t('Removes XkyHold’s settings from this browser. Your backup stays in Google Drive, and you can connect to it again with your password.')}

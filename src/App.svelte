@@ -3,11 +3,13 @@
   import type { Lang } from './lib/i18n.svelte'
   import { landingHref } from './lib/landing'
   import { reminder } from './lib/reminder'
+  import { SUPPORT } from './lib/report'
   import { app, backupNow, canBackUp, caps, forgetBackup, signIn, start } from './state/app.svelte'
   import type { View } from './state/app.svelte'
   import { notNow, reloadForUpdate, startUpdateChecks, update } from './state/update.svelte'
   import AccountMenu from './ui/AccountMenu.svelte'
   import Home from './ui/Home.svelte'
+  import Report from './ui/Report.svelte'
   import Restore from './ui/Restore.svelte'
   import Settings from './ui/Settings.svelte'
   import Wizard from './ui/Wizard.svelte'
@@ -113,6 +115,8 @@
             <button class="btn" onclick={forgetBackup}>{t('Choose another backup')}</button>
           {:else if app.configured && !app.connected}
             <button class="btn" onclick={signIn}>{t('Sign in again')}</button>
+          {:else}
+            <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
           {/if}
           <button class="link" onclick={() => (app.error = null)}>{t('Dismiss')}</button>
         </div>
@@ -161,7 +165,8 @@
     </span>
     <a href="/privacy.html">{t('Privacy')}</a>
     <a href="/terms.html">{t('Terms')}</a>
-    <a href="mailto:privacy@xkyhold.xkyriver.com">{t('Contact')}</a>
+    <a href="mailto:{SUPPORT}">{t('Contact')}</a>
+    <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
     <a href="https://github.com/xkyriver/xkyhold">{t('Source code')}</a>
     <select
       aria-label={t('Language')}
@@ -172,3 +177,7 @@
     </select>
   </footer>
 </div>
+
+{#if app.reporting}
+  <Report close={() => (app.reporting = false)} />
+{/if}

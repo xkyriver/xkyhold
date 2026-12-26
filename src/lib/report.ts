@@ -1,0 +1,75 @@
+// "Report a problem": the report goes by email, sent by the person from
+// their own mail program. XkyHold has no server to receive it. The details
+// never have names or paths of files, the account, the backup's name, or
+// anything of the password and keys: errors are listed by kind and time only.
+
+import { AuthError } from '../auth/google'
+import { EngineError } from '../engine/errors'
+
+export const SUPPORT = 'support@xkyhold.xkyriver.com'
+
+/** Longer mailto: addresses are cut or refused by some mail programs and systems. */
+const MAX_MAILTO = 1900
+const MAX_PROBLEMS = 10
+
+interface Problem {
+  time: string
+  kind: string
+  times: number
+}
+
+/** The errors shown since the page opened, newest last. Kept in memory only. */
+let problems: Problem[] = []
+
+/** What kind of error it is, never its text: that may name a file or a folder. */
+export function problemKind(err: unknown): string {
+  if (err instanceof EngineError) return err.kind
+  if (err instanceof AuthError) return `sign-in: ${err.code}`
+  const name = err instanceof Error ? err.name : ''
+  return /^[A-Za-z]{1,40}$/.test(name) ? name : 'other'
+}
+
+export function noteProblem(err: unknown, now = new Date()): void {
+  const kind = problemKind(err)
+  if (kind === 'aborted') return
+  const time = `${now.toISOString().slice(0, 16)}Z`
+  const last = problems.at(-1)
+  if (last?.kind === kind) problems[problems.length - 1] = { time, kind, times: last.times + 1 }
+  else problems = [...problems, { time, kind, times: 1 }].slice(-MAX_PROBLEMS)
+}
+
+export const clearProblems = (): void => void (problems = [])
+
+export interface Context {
+  version: string
+  userAgent: string
+  language: string
+  /** What this browser can do (lib/capabilities.ts). */
+  mode: string
+  backup: 'none' | 'browser' | 'app'
+  connected: boolean
+}
+
+/** The technical details, in English whatever the language, exactly as they are sent. */
+export function details(c: Context): string {
+  return [
+    `XkyHold ${c.version}`,
+    `Browser: ${c.userAgent.slice(0, 250)}`,
+    `Language: ${c.language}`,
+    `Features: ${c.mode}`,
+    `Backup: ${{ none: 'not set up', browser: 'made in a browser', app: 'made by the app for Windows or Linux' }[c.backup]}`,
+    `Google Drive: ${c.connected ? 'connected' : 'not connected'}`,
+    problems.length ? 'Recent errors:' : 'Recent errors: none',
+    ...problems.map((p) => `- ${p.time} ${p.kind}${p.times > 1 ? ` (${p.times} times)` : ''}`),
+  ].join('\n')
+}
+
+export const compose = (message: string, technical: string | null): string =>
+  technical === null ? message.trim() : `${message.trim()}\n\n---\n${technical}`
+
+/** The address that opens the mail program, or null when the report is too long for one. */
+export function mailto(subject: string, body: string): string | null {
+  // Mail programs expect CRLF between lines (RFC 6068).
+  const url = `mailto:${SUPPORT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`
+  return url.length <= MAX_MAILTO ? url : null
+}
