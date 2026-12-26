@@ -337,4 +337,4 @@ A pedido do proprietário; publicado no mesmo dia na versão 1.2.1 (`9b5bf22`). 
 
 ## 20. Conta no topo mais discreta (26/12/2026)
 
-A pedido do proprietário, como na XkyMD; por publicar. Um círculo com a inicial do endereço em vez do endereço inteiro, que passa a estar no painel e no Início, por baixo do botão. Sem sessão, o círculo fica cinzento, com "Iniciar sessão". Usa a inicial do endereço porque a app não pede o nome à Google.
+A pedido do proprietário, como na XkyMD; na versão 1.2.2, por publicar. Um círculo com a inicial do endereço em vez do endereço inteiro, que passa a estar no painel e no Início, por baixo do botão. Sem sessão, o círculo fica cinzento, com "Iniciar sessão". Usa a inicial do endereço porque a app não pede o nome à Google.
