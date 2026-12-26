@@ -341,7 +341,7 @@ A pedido do proprietário, como na XkyMD; publicado a 27/12/2026 na versão 1.2.
 
 ## 21. Cópia que já não está no Drive (27/12/2026)
 
-Encontrado pelo proprietário na 1.2.2; corrigido, por publicar. Com sessão iniciada e a cópia apagada do Drive, fechar o aviso deixava o Início e o Restaurar a pedir uma ligação que já existia (e o Início dizia "Os teus ficheiros estão seguros" se houvesse uma cópia anterior).
+Encontrado pelo proprietário na 1.2.2; corrigido na versão 1.2.3, publicada no mesmo dia. Com sessão iniciada e a cópia apagada do Drive, fechar o aviso deixava o Início e o Restaurar a pedir uma ligação que já existia (e o Início dizia "Os teus ficheiros estão seguros" se houvesse uma cópia anterior).
 
 - `src/ui/MissingBackup.svelte`, no Início e no Restaurar: "A tua cópia não foi encontrada", com "Escolher outra cópia" e "Procurar de novo". Nas Definições é um aviso que não se fecha. O lembrete de cópia cala-se.
 - Outros erros ao abrir (rede): o Restaurar diz que não conseguiu abrir, com "Tentar novamente".
