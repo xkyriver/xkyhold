@@ -14,14 +14,27 @@ function readDismissed(): string | null {
   }
 }
 
-export const update = $state({ waiting: false, build: null as string | null })
+export const update = $state({ 
+  /** Offer it at the top, unless it was set aside. */
+  waiting: false,
+  build: null as string | null,
+  version: null as string | null,
+  /** A newer build is deployed, set aside or not: the footer says so. */
+  newer: false,
+  /** The last look got an answer: without a newer build, this one is up to date. */
+  checked: false,
+})
 
 async function check() {
   const deployed = await fetchDeployed()
-  if (updateWaiting(__APP_BUILD__, deployed, readDismissed())) {
-    update.waiting = true
-    update.build = deployed!.build
+  update.checked = deployed !== null
+  if (!deployed) return
+  update.newer = updateWaiting(__APP_BUILD__, deployed, null)
+  if (update.newer) {
+    update.build = deployed.build
+    update.version = deployed.version
   }
+  if (updateWaiting(__APP_BUILD__, deployed, readDismissed())) update.waiting = true
 }
 
 let started = false
@@ -37,7 +50,7 @@ export function startUpdateChecks() {
   // A file of the old build is gone from the server: that is a new version.
   window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault()
-    update.waiting = true
+    update.waiting = update.newer = true
   })
 }
 

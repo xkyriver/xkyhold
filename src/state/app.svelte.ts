@@ -2,6 +2,7 @@
 // the engine or Google Drive directly.
 
 import { AuthError, googleAuth } from '../auth/google'
+import type { Token } from '../auth/google'
 import { EngineClient, workerTransport } from '../engine/client'
 import type { Credential, RepoKeys } from '../engine/crypto'
 import { EngineError } from '../engine/errors'
@@ -111,6 +112,11 @@ export const app = $state({
   missing: false,
   /** The set-up wizard is waiting on Google or the engine: the account must not change now. */
   settingUp: false,
+  /**
+   * Signed in to another account to move to, and no backup there is open
+   * yet. Until then the account and the backup in use stay set up here.
+   */
+  switching: null as { account: string | null } | null,
 })
 
 /** Backups can be made here: a browser with folder access, and a backup XkyHold writes. */
@@ -218,14 +224,60 @@ async function whoAmI(): Promise<string | null> {
   return (await res.json()).user?.emailAddress ?? null
 }
 
+/** Signed in, but not to the account that holds this device's backup. */
+class OtherAccountError extends Error {}
+
 /** Opens Google's window. Must be called from a click. */
 export async function signIn(): Promise<boolean> {
   return googleWindow(async () => {
-    await googleAuth.signIn(app.account ?? undefined)
+    if (app.switching) {
+      await googleAuth.signIn(app.switching.account ?? undefined, { keep: false })
+      shareToken()
+      app.switching = { account: (await whoAmI()) ?? app.switching.account }
+      return
+    }
+    const before = googleAuth.current()
+    await googleAuth.signIn(app.account ?? undefined, { keep: false })
+    const who = await whoAmI()
+    // With another account the backup would seem to be gone.
+    if (app.configured && app.account && who && who !== app.account) {
+      googleAuth.restore(before)
+      throw new OtherAccountError(`Signed in to another account`)
+    }
+    googleAuth.keep()
     shareToken()
-    app.account = (await whoAmI()) ?? app.account
+    app.account = who ?? app.account
     if (app.configured) await openBackup()
   })
+}
+
+/** The session to go back to if the account does not change after all. */
+let previous: Token | null = null
+
+/**
+ * Signs in to the account to move to. The account and the backup in use
+ * stay as they are until a backup there is created or opened (`remember`).
+ * Must be called from a click.
+ */
+export async function switchAccount(): Promise<boolean> {
+  return googleWindow(async () => {
+    const before = googleAuth.current()
+    await googleAuth.signIn(undefined, { chooseAccount: true, keep: false })
+    if (!app.switching) previous = before
+    app.switching = { account: null }
+    shareToken()
+    app.switching = { account: await whoAmI() }
+  })
+}
+
+/** Stays with the account and the backup in use. */
+export function cancelSwitch(): void {
+  app.error = null
+  if (!app.switching) return
+  app.switching = null
+  googleAuth.restore(previous)
+  previous = null
+  shareToken()
 }
 
 /**
@@ -252,6 +304,10 @@ async function googleWindow(work: () => Promise<void>): Promise<boolean> {
     return true
   } catch (err) {
     if (err instanceof AuthError && err.code === 'cancelled') return false
+    if (err instanceof OtherAccountError) {
+      app.error = t('Your backup is in the Google account {account}, and you signed in with another one. Sign in with that account, or choose “Change account…” at the top.', { account: app.account ?? '' })
+      return false
+    }
     app.error =
       err instanceof AuthError && err.code === 'interaction_required'
         ? t('Your browser blocked the Google window. Allow pop-ups for this site and try again.')
@@ -311,9 +367,22 @@ export async function allowFolders(): Promise<void> {
 export const listBackups = () => engine.call('listBackups', undefined)
 
 async function remember(repoName: string, repoKeys: RepoKeys, snapshots: Snapshot[], readOnly = false): Promise<void> {
+  const moved = app.switching
+  await settings.set('setup', {
+    repoName,
+    account: moved ? moved.account : app.account,
+    keys: repoKeys,
+    readOnly,
+  } satisfies SavedSetup)
   keys = repoKeys
   app.readOnly = readOnly
-  await settings.set('setup', { repoName, account: app.account, keys, readOnly } satisfies SavedSetup)
+  if (moved) {
+    // Only now has the account changed.
+    googleAuth.keep()
+    previous = null
+    Object.assign(app, { account: moved.account, switching: null, missing: false, notice: null, error: null })
+    await setDamage({})
+  }
   app.repoName = repoName
   setSnapshots(snapshots)
   app.configured = true

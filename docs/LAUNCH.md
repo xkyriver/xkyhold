@@ -226,6 +226,7 @@ No fim do plano, o mesmo para o conjunto, e o checkpoint atualizado.
 npm run dev            # servidor de desenvolvimento, porta 5173 obrigatória
 npm run check && npm test && npm run build
 npm run preview:prod   # build de produção local, com os cabeçalhos reais
+npm version patch --no-git-tag-version   # antes de cada deploy: o número tem de subir
 npm run deploy         # só o proprietário
 
 dig +short MX xkyhold.xkyriver.com

@@ -139,9 +139,11 @@ export class GoogleAuth {
    * Opens Google's popup and resolves with a token. Must be called from a
    * user gesture (a click), or the browser blocks the popup. With
    * `chooseAccount`, Google lists the accounts instead of reusing the one
-   * already signed in; cancelling keeps the current token.
+   * already signed in; cancelling keeps the current token. With `keep`
+   * off, a reload of the tab goes back to the token before this one, until
+   * `keep` is called.
    */
-  async signIn(accountHint?: string, { chooseAccount = false } = {}): Promise<Token> {
+  async signIn(accountHint?: string, { chooseAccount = false, keep = true } = {}): Promise<Token> {
     if (!this.configured) throw new AuthError('not_configured', 'No Google client ID configured')
     const oauth2 = await loadGis()
     this.token = await new Promise<Token>((resolve, reject) => {
@@ -167,8 +169,19 @@ export class GoogleAuth {
       // '' = no consent screen again if the user already granted access.
       client.requestAccessToken({ prompt: chooseAccount ? 'select_account' : '' })
     })
-    session.save(this.token)
+    if (keep) this.keep()
     return this.token
+  }
+
+  /** Makes the current token the one a reload of the tab finds. */
+  keep(): void {
+    session.save(this.token)
+  }
+
+  /** Goes back to a token from before. */
+  restore(token: Token | null): void {
+    this.token = token
+    this.keep()
   }
 
   /** Drops a token the server rejected, so `current` stops offering it. */

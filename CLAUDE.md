@@ -34,6 +34,10 @@ client accepts). Pages: the landing page at `/` (English) and `/pt/`
 `?restore-only` to `/app/` to see the app as a browser without folder
 access sees it.
 
+Every deploy has a higher version than the one on the site: raise it with
+`npm version patch --no-git-tag-version` (or `minor`) and commit it. `npm run
+deploy` refuses otherwise. The owner deploys.
+
 ## Conventions
 
 - Code, comments, commit messages, technical docs: English.

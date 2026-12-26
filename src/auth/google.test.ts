@@ -73,4 +73,29 @@ describe('GoogleAuth.signIn', () => {
     ])
     expect(auth.current()?.accessToken).toBe('abc')
   })
+
+  it('leaves the stored token alone until the new one is kept', async () => {
+    fakeGoogle()
+    const stored = new Map<string, string>()
+    vi.stubGlobal('sessionStorage', {
+      getItem: (k: string) => stored.get(k) ?? null,
+      setItem: (k: string, v: string) => void stored.set(k, v),
+      removeItem: (k: string) => void stored.delete(k),
+    })
+    const before = { accessToken: 'before', expiresAt: Date.now() + 3_600_000 }
+    const auth = new GoogleAuth('client')
+    auth.restore(before)
+    const reloaded = () => new GoogleAuth('client').current()?.accessToken
+
+    await auth.signIn(undefined, { chooseAccount: true, keep: false })
+    expect(auth.current()?.accessToken).toBe('abc')
+    expect(reloaded()).toBe('before')
+
+    auth.restore(before)
+    expect(auth.current()?.accessToken).toBe('before')
+
+    await auth.signIn(undefined, { chooseAccount: true, keep: false })
+    auth.keep()
+    expect(reloaded()).toBe('abc')
+  })
 })

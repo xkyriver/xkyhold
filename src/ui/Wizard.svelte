@@ -1,10 +1,12 @@
 <script lang="ts">
   // First-run setup: Google -> which backup -> (folders -> password ->
   // recovery key) for a new one, or just the password for an existing one.
+  import { untrack } from 'svelte'
   import { t } from '../lib/i18n.svelte'
   import { landingHref } from '../lib/landing'
   import {
     app,
+    cancelSwitch,
     caps,
     connectBackup,
     createBackup,
@@ -14,20 +16,23 @@
     listBackups,
     lostSession,
     signIn,
+    switchAccount,
     useAnotherAccount,
   } from '../state/app.svelte'
   import type { View } from '../state/app.svelte'
   import Folders from './Folders.svelte'
 
-  let { done }: { done: (view: View) => void } = $props()
+  // With `switching`, a backup is already set up here: this moves to another
+  // Google account, and nothing changes until a backup there is open.
+  let { done, switching = false }: { done: (view: View) => void; switching?: boolean } = $props()
 
-  type Step = 'google' | 'choose' | 'folders' | 'password' | 'recovery' | 'unlock'
+  type Step = 'switch' | 'google' | 'choose' | 'folders' | 'password' | 'recovery' | 'unlock'
   const NEW = '\u0000new'
   const MIN_PASSWORD = 8
   // Development convenience: a throwaway password from .env.local.
   const prefill = import.meta.env.DEV ? (import.meta.env.VITE_TEST_REPO_PASSWORD ?? '') : ''
 
-  let step = $state<Step>(app.connected ? 'choose' : 'google')
+  let step = $state<Step>(untrack(() => switching) ? 'switch' : app.connected ? 'choose' : 'google')
   let busy = $state(false)
   let error = $state<string | null>(null)
   let existing = $state<string[] | null>(null)
@@ -42,8 +47,9 @@
   let copied = $state(false)
 
   const canCreate = caps.folderAccess
+  const first = $derived<Step>(switching ? 'switch' : 'google')
   const steps = $derived<Step[]>(
-    choice === NEW ? ['google', 'choose', 'folders', 'password', 'recovery'] : ['google', 'choose', 'unlock'],
+    choice === NEW ? [first, 'choose', 'folders', 'password', 'recovery'] : [first, 'choose', 'unlock'],
   )
 
   /** The step that failed because the Google session ran out, to repeat after signing in again. */
@@ -88,7 +94,7 @@
    */
   export async function another() {
     busy = true
-    const ok = await useAnotherAccount()
+    const ok = await (switching ? switchAccount() : useAnotherAccount())
     busy = false
     error = app.error
     app.error = null
@@ -97,6 +103,11 @@
     existing = null
     choice = NEW
     step = 'choose'
+  }
+
+  function stay() {
+    cancelSwitch()
+    done(app.view)
   }
 
   const loadBackups = () =>
@@ -160,7 +171,18 @@
     {#each steps as s}<li class:on={steps.indexOf(s) <= steps.indexOf(step)}></li>{/each}
   </ol>
 
-  {#if step === 'google'}
+  {#if step === 'switch'}
+    <h1>{t('Change Google account')}</h1>
+    <p class="muted">
+      {app.account
+        ? t('Your backup “{name}” stays in the Google Drive of {account}. You can come back to it whenever you want, with its password.', { name: app.repoName, account: app.account })
+        : t('Your backup “{name}” stays where it is. You can come back to it whenever you want, with its password.', { name: app.repoName })}
+    </p>
+    <p class="muted">{t('Next, choose the other account and a backup there, or start a new one. Until you finish, nothing changes here.')}</p>
+    <button class="btn primary big block" onclick={another} disabled={busy}>
+      {busy ? t('Waiting for Google…') : t('Choose the account')}
+    </button>
+  {:else if step === 'google'}
     <h1>{t('Keep your files safe')}</h1>
     <p class="muted">
       {t('XkyHold saves the folders you choose to your own Google Drive. Your files are encrypted on this computer first, so only you can read them.')}
@@ -302,6 +324,10 @@
         <button class="btn" onclick={signInAgain} disabled={busy}>{t('Sign in again')}</button>
       {/if}
     </div>
+  {/if}
+
+  {#if switching && step !== 'recovery'}
+    <div><button class="link small" onclick={stay} disabled={busy}>{t('Stay with the current account')}</button></div>
   {/if}
 </div>
 

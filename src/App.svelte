@@ -6,6 +6,7 @@
   import { app, backupNow, canBackUp, caps, forgetBackup, signIn, start } from './state/app.svelte'
   import type { View } from './state/app.svelte'
   import { notNow, reloadForUpdate, startUpdateChecks, update } from './state/update.svelte'
+  import AccountMenu from './ui/AccountMenu.svelte'
   import Home from './ui/Home.svelte'
   import Restore from './ui/Restore.svelte'
   import Settings from './ui/Settings.svelte'
@@ -21,6 +22,8 @@
   // counts as configured from the moment it is created (the recovery key
   // still has to be shown).
   let inWizard = $state(false)
+  /** The wizard is up to move to another Google account. */
+  let switching = $state(false)
   let wizard = $state<ReturnType<typeof Wizard>>()
 
   void start().then(() => (inWizard = !app.configured))
@@ -29,9 +32,12 @@
     if (app.ready && !app.configured) inWizard = true
   })
 
+  /** The account the wizard works with. */
+  const signedIn = $derived(app.switching ? app.switching.account : app.account)
+
   function finishWizard(view: View) {
     app.view = view
-    inWizard = false
+    inWizard = switching = false
   }
 
   $effect(() => {
@@ -64,10 +70,11 @@
           </button>
         {/each}
       </nav>
-    {:else if inWizard && app.connected && !app.configured}
+      <AccountMenu change={() => (inWizard = switching = true)} />
+    {:else if inWizard && app.connected && (app.switching || !app.configured)}
       <!-- Which Google account the backup will be in, before anything is made there. -->
       <div class="account">
-        {#if app.account}<span class="email" title={app.account}>{app.account}</span>{/if}
+        {#if signedIn}<span class="email" title={signedIn}>{signedIn}</span>{/if}
         <button class="link" onclick={() => wizard?.another()} disabled={app.settingUp}>
           {t('Use another account')}
         </button>
@@ -79,7 +86,9 @@
     {#if update.waiting}
       <div class="banner info" role="status">
         <span>
-          {t('There is a new version of XkyHold.')}
+          {update.version
+            ? t('There is a new version of XkyHold: {version}.', { version: update.version })
+            : t('There is a new version of XkyHold.')}
           {#if app.job}<span class="small muted">{t('You can update when this finishes.')}</span>{/if}
         </span>
         <button class="btn primary" onclick={reloadForUpdate} disabled={!!app.job}>{t('Update')}</button>
@@ -95,7 +104,7 @@
     {:else if !app.ready}
       <p class="muted">{t('Loading…')}</p>
     {:else if inWizard}
-      <Wizard bind:this={wizard} done={finishWizard} />
+      <Wizard bind:this={wizard} done={finishWizard} {switching} />
     {:else}
       {#if app.error}
         <div class="banner warn" role="alert">
@@ -142,7 +151,14 @@
   </main>
 
   <footer class="footer">
-    <span>XkyHold v{__APP_VERSION__}</span>
+    <span>
+      XkyHold v{__APP_VERSION__}
+      {#if update.newer}
+        · <button class="link" onclick={reloadForUpdate} disabled={!!app.job}>{update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}</button>
+      {:else if update.checked}
+        · {t('Up to date')}
+      {/if}
+    </span>
     <a href="/privacy.html">{t('Privacy')}</a>
     <a href="/terms.html">{t('Terms')}</a>
     <a href="mailto:privacy@xkyhold.xkyriver.com">{t('Contact')}</a>

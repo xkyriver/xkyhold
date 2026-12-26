@@ -306,4 +306,21 @@ export const ptPT: Record<string, string> = {
   'Update': 'Atualizar',
   'On Linux, XkyHold-lx saves your whole personal folder, settings and keys included.': 'No Linux, o XkyHold-lx guarda a pasta pessoal inteira, incluindo configurações e chaves.',
   'On Windows, XkyHold-wd saves your whole user folder, AppData included.': 'No Windows, o XkyHold-wd guarda a pasta de utilizador inteira, incluindo o AppData.',
+  'There is a new version of XkyHold: {version}.': 'Há uma versão nova do XkyHold: {version}.',
+  'Update to {version}': 'Atualizar para a {version}',
+  'Up to date': 'Atualizado',
+
+  // The Google account at the top, and moving to another one
+  'Google account': 'Conta Google',
+  'Signed in': 'Sessão iniciada',
+  'Not signed in': 'Sem sessão iniciada',
+  'Change account…': 'Mudar de conta…',
+  'Change Google account': 'Mudar de conta Google',
+  'Your backup “{name}” stays in the Google Drive of {account}. You can come back to it whenever you want, with its password.': 'A tua cópia de segurança “{name}” fica no Google Drive de {account}. Podes voltar a ela quando quiseres, com a palavra-passe dela.',
+  'Your backup “{name}” stays where it is. You can come back to it whenever you want, with its password.': 'A tua cópia de segurança “{name}” fica onde está. Podes voltar a ela quando quiseres, com a palavra-passe dela.',
+  'Next, choose the other account and a backup there, or start a new one. Until you finish, nothing changes here.': 'A seguir, escolhe a outra conta e uma cópia que lá esteja, ou começa uma nova. Até terminares, nada muda aqui.',
+  'Choose the account': 'Escolher a conta',
+  'Stay with the current account': 'Ficar na conta atual',
+  'You can change account when this finishes.': 'Podes mudar de conta quando isto terminar.',
+  'Your backup is in the Google account {account}, and you signed in with another one. Sign in with that account, or choose “Change account…” at the top.': 'A tua cópia de segurança está na conta Google {account} e entraste com outra. Entra com essa conta, ou escolhe “Mudar de conta…” no topo.',
 }

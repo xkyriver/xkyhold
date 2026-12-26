@@ -381,6 +381,20 @@ progress {
   background: transparent;
 }
 
+/* Not wide enough for the name, the sections and the account in one line. */
+@media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .topbar .tabs {
+    order: 1;
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
 @media (max-width: 520px) {
   .topbar {
     flex-wrap: wrap;
@@ -409,4 +423,8 @@ progress {
   max-width: 600px;
   margin: 48px auto;
   padding: 0 16px;
+}
+
+.footer .link {
+  font-size: inherit;
 }
