@@ -329,8 +329,8 @@ A pedido do proprietário, publicado no mesmo dia na versão 1.2.0 (`d5e7ba3`). 
 
 ## 19. Rodapé igual nas três apps (26/12/2026)
 
-A pedido do proprietário; na versão 1.2.1, por publicar. Nome, versão e crédito, "Reportar um problema", "Privacidade", "Termos" e "Código-fonte", como na XkyHold-lx e na XkyHold-wd.
+A pedido do proprietário; publicado no mesmo dia na versão 1.2.1 (`9b5bf22`). Nome, versão e crédito, "Reportar um problema", "Privacidade", "Termos" e "Código-fonte", como na XkyHold-lx e na XkyHold-wd.
 
 - Saiu o "Contacto": o endereço é o de "Reportar um problema". Saiu "Atualizado": o rodapé só fala de versões quando há uma nova, com o botão.
 - O idioma passou do rodapé para as Definições. Antes de haver uma cópia não há Definições: vale o idioma do navegador ou o escolhido antes.
-- A página de privacidade e as páginas do Windows dizem que a XkyHold-wd procura versões novas a partir da 1.0.7. **Publicar a web só quando a 1.0.7 sair.**
+- A página de privacidade e as páginas do Windows dizem que a XkyHold-wd procura versões novas a partir da 1.0.7. A 1.0.7 saiu no mesmo dia, antes da web.
