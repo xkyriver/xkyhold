@@ -349,7 +349,7 @@ Encontrado pelo proprietário na 1.2.2; corrigido na versão 1.2.3, publicada no
 
 ## 22. Cópia vazia feita pelas apps (27/12/2026)
 
-Encontrado pelo proprietário na 1.2.3; corrigido, por publicar. Ao abrir na web uma cópia criada pela lx ou pela wd e ainda sem nada guardado, o Início dizia "Faz agora a tua primeira cópia" e, logo a seguir, que só a app as faz.
+Encontrado pelo proprietário na 1.2.3; corrigido na versão 1.2.4, publicada no mesmo dia. Ao abrir na web uma cópia criada pela lx ou pela wd e ainda sem nada guardado, o Início dizia "Faz agora a tua primeira cópia" e, logo a seguir, que só a app as faz.
 
 - Início: "Ainda não há nada guardado nesta cópia. A primeira cópia é feita pela app para Windows ou Linux que a criou.", com "Escolher outra cópia". O convite a fazer a primeira cópia só aparece onde ela se pode fazer.
 - Restaurar: o mesmo botão, quando a cópia não se pode fazer ali.
