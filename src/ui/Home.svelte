@@ -3,13 +3,15 @@
   import { fileCount, formatWhen, t } from '../lib/i18n.svelte'
   import { reminder } from '../lib/reminder'
   import { needsRepair } from '../state/damage'
-  import { allowFolders, app, backupNow, canBackUp, caps, retryOpen, signIn, stopJob } from '../state/app.svelte'
+  import { allowFolders, app, backupNow, canBackUp, caps, forgetBackup, retryOpen, signIn, stopJob } from '../state/app.svelte'
   import MissingBackup from './MissingBackup.svelte'
 
   const last = $derived(app.lastBackup)
   const blocked = $derived(app.folders.filter((f) => f.permission !== 'granted').length)
   const working = $derived(app.job?.kind === 'backup')
   const overdue = $derived(!!last && reminder(last.time, app.remindDays).due)
+  /** Made by an app for Windows or Linux and never used: nothing to do with it here. */
+  const empty = $derived(app.readOnly && app.loaded && app.snapshots.length === 0)
   const damaged = $derived(canBackUp() && needsRepair(app.damage))
 </script>
 
@@ -89,10 +91,13 @@
         {#if !app.connected}<p class="muted">{t('Connect to Google Drive to see your backups.')}</p>{/if}
       {:else}
         <h1>{t('No backup yet')}</h1>
-        <p class="muted">{t('Make your first backup now.')}</p>
+        {#if canBackUp()}<p class="muted">{t('Make your first backup now.')}</p>{/if}
       {/if}
 
-      {#if app.readOnly}
+      {#if empty}
+        <p class="muted">{t('Nothing has been saved to this backup. Its first backup is made by the app for Windows or Linux that created it.')}</p>
+        <div><button class="btn" onclick={forgetBackup}>{t('Choose another backup')}</button></div>
+      {:else if app.readOnly}
         <p class="small muted">
           {t('This backup was made by the app for Windows or Linux (XkyHold-wd or XkyHold-lx). You can restore from it here; new backups to it are made by that app.')}
         </p>

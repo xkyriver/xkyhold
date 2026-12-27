@@ -279,6 +279,8 @@ export const ptPT: Record<string, string> = {
   Cancel: 'Cancelar',
   'Sign in again': 'Entrar de novo',
   'Choose another backup': 'Escolher outra cópia',
+  'Nothing has been saved to this backup. Its first backup is made by the app for Windows or Linux that created it.':
+    'Ainda não há nada guardado nesta cópia. A primeira cópia é feita pela app para Windows ou Linux que a criou.',
   'Your backup was not found': 'A tua cópia não foi encontrada',
   '“{name}” is no longer in your Google Drive. It may have been deleted there.':
     '“{name}” já não está no teu Google Drive. Pode ter sido apagada lá.',

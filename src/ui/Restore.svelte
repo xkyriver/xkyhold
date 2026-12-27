@@ -9,6 +9,7 @@
     caps,
     checkSnapshot,
     explain,
+    forgetBackup,
     loadTree,
     lostSession,
     restoreAsZip,
@@ -105,6 +106,9 @@
     <h1>{t('Restore')}</h1>
     {#if newestFirst.length === 0}
       <p class="muted">{t('There is nothing to restore yet.')}</p>
+      {#if app.readOnly || !caps.folderAccess}
+        <div><button class="btn" onclick={forgetBackup}>{t('Choose another backup')}</button></div>
+      {/if}
     {:else}
       <p class="muted">{t('Pick a date to see what is inside.')}</p>
       <ul class="list">
