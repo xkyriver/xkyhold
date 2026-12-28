@@ -43,6 +43,9 @@ export default defineConfig({
   // Windows apps' pages (/linux/, /windows/ and their /pt/ twins), and the
   // app itself (/app/).
   build: {
+    // Not "assets": up to 1.2.6 browsers were told to keep those files for a
+    // year, wrong answers included. A new address leaves them all behind.
+    assetsDir: 'static',
     rollupOptions: {
       input: {
         landing: 'index.html',
