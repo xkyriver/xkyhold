@@ -124,8 +124,8 @@ export const ptPT: Record<string, string> = {
     'Ou arrasta pastas para aqui a partir do gestor de ficheiros. Podes arrastar várias de uma vez.',
   '1 folder added.': '1 pasta adicionada.',
   '{n} folders added.': '{n} pastas adicionadas.',
-  'Your browser does not let you choose some folders whole, such as your personal folder, Documents or Desktop, because they can contain system files. Choose the folders inside them instead.':
-    'O navegador não deixa escolher algumas pastas inteiras, como a tua pasta pessoal, Documentos ou Ambiente de trabalho, porque podem ter ficheiros de sistema. Escolhe antes as pastas que estão dentro delas.',
+  'Your browser treats some folders as system folders, such as your personal folder, Documents or Desktop, and does not let you choose them whole. It may say they contain system files, even when they are empty. Choose the folders inside them instead.':
+    'O navegador trata algumas pastas como pastas do sistema, como a tua pasta pessoal, Documentos ou Ambiente de trabalho, e não deixa escolhê-las inteiras. Pode dizer que têm ficheiros de sistema, mesmo que estejam vazias. Escolhe antes as pastas que estão dentro delas.',
   'Left out: {list}': 'De fora: {list}',
   'Untick the folders you do not want in your backup.': 'Desmarca as pastas que não queres na cópia de segurança.',
   'Files already in earlier backups stay there until those backups are removed.':
@@ -310,8 +310,8 @@ export const ptPT: Record<string, string> = {
   'There is a new version of XkyHold.': 'Há uma versão nova do XkyHold.',
   'You can update when this finishes.': 'Podes atualizar quando isto terminar.',
   'Update': 'Atualizar',
-  'On Linux, XkyHold-lx saves your whole personal folder, settings and keys included.': 'No Linux, o XkyHold-lx guarda a pasta pessoal inteira, incluindo configurações e chaves.',
-  'On Windows, XkyHold-wd saves your whole user folder, AppData included.': 'No Windows, o XkyHold-wd guarda a pasta de utilizador inteira, incluindo o AppData.',
+  'To save those folders whole, settings and keys included, install the app for Linux:': 'Para guardar essas pastas inteiras, com configurações e chaves, instala a app para Linux:',
+  'To save those folders whole, install the app for Windows:': 'Para guardar essas pastas inteiras, instala a app para Windows:',
   'There is a new version of XkyHold: {version}.': 'Há uma versão nova do XkyHold: {version}.',
   'Update to {version}': 'Atualizar para a {version}',
 

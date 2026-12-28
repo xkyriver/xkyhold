@@ -290,18 +290,18 @@
 
 <DropZone hint={t('Or drag folders here from your file manager. You can drag many at once.')} />
 <p class="small muted">
-  {t('Your browser does not let you choose some folders whole, such as your personal folder, Documents or Desktop, because they can contain system files. Choose the folders inside them instead.')}
+  {t('Your browser treats some folders as system folders, such as your personal folder, Documents or Desktop, and does not let you choose them whole. It may say they contain system files, even when they are empty. Choose the folders inside them instead.')}
 </p>
 {#if isLinuxDesktop()}
   <!-- Where the browser's limit is felt (docs/LANDING.md, decision P3). -->
   <p class="small muted">
-    {t('On Linux, XkyHold-lx saves your whole personal folder, settings and keys included.')}
+    {t('To save those folders whole, settings and keys included, install the app for Linux:')}
     <a href={linuxHref()}>XkyHold-lx</a>
   </p>
 {/if}
 {#if isWindowsDesktop()}
   <p class="small muted">
-    {t('On Windows, XkyHold-wd saves your whole user folder, AppData included.')}
+    {t('To save those folders whole, install the app for Windows:')}
     <a href={windowsHref()}>XkyHold-wd</a>
   </p>
 {/if}

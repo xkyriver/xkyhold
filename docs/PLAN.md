@@ -354,3 +354,12 @@ Encontrado pelo proprietário na 1.2.3; corrigido na versão 1.2.4, publicada no
 - Início: "Ainda não há nada guardado nesta cópia. A primeira cópia é feita pela app para Windows ou Linux que a criou.", com "Escolher outra cópia". O convite a fazer a primeira cópia só aparece onde ela se pode fazer.
 - Restaurar: o mesmo botão, quando a cópia não se pode fazer ali.
 - Visto no navegador com um motor inventado (uma cópia vazia de formato 2), em inglês e português.
+
+## 23. Pastas que o navegador recusa (28/12/2026)
+
+Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo que tem ficheiros de sistema, mesmo vazia, e a dica da app repetia essa razão. Mudou na versão 1.2.5.
+
+- A mensagem do Chrome não se pode mudar, e a app não sabe que ela apareceu: para a página é igual a um "Cancelar". Por isso a explicação está sempre visível, por baixo dos botões.
+- A dica diz agora que o navegador trata essas pastas como pastas do sistema e que pode falar em ficheiros de sistema mesmo que estejam vazias.
+- Logo a seguir, em Windows e em Linux, sugere instalar a app respetiva para guardar essas pastas inteiras.
+- Visto no navegador em português, com Windows simulado.
