@@ -367,9 +367,10 @@ Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo 
 
 ## 24. A língua antes da configuração (28/12/2026)
 
-Encontrado pelo proprietário: desde a 1.2.1 a língua só se mudava nas Definições, que só aparecem depois da configuração; num navegador em inglês, o assistente ficava em inglês. Mudou na versão 1.2.6.
+Encontrado pelo proprietário: desde a 1.2.1 a língua só se mudava nas Definições, que só aparecem depois da configuração; num navegador em inglês, o assistente ficava em inglês. Mudou na versão 1.2.6, publicada no mesmo dia pelo agente, a pedido do proprietário.
 
 - "English · Português" no fundo do cartão do assistente, em todos os passos, com a língua em uso realçada. Por decisão do proprietário, segue a convenção das outras apps: é o seletor do primeiro ecrã da XkyMD. Depois da configuração, a língua continua nas Definições. O rodapé não muda.
 - Não aparece ao mudar de conta Google, porque aí já há Definições.
 - As landings não mudaram: como na XkyMD, só a ligação PT/EN guarda a escolha. Quem abre `/pt/` por uma ligação direta com o navegador em inglês entra na app em inglês, e agora muda-a no primeiro ecrã.
 - Visto no navegador, à largura de telemóvel: muda na hora e mantém-se depois de recarregar.
+- **Por corrigir, encontrado nesta publicação:** durante cerca de um minuto, uns servidores da Cloudflare já têm a versão nova e outros não. Um ficheiro de `/assets/` que falte responde com a página inicial em vez de um erro (`not_found_handling` em `wrangler.jsonc`), e `public/_headers` manda guardá-lo um ano (`immutable`). Quem abrir a app nesse minuto fica com o ecrã vazio, e recarregar não resolve. Confirmado no navegador do agente; já existia antes da 1.2.6.
