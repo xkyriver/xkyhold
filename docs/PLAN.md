@@ -362,4 +362,5 @@ Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo 
 - A mensagem do Chrome não se pode mudar, e a app não sabe que ela apareceu: para a página é igual a um "Cancelar". Por isso a explicação está sempre visível, por baixo dos botões.
 - A dica diz agora que o navegador trata essas pastas como pastas do sistema e que pode falar em ficheiros de sistema mesmo que estejam vazias.
 - Logo a seguir, em Windows e em Linux, sugere instalar a app respetiva para guardar essas pastas inteiras.
-- Visto no navegador em português, com Windows simulado.
+- Para ficheiros soltos, a dica manda criar uma "Nova pasta…" e diz que as alterações a esses ficheiros também são guardadas, mas que os ficheiros novos só entram se forem adicionados. Um teste novo confirma que um ficheiro solto alterado entra na cópia seguinte.
+- Visto no navegador em português, com Windows simulado (antes da frase dos ficheiros soltos).

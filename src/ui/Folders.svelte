@@ -292,6 +292,9 @@
 <p class="small muted">
   {t('Your browser treats some folders as system folders, such as your personal folder, Documents or Desktop, and does not let you choose them whole. It may say they contain system files, even when they are empty. Choose the folders inside them instead.')}
 </p>
+<p class="small muted">
+  {t('For single files, make a “New folder…” and add them there. Changes you make to them are saved too, but new files are only included if you add them.')}
+</p>
 {#if isLinuxDesktop()}
   <!-- Where the browser's limit is felt (docs/LANDING.md, decision P3). -->
   <p class="small muted">

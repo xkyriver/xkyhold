@@ -269,6 +269,24 @@ describe('folders made in XkyHold', () => {
     expect(second.roots).toEqual(first.roots)
   })
 
+  it('saves the new version of a grouped file that changed, and keeps the old one in the earlier backup', async () => {
+    const before = noise(2500, 13)
+    const after = noise(2500, 14)
+    const letter = new FakeFile('letter.odt', before)
+    const same = new FakeFile('same.odt', noise(700, 15))
+    const files = [letter, same] as unknown as FakeDir[]
+    const first = await grouped(files)
+    const reads = same.reads
+
+    letter.data = after
+    letter.mtime += 60_000
+    const second = await grouped(files, first)
+
+    expect(same.reads).toBe(reads)
+    expect((await restoreAll(repo, second)).flatten().get('Documents/letter.odt')).toEqual(after)
+    expect((await restoreAll(repo, first)).flatten().get('Documents/letter.odt')).toEqual(before)
+  })
+
   it('skips and counts a grouped file that is gone, without failing', async () => {
     const takes = [new FakeFile('kept.m4a', noise(300, 11)), new FakeFile('gone.m4a', noise(300, 12))]
     takes[1].unreadable = true

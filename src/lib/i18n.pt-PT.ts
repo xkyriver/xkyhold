@@ -126,6 +126,8 @@ export const ptPT: Record<string, string> = {
   '{n} folders added.': '{n} pastas adicionadas.',
   'Your browser treats some folders as system folders, such as your personal folder, Documents or Desktop, and does not let you choose them whole. It may say they contain system files, even when they are empty. Choose the folders inside them instead.':
     'O navegador trata algumas pastas como pastas do sistema, como a tua pasta pessoal, Documentos ou Ambiente de trabalho, e não deixa escolhê-las inteiras. Pode dizer que têm ficheiros de sistema, mesmo que estejam vazias. Escolhe antes as pastas que estão dentro delas.',
+  'For single files, make a “New folder…” and add them there. Changes you make to them are saved too, but new files are only included if you add them.':
+    'Para ficheiros soltos, cria uma “Nova pasta…” e adiciona-os lá. As alterações que lhes fizeres também são guardadas, mas os ficheiros novos só entram se os adicionares.',
   'Left out: {list}': 'De fora: {list}',
   'Untick the folders you do not want in your backup.': 'Desmarca as pastas que não queres na cópia de segurança.',
   'Files already in earlier backups stay there until those backups are removed.':
