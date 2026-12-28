@@ -357,7 +357,7 @@ Encontrado pelo proprietário na 1.2.3; corrigido na versão 1.2.4, publicada no
 
 ## 23. Pastas que o navegador recusa (28/12/2026)
 
-Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo que tem ficheiros de sistema, mesmo vazia, e a dica da app repetia essa razão. Mudou na versão 1.2.5.
+Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo que tem ficheiros de sistema, mesmo vazia, e a dica da app repetia essa razão. Mudou na versão 1.2.5, publicada no mesmo dia.
 
 - A mensagem do Chrome não se pode mudar, e a app não sabe que ela apareceu: para a página é igual a um "Cancelar". Por isso a explicação está sempre visível, por baixo dos botões.
 - A dica diz agora que o navegador trata essas pastas como pastas do sistema e que pode falar em ficheiros de sistema mesmo que estejam vazias.
