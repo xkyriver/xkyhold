@@ -2,7 +2,7 @@
   // First-run setup: Google -> which backup -> (folders -> password ->
   // recovery key) for a new one, or just the password for an existing one.
   import { untrack } from 'svelte'
-  import { t } from '../lib/i18n.svelte'
+  import { i18n, LANGUAGES, setLanguage, t } from '../lib/i18n.svelte'
   import { landingHref } from '../lib/landing'
   import {
     app,
@@ -328,6 +328,15 @@
 
   {#if switching && step !== 'recovery'}
     <div><button class="link small" onclick={stay} disabled={busy}>{t('Stay with the current account')}</button></div>
+  {/if}
+
+  {#if !switching}
+    <!-- Settings come only after set-up. The same switch as XkyMD's first screen. -->
+    <nav class="lang-switch small" aria-label={t('Language')}>
+      {#each LANGUAGES as language (language.id)}
+        <button class="link" lang={language.id} aria-pressed={i18n.lang === language.id} onclick={() => setLanguage(language.id)}>{language.name}</button>
+      {/each}
+    </nav>
   {/if}
 </div>
 

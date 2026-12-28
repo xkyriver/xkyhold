@@ -364,3 +364,12 @@ Pedido do proprietário: em Windows, o Chrome recusa a pasta Documentos dizendo 
 - Logo a seguir, em Windows e em Linux, sugere instalar a app respetiva para guardar essas pastas inteiras.
 - Para ficheiros soltos, a dica manda criar uma "Nova pasta…" e diz que as alterações a esses ficheiros também são guardadas, mas que os ficheiros novos só entram se forem adicionados. Um teste novo confirma que um ficheiro solto alterado entra na cópia seguinte.
 - Visto no navegador em português, com Windows simulado (antes da frase dos ficheiros soltos).
+
+## 24. A língua antes da configuração (28/12/2026)
+
+Encontrado pelo proprietário: desde a 1.2.1 a língua só se mudava nas Definições, que só aparecem depois da configuração; num navegador em inglês, o assistente ficava em inglês. Mudou na versão 1.2.6.
+
+- "English · Português" no fundo do cartão do assistente, em todos os passos, com a língua em uso realçada. Por decisão do proprietário, segue a convenção das outras apps: é o seletor do primeiro ecrã da XkyMD. Depois da configuração, a língua continua nas Definições. O rodapé não muda.
+- Não aparece ao mudar de conta Google, porque aí já há Definições.
+- As landings não mudaram: como na XkyMD, só a ligação PT/EN guarda a escolha. Quem abre `/pt/` por uma ligação direta com o navegador em inglês entra na app em inglês, e agora muda-a no primeiro ecrã.
+- Visto no navegador, à largura de telemóvel: muda na hora e mantém-se depois de recarregar.
