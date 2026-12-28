@@ -373,4 +373,12 @@ Encontrado pelo proprietário: desde a 1.2.1 a língua só se mudava nas Defini�
 - Não aparece ao mudar de conta Google, porque aí já há Definições.
 - As landings não mudaram: como na XkyMD, só a ligação PT/EN guarda a escolha. Quem abre `/pt/` por uma ligação direta com o navegador em inglês entra na app em inglês, e agora muda-a no primeiro ecrã.
 - Visto no navegador, à largura de telemóvel: muda na hora e mantém-se depois de recarregar.
-- **Por corrigir, encontrado nesta publicação:** durante cerca de um minuto, uns servidores da Cloudflare já têm a versão nova e outros não. Um ficheiro de `/assets/` que falte responde com a página inicial em vez de um erro (`not_found_handling` em `wrangler.jsonc`), e `public/_headers` manda guardá-lo um ano (`immutable`). Quem abrir a app nesse minuto fica com o ecrã vazio, e recarregar não resolve. Confirmado no navegador do agente; já existia antes da 1.2.6.
+
+## 25. Ecrã vazio durante uma publicação (28/12/2026)
+
+Encontrado pelo agente ao publicar a 1.2.6; já existia antes. Corrigido na versão 1.2.7, publicada no mesmo dia pelo agente, a pedido do proprietário.
+
+- **Causa:** durante perto de um minuto, uns servidores da Cloudflare já têm a versão nova e outros não. Um ficheiro em falta respondia com a landing em vez de um erro, e `public/_headers` mandava guardar tudo o que estava em `/assets/` durante um ano (`immutable`). Quem abrisse a app nesse minuto ficava com o ecrã vazio, e recarregar não resolvia. Confirmado no navegador do agente.
+- **Correção:** um ficheiro em falta responde 404 (`not_found_handling: "404-page"`, com `public/404.html` em inglês e português); os ficheiros do build são confirmados em cada abertura (304 quando não mudaram); e passaram de `/assets/` para `/static/`, para deixar para trás o que tenha ficado mal guardado.
+- **O que continua:** nesse minuto a app ainda pode falhar, mas recarregar resolve. Ao confirmar uma publicação, esperar um minuto antes de concluir que algo está errado.
+- Testado com `wrangler dev` (todos os endereços do site, o 404 e o 304) e no site: 20 acessos seguidos certos depois de a publicação estabilizar.
