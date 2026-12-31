@@ -414,3 +414,5 @@ Correções autorizadas pelo proprietário. Estão na versão 1.3.0, **por publi
 - **Site:** `sitemap.xml`, `robots.txt`, rodapé igual em todas as páginas, perguntas sobre onde ficam os ficheiros e como pedir ajuda, descrição da imagem de partilha, ícone para telemóveis (maskable). `src/lib/site.test.ts` verifica as páginas.
 - **Datas** DD/MM/AAAA e horas de 24 horas nas duas línguas. Em inglês apareciam com AM e PM.
 - Visto na build de produção, em local: endereços e redireções, aviso e lista em português no telemóvel, segunda abertura sem aviso, primeira utilização sem aviso, páginas legais e rodapés.
+
+**Textos legais, à espera da aprovação do proprietário (31/12/2026):** responsável, quem entrega o site, porquê e durante quanto tempo, 12 meses para apagar os emails de problemas, direitos, alterações e a marca das novidades, na privacidade; uso justo, nos termos. O nome do responsável vem de `XKYHOLD_CONTROLLER` em `.env.local`, e `npm run deploy` recusa sem ele. O relatório de problemas passa a dizer se a app está instalada e se há ligação.

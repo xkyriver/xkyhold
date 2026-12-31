@@ -48,6 +48,9 @@ export interface Context {
   language: string
   /** What this browser can do (lib/capabilities.ts). */
   mode: string
+  /** Opened as an installed app, not in a tab. */
+  installed: boolean
+  online: boolean
   backup: 'none' | 'browser' | 'app'
   connected: boolean
 }
@@ -59,6 +62,8 @@ export function details(c: Context): string {
     `Browser: ${c.userAgent.slice(0, 250)}`,
     `Language: ${c.language}`,
     `Features: ${c.mode}`,
+    `Installed: ${c.installed ? 'yes' : 'no'}`,
+    `Network: ${c.online ? 'online' : 'offline'}`,
     `Backup: ${{ none: 'not set up', browser: 'made in a browser', app: 'made by the app for Windows or Linux' }[c.backup]}`,
     `Google Drive: ${c.connected ? 'connected' : 'not connected'}`,
     problems.length ? 'Recent errors:' : 'Recent errors: none',

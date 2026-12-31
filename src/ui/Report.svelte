@@ -11,6 +11,9 @@
     userAgent: navigator.userAgent,
     language: i18n.lang,
     mode: caps.mode,
+    installed:
+      matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true,
+    online: navigator.onLine,
     backup: !app.configured ? 'none' : app.readOnly ? 'app' : 'browser',
     connected: app.connected,
   })

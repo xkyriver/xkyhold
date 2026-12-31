@@ -6,7 +6,8 @@ Versions follow `major.minor.patch`: minor for something new, patch for fixes.
 
 - **What's new**, in Settings, lists the versions in English and Portuguese. After an update the app says once that there is something new
 - Dates are DD/MM/YYYY with a 24-hour clock in both languages
-- Privacy and terms have a page for each language. The old addresses still work
+- Privacy and terms have a page for each language; the old addresses still work. Privacy now says who is responsible, who delivers the site, for how long data is kept, that emails about problems are deleted at most 12 months after the problem is solved, and your rights. The terms now have a part about fair use
+- The technical details of a problem report say whether the app is installed and whether there is a connection
 - The pages of the site have the same links at the bottom, and say where files are kept and how to get help
 - On phones, the installed app has an icon that fits the shape of the others
 

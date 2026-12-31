@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import type { Plugin } from 'vite'
+import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import pkg from './package.json' with { type: 'json' }
 
@@ -31,8 +31,19 @@ function versionFile(): Plugin {
   }
 }
 
-export default defineConfig({
-  plugins: [svelte(), versionFile()],
+/** Who is responsible for the data, on the privacy pages: XKYHOLD_CONTROLLER in .env.local, never in the repository. */
+function controller(name: string): Plugin {
+  return {
+    name: 'xkyhold-controller',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replaceAll('%CONTROLLER%', () => name.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`)),
+    },
+  }
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [svelte(), versionFile(), controller(loadEnv(mode, process.cwd(), 'XKYHOLD_').XKYHOLD_CONTROLLER?.trim() || 'xkyriver')],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __APP_BUILD__: JSON.stringify(BUILD),
@@ -65,4 +76,4 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
   },
-})
+}))

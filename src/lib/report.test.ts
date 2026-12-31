@@ -8,6 +8,8 @@ const context = {
   userAgent: 'Browser/1',
   language: 'pt-PT',
   mode: 'full',
+  installed: false,
+  online: true,
   backup: 'browser',
   connected: true,
 } as const
@@ -36,6 +38,11 @@ describe('technical details', () => {
     expect(details(context)).toContain('- 2026-12-26T10:01Z network (2 times)')
     for (let i = 0; i < 12; i++) noteProblem(new EngineError(i % 2 ? 'busy' : 'read'))
     expect(details(context).match(/^- /gm)).toHaveLength(10)
+  })
+
+  it('say whether the app is installed and connected', () => {
+    expect(details(context)).toContain('\nInstalled: no\nNetwork: online\n')
+    expect(details({ ...context, installed: true, online: false })).toContain('\nInstalled: yes\nNetwork: offline\n')
   })
 
   it('name an unknown error by its class only', () => {
