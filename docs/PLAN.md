@@ -396,7 +396,7 @@ Decisões do proprietário, escritas nas convenções das apps XKYRIVER. Mudou n
 
 ## 27. Frases de espera (31/12/2026)
 
-Decisão do proprietário, escrita nas convenções das apps XKYRIVER. Feito, ainda por publicar.
+Decisão do proprietário, escrita nas convenções das apps XKYRIVER. Mudou na versão 1.2.9, publicada no mesmo dia pelo agente, a pedido do proprietário.
 
 - `src/ui/Loading.svelte`, com as mesmas frases da XkyHold-lx: um sinal a rodar e uma frase que muda a cada 1,5 segundos. Uma espera curta só mostra a primeira, e os leitores de ecrã só ouvem essa.
 - Onde: abrir a app, abrir a cópia (Início e Restaurar), procurar as cópias no assistente e abrir uma pasta ao restaurar, que antes não mostrava nada. A lista de pastas em "Deixar de fora…" fica com texto simples, por ser uma linha pequena.
