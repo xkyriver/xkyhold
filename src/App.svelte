@@ -65,7 +65,7 @@
     {#if app.ready && !inWizard}
       <nav class="tabs" aria-label={t('Sections')}>
         {#each tabs as tab}
-          <button class="tab" aria-current={app.view === tab.id ? 'page' : undefined} onclick={() => (app.view = tab.id)}>
+          <button class="tab" aria-current={app.view === tab.id ? 'page' : undefined} onclick={() => ((app.view = tab.id), (app.page = null))}>
             {t(tab.label)}
           </button>
         {/each}
@@ -159,7 +159,7 @@
 
   <footer class="footer">
     <span>
-      XkyHold v{__APP_VERSION__} <span class="credit">by xkyriver on xion</span>
+      XkyHold v{__APP_VERSION__} by <span class="credit">xkyriver</span> on xion
       {#if update.newer}
         · <button class="link update" onclick={reloadForUpdate} disabled={!!app.job}>{update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}</button>
       {/if}

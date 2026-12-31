@@ -382,3 +382,14 @@ Encontrado pelo agente ao publicar a 1.2.6; já existia antes. Corrigido na vers
 - **Correção:** um ficheiro em falta responde 404 (`not_found_handling: "404-page"`, com `public/404.html` em inglês e português); os ficheiros do build são confirmados em cada abertura (304 quando não mudaram); e passaram de `/assets/` para `/static/`, para deixar para trás o que tenha ficado mal guardado.
 - **O que continua:** nesse minuto a app ainda pode falhar, mas recarregar resolve. Ao confirmar uma publicação, esperar um minuto antes de concluir que algo está errado.
 - Testado com `wrangler dev` (todos os endereços do site, o 404 e o 304) e no site: 20 acessos seguidos certos depois de a publicação estabilizar.
+
+## 26. Definições agrupadas e assinatura do rodapé (31/12/2026)
+
+Decisões do proprietário, escritas nas convenções das apps XKYRIVER. Feito, ainda por publicar.
+
+- **Definições:** em vez de um cartão por assunto, quatro grupos: Cópia de segurança (pastas, lembrete, manter cópias), Este navegador (idioma), Dados e conta (Google Drive, palavra-passe, remover deste navegador) e Ajuda (reportar um problema, versão). Cada linha mostra o estado atual. O modelo é o da XkyHold-lx (`src/ui/Row.svelte`, `src/ui/Icon.svelte`).
+- **Ecrã próprio** (`app.page`) para as pastas, o Google Drive, a palavra-passe e remover deste navegador. O foco vai para o título ao abrir e volta à linha ao fechar.
+- **Problemas na linha fechada**, com "!" e texto: pastas sem autorização ou por escolher, sessão do Google terminada, cópia que já não está no Drive.
+- Sem sessão no Google, a palavra-passe já não é um botão desativado: o ecrã diz que é preciso entrar e tem o botão. Numa cópia da lx ou da wd, a linha diz onde se muda.
+- **Rodapé:** na assinatura, só "xkyriver" fica em destaque. Igual nas três apps.
+- Visto no navegador com dados inventados: telemóvel em claro e português, computador em escuro e inglês, abrir e voltar só com teclado, cópia só de leitura. Por ver: com uma conta Google e uma cópia a sério.

@@ -1,19 +1,25 @@
 <script lang="ts">
+  // A short list, grouped by subject, with what each thing is set to. What
+  // needs more room has its own page (`app.page`); problems show in the list.
+  import { tick, untrack } from 'svelte'
   import { i18n, LANGUAGES, setLanguage, t } from '../lib/i18n.svelte'
   import type { Lang } from '../lib/i18n.svelte'
   import { KEEP_CHOICES, REMINDER_CHOICES } from '../lib/reminder'
-  import { app, canBackUp, caps, changePassword, disconnect, explain, forgetDevice, savePreferences, signIn } from '../state/app.svelte'
+  import { app, canBackUp, disconnect, forgetDevice, savePreferences, signIn } from '../state/app.svelte'
+  import type { Page } from '../state/app.svelte'
+  import { reloadForUpdate, update } from '../state/update.svelte'
   import Folders from './Folders.svelte'
+  import Icon from './Icon.svelte'
+  import Row from './Row.svelte'
+  import Password from './settings/Password.svelte'
 
-  const MIN_PASSWORD = 8
+  const TITLES: Record<Page, { label: string }> = {
+    folders: { label: 'Folders to save' },
+    drive: { label: 'Google Drive' },
+    password: { label: 'Password' },
+    remove: { label: 'Remove from this browser' },
+  }
 
-  let changing = $state(false)
-  let useRecoveryKey = $state(false)
-  let current = $state('')
-  let next = $state('')
-  let next2 = $state('')
-  let busy = $state(false)
-  let message = $state<{ ok: boolean; text: string } | null>(null)
   let confirmForget = $state(false)
 
   const reminderLabel = (days: number) =>
@@ -21,130 +27,226 @@
   const keepLabel = (months: number) =>
     months === 0 ? t('Forever') : months === 12 ? t('At least a year') : t('At least {n} months', { n: months })
 
-  async function savePassword() {
-    busy = true
-    message = null
-    try {
-      await changePassword(useRecoveryKey ? { recoveryKey: current } : { password: current }, next)
-      message = { ok: true, text: t('Your password was changed.') }
-      changing = false
-      current = next = next2 = ''
-    } catch (err) {
-      message = { ok: false, text: explain(err) }
-    } finally {
-      busy = false
-    }
-  }
+  const blocked = $derived(app.folders.some((f) => f.permission !== 'granted'))
+  const foldersValue = $derived.by(() => {
+    if (app.folders.length === 0) return t('No folders chosen yet.')
+    if (blocked) return t('XkyHold needs your permission to read your folders again.')
+    const names = [...new Set(app.folders.map((f) => f.folder.group ?? f.folder.name))].sort((a, b) => a.localeCompare(b))
+    return names.length > 3 ? t('{names} and {n} more', { names: names.slice(0, 3).join(', '), n: names.length - 3 }) : names.join(', ')
+  })
+  const driveValue = $derived(
+    !app.connected
+      ? t('Not signed in to Google')
+      : app.missing
+        ? t('Your backup was not found there')
+        : [app.repoName, app.account].filter(Boolean).join(' · '),
+  )
+
+  // To the top and the title on opening a page; back to its line after.
+  let before: Page | null = null
+  $effect(() => {
+    const page = app.page
+    const from = untrack(() => before)
+    before = page
+    if (page === from) return
+    confirmForget = false
+    void tick().then(() => {
+      if (page) window.scrollTo(0, 0)
+      document.getElementById(page ? 'page-title' : `line-${from}`)?.focus()
+    })
+  })
+  // Leaving Settings and coming back shows the list.
+  $effect(() => () => void (app.page = null))
 </script>
 
-{#if canBackUp()}
-  <section class="card stack">
-    <h2>{t('Folders to save')}</h2>
-    <Folders />
+{#if app.page}
+  <div class="head">
+    <button class="back" onclick={() => (app.page = null)}><Icon name="back" size={18} />{t('Settings')}</button>
+    <h1 id="page-title" tabindex="-1">{t(TITLES[app.page].label)}</h1>
+  </div>
+  {#if app.page === 'folders'}
+    <section class="card stack"><Folders /></section>
+  {:else if app.page === 'drive'}
+    <section class="card stack">
+      <div>
+        <p class="small muted">{t('Google account')}</p>
+        <p class="full">{app.account ?? (app.connected ? t('Signed in') : t('Not signed in'))}</p>
+        {#if app.account && !app.connected}<p class="small warn">{t('Not signed in')}</p>{/if}
+      </div>
+      <div>
+        <p class="small muted">{t('Backup')}</p>
+        <p class="full">{app.repoName}</p>
+      </div>
+      <div>
+        {#if app.connected}
+          <button class="btn" onclick={disconnect} disabled={!!app.job}>{t('Sign out of Google')}</button>
+        {:else}
+          <button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button>
+        {/if}
+      </div>
+    </section>
+  {:else if app.page === 'password'}
+    <Password />
+  {:else}
+    <section class="card stack">
+      <p>
+        {t('Removes XkyHold’s settings from this browser. Your backup stays in Google Drive, and you can connect to it again with your password.')}
+      </p>
+      {#if !confirmForget}
+        <div><button class="btn danger" onclick={() => (confirmForget = true)}>{t('Remove from this browser…')}</button></div>
+      {:else}
+        <div class="row">
+          <button class="btn danger" onclick={forgetDevice}>{t('Yes, remove')}</button>
+          <button class="btn" onclick={() => (confirmForget = false)}>{t('Cancel')}</button>
+        </div>
+      {/if}
+    </section>
+  {/if}
+{:else}
+  {#if canBackUp()}
+    <section class="stack tight">
+      <h2 class="group-title">{t('Backup')}</h2>
+      <div class="group">
+        <Row
+          icon="folder"
+          id="line-folders"
+          label={t('Folders to save')}
+          value={foldersValue}
+          warn={blocked || app.folders.length === 0}
+          open={() => (app.page = 'folders')}
+        />
+        <Row icon="bell" label={t('Remind me to back up')} control="remind" value={t('XkyHold never starts a backup by itself.')}>
+          <select id="remind" value={app.remindDays} onchange={(e) => savePreferences({ remindDays: Number(e.currentTarget.value) })}>
+            {#each REMINDER_CHOICES as days (days)}<option value={days}>{reminderLabel(days)}</option>{/each}
+          </select>
+        </Row>
+        <Row
+          icon="layers"
+          label={t('Keep backups')}
+          control="keep"
+          value={app.keepMonths === 0 ? '' : t('Older ones go to the Google Drive trash for 30 days.')}
+        >
+          <select id="keep" value={app.keepMonths} onchange={(e) => savePreferences({ keepMonths: Number(e.currentTarget.value) })}>
+            {#each KEEP_CHOICES as months (months)}<option value={months}>{keepLabel(months)}</option>{/each}
+          </select>
+        </Row>
+      </div>
+    </section>
+  {/if}
+
+  <section class="stack tight">
+    <h2 class="group-title">{t('This browser')}</h2>
+    <div class="group">
+      <Row icon="globe" label={t('Language')} control="lang">
+        <select id="lang" value={i18n.lang} onchange={(e) => setLanguage(e.currentTarget.value as Lang)}>
+          {#each LANGUAGES as language (language.id)}<option value={language.id}>{language.name}</option>{/each}
+        </select>
+      </Row>
+    </div>
+  </section>
+
+  <section class="stack tight">
+    <h2 class="group-title">{t('Data and account')}</h2>
+    <div class="group">
+      <Row
+        icon="cloud"
+        id="line-drive"
+        label={t('Google Drive')}
+        value={driveValue}
+        warn={!app.connected || app.missing}
+        open={() => (app.page = 'drive')}
+      />
+      {#if app.readOnly}
+        <Row
+          icon="lock"
+          label={t('Password')}
+          value={t('The password of this backup is changed in the app that made it, XkyHold-wd or XkyHold-lx.')}
+        />
+      {:else}
+        <Row icon="lock" id="line-password" label={t('Password')} value={t('Not asked in this browser')} open={() => (app.page = 'password')} />
+      {/if}
+      <Row
+        icon="remove"
+        id="line-remove"
+        label={t('Remove from this browser')}
+        value={t('Your backup stays in Google Drive.')}
+        open={() => (app.page = 'remove')}
+      />
+    </div>
+  </section>
+
+  <section class="stack tight">
+    <h2 class="group-title">{t('Help')}</h2>
+    <div class="group">
+      <Row
+        icon="mail"
+        label={t('Report a problem')}
+        value={t('By email, and you see everything it has.')}
+        open={() => (app.reporting = true)}
+      />
+      <Row icon="info" label={t('Version')} value={__APP_VERSION__}>
+        {#if update.newer}
+          <button class="btn" onclick={reloadForUpdate} disabled={!!app.job}>
+            {update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}
+          </button>
+        {/if}
+      </Row>
+    </div>
   </section>
 {/if}
 
-{#if canBackUp()}
-  <section class="card stack">
-    <h2>{t('Backups')}</h2>
-    <div>
-      <label for="remind">{t('Remind me to back up')}</label>
-      <select id="remind" value={app.remindDays} onchange={(e) => savePreferences({ remindDays: Number(e.currentTarget.value) })}>
-        {#each REMINDER_CHOICES as days}<option value={days}>{reminderLabel(days)}</option>{/each}
-      </select>
-      <p class="small muted">{t('XkyHold never starts a backup by itself. It tells you when one is due and you decide.')}</p>
-    </div>
-    <div>
-      <label for="keep">{t('Keep backups')}</label>
-      <select id="keep" value={app.keepMonths} onchange={(e) => savePreferences({ keepMonths: Number(e.currentTarget.value) })}>
-        {#each KEEP_CHOICES as months}<option value={months}>{keepLabel(months)}</option>{/each}
-      </select>
-      <p class="small muted">{t('Older backups are removed after each new backup. They stay in the Google Drive trash for 30 days.')}</p>
-    </div>
-  </section>
-{/if}
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 
-<section class="card stack">
-  <h2>{t('Google Drive')}</h2>
-  <p class="muted small">
-    {t('Backup “{name}”', { name: app.repoName })}{#if app.account}&nbsp;· {app.account}{/if}
-  </p>
-  <div class="row">
-    {#if app.connected}
-      <button class="btn" onclick={disconnect} disabled={!!app.job}>{t('Sign out of Google')}</button>
-    {:else}
-      <button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button>
-    {/if}
-  </div>
-</section>
+  .head h1:focus {
+    outline: none;
+  }
 
-<section class="card stack">
-  <h2>{t('Password')}</h2>
-  {#if !changing}
-    {#if app.readOnly}
-      <p class="small muted">{t('The password of this backup is changed in the app that made it, XkyHold-wd or XkyHold-lx.')}</p>
-    {:else}
-      <div><button class="btn" onclick={() => ((changing = true), (message = null))} disabled={!app.connected}>{t('Change password…')}</button></div>
-    {/if}
-  {:else}
-    <div>
-      <label for="cur">{useRecoveryKey ? t('Recovery key') : t('Current password')}</label>
-      <input id="cur" type={useRecoveryKey ? 'text' : 'password'} bind:value={current} autocomplete="off" spellcheck="false" />
-      <button class="link small" onclick={() => ((useRecoveryKey = !useRecoveryKey), (current = ''))}>
-        {useRecoveryKey ? t('Use my password instead') : t('I forgot my password')}
-      </button>
-    </div>
-    <div>
-      <label for="new">{t('New password')}</label>
-      <input id="new" type="password" bind:value={next} autocomplete="new-password" />
-    </div>
-    <div>
-      <label for="new2">{t('Confirm password')}</label>
-      <input id="new2" type="password" bind:value={next2} autocomplete="new-password" />
-    </div>
-    {#if next && next.length < MIN_PASSWORD}
-      <p class="small muted">{t('Use at least {n} characters.', { n: MIN_PASSWORD })}</p>
-    {:else if next2 && next !== next2}
-      <p class="small muted">{t('The two passwords are different.')}</p>
-    {/if}
-    <div class="row end">
-      <button class="btn" onclick={() => (changing = false)} disabled={busy}>{t('Cancel')}</button>
-      <button class="btn primary" onclick={savePassword} disabled={busy || !current || next.length < MIN_PASSWORD || next !== next2}>
-        {t('Change password')}
-      </button>
-    </div>
-  {/if}
-  {#if message}
-    <div class="banner {message.ok ? 'ok' : 'warn'}" role="status"><span>{message.text}</span></div>
-  {/if}
-</section>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -5px;
+    padding: 4px 8px 4px 0;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
 
-<section class="card stack">
-  <h2 id="lang">{t('Language')}</h2>
-  <div>
-    <select aria-labelledby="lang" value={i18n.lang} onchange={(e) => setLanguage(e.currentTarget.value as Lang)}>
-      {#each LANGUAGES as language}<option value={language.id}>{language.name}</option>{/each}
-    </select>
-  </div>
-</section>
+  .back:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 
-<section class="card stack">
-  <h2>{t('Help')}</h2>
-  <p class="muted small">{t('Something not working? Tell us what happened. The report goes by email and you see everything it has.')}</p>
-  <div><button class="btn" onclick={() => (app.reporting = true)}>{t('Report a problem…')}</button></div>
-</section>
+  .group-title {
+    margin: 0 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
 
-<section class="card stack">
-  <h2>{t('This browser')}</h2>
-  <p class="muted small">
-    {t('Removes XkyHold’s settings from this browser. Your backup stays in Google Drive, and you can connect to it again with your password.')}
-  </p>
-  {#if !confirmForget}
-    <div><button class="btn danger" onclick={() => (confirmForget = true)}>{t('Remove from this browser…')}</button></div>
-  {:else}
-    <div class="row">
-      <button class="btn danger" onclick={forgetDevice}>{t('Yes, remove')}</button>
-      <button class="btn" onclick={() => (confirmForget = false)}>{t('Cancel')}</button>
-    </div>
-  {/if}
-</section>
+  .group {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .full {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .warn {
+    color: var(--warn);
+  }
+</style>

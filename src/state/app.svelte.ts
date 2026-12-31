@@ -25,6 +25,8 @@ import { clearStore, settings } from './db'
 import { deviceName } from './device'
 
 export type View = 'home' | 'restore' | 'settings'
+/** The parts of Settings with a page of their own. */
+export type Page = 'folders' | 'drive' | 'password' | 'remove'
 export type JobKind = 'backup' | 'restore' | 'check'
 
 export interface Job {
@@ -79,6 +81,8 @@ export const app = $state({
   /** False until the saved setup has been read. */
   ready: false,
   view: 'home' as View,
+  /** The page open inside Settings; null for its list. */
+  page: null as Page | null,
   /** A backup is set up on this device. */
   configured: false,
   repoName: '',
