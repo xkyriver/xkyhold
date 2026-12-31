@@ -13,3 +13,13 @@ export function markReturning(on: boolean): void {
     // no storage: the landing page simply shows itself
   }
 }
+
+/** Which notices were seen here: only the language stays after "Remove from this browser". */
+export function forgetNotices(): void {
+  try {
+    localStorage.removeItem('xkyhold.newsSeen')
+    localStorage.removeItem('xkyhold.updateDismissed')
+  } catch {
+    // no storage, nothing kept
+  }
+}

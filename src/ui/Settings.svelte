@@ -184,6 +184,7 @@
         value={t('By email, and you see everything it has.')}
         open={() => (app.reporting = true)}
       />
+      <Row icon="star" label={t('What’s new')} open={() => (app.newsOpen = true)} />
       <Row icon="info" label={t('Version')} value={__APP_VERSION__}>
         {#if update.newer}
           <button class="btn" onclick={reloadForUpdate} disabled={!!app.job}>

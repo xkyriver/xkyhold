@@ -260,7 +260,7 @@ export const ptPT: Record<string, string> = {
   'Opening the vault…': 'A abrir o cofre…',
   'Looking for the right key…': 'A procurar a chave certa…',
   'Leafing through old backups…': 'A folhear as cópias antigas…',
-  'Travelling in time…': 'A viajar no tempo…',
+  'Traveling in time…': 'A viajar no tempo…',
   'Dusting the archive…': 'A limpar o pó ao arquivo…',
   'Reading the labels…': 'A ler as etiquetas…',
   'Counting the boxes…': 'A contar as caixas…',
@@ -328,12 +328,11 @@ export const ptPT: Record<string, string> = {
   'another disk, not in the backup': 'outro disco, fora da cópia',
   'link': 'ligação',
   'The password of this backup is changed in the app that made it, XkyHold-wd or XkyHold-lx.': 'A palavra-passe desta cópia muda-se na app que a fez, o XkyHold-wd ou o XkyHold-lx.',
-  'There is a new version of XkyHold.': 'Há uma versão nova do XkyHold.',
+  'A new version is available.': 'Há uma versão nova.',
   'You can update when this finishes.': 'Podes atualizar quando isto terminar.',
   'Update': 'Atualizar',
   'To save those folders whole, settings and keys included, install the app for Linux:': 'Para guardar essas pastas inteiras, com configurações e chaves, instala a app para Linux:',
   'To save those folders whole, install the app for Windows:': 'Para guardar essas pastas inteiras, instala a app para Windows:',
-  'There is a new version of XkyHold: {version}.': 'Há uma versão nova do XkyHold: {version}.',
   'Update to {version}': 'Atualizar para a {version}',
 
   // The Google account at the top, and moving to another one
@@ -367,4 +366,10 @@ export const ptPT: Record<string, string> = {
   'Other email app': 'Outro programa de email',
   'Help': 'Ajuda',
   'Close': 'Fechar',
+
+  // What's new
+  'What’s new': 'Novidades',
+  'New': 'Novo',
+  'XkyHold has something new.': 'O XkyHold tem novidades.',
+  'See what’s new': 'Ver novidades',
 }

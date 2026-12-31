@@ -17,7 +17,7 @@ import { pretendOffset, setClockOffset } from '../lib/clock'
 import { formatBytes } from '../lib/format'
 import { t } from '../lib/i18n.svelte'
 import { DEFAULT_KEEP_MONTHS, DEFAULT_REMINDER_DAYS } from '../lib/reminder'
-import { markReturning } from '../lib/returning'
+import { forgetNotices, markReturning } from '../lib/returning'
 import { backupRoots } from './roots'
 import { afterBackup, afterCheck, needsRepair } from './damage'
 import type { Damage } from './damage'
@@ -109,6 +109,8 @@ export const app = $state({
   error: null as string | null,
   /** "Report a problem" is open. */
   reporting: false,
+  /** The list of what's new is open. */
+  newsOpen: false,
   /**
    * The backup was made by XkyHold-lx (format 2): XkyHold restores from it
    * but does not back up into it or remove old backups
@@ -683,6 +685,7 @@ export async function forgetDevice(): Promise<void> {
   await clearStore('settings')
   await clearStore('folders')
   markReturning(false)
+  forgetNotices()
   await removeTemporaryZips()
   keys = null
   Object.assign(app, {

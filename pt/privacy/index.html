@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XkyHold — Privacidade</title>
+    <meta name="description" content="O que o XkyHold guarda no teu navegador, o que vai para o teu Google Drive e o que nunca vê." />
+    <link rel="canonical" href="https://xkyhold.xkyriver.com/pt/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://xkyhold.xkyriver.com/privacy/" />
+    <link rel="alternate" hreflang="pt-PT" href="https://xkyhold.xkyriver.com/pt/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://xkyhold.xkyriver.com/privacy/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#02090b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="XkyHold" />
+    <meta property="og:title" content="XkyHold — Privacidade" />
+    <meta property="og:description" content="O que o XkyHold guarda no teu navegador, o que vai para o teu Google Drive e o que nunca vê." />
+    <meta property="og:url" content="https://xkyhold.xkyriver.com/pt/privacy/" />
+    <meta property="og:image" content="https://xkyhold.xkyriver.com/og-pt.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="XkyHold: as tuas pastas, guardadas. Só tu as consegues ler." />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/privacy.css" />
+    <script type="module" src="/src/landing/landing.ts"></script>
+  </head>
+  <body>
+    <main>
+      <p><a href="/pt/">← XkyHold</a></p>
+
+      <h1>Privacidade</h1>
+      <p class="muted">Última atualização: 26 de dezembro de 2026</p>
+
+      <p>
+        O XkyHold faz cópias de segurança das pastas que escolheres para o teu próprio Google Drive. É uma página
+        web que corre inteiramente no teu navegador. Não existe servidor nem conta do XkyHold, por isso nunca
+        recebemos os teus ficheiros, a tua palavra-passe ou os dados da tua conta Google.
+      </p>
+
+      <h2>O que fica no teu navegador</h2>
+      <ul>
+        <li>As pastas que escolheste e a permissão do navegador para as ler.</li>
+        <li>O nome da cópia de segurança, o endereço de email da tua conta Google e as tuas preferências.</li>
+        <li>
+          Uma etiqueta aleatória que distingue as cópias deste navegador das dos teus outros computadores. Também
+          fica guardada com cada cópia no teu Drive.
+        </li>
+        <li>As chaves que abrem a cópia de segurança, guardadas de forma que o navegador não as pode exportar.</li>
+        <li>A data e o tamanho da última cópia, para o XkyHold te poder dizer quando está na altura da próxima.</li>
+        <li>Que cópias uma verificação encontrou danificadas, para a cópia seguinte as poder reparar.</li>
+        <li>
+          Enquanto o separador estiver aberto, o acesso temporário que a Google dá ao XkyHold para chegar ao teu
+          Drive. Expira em menos de uma hora e é esquecido quando fechas o separador.
+        </li>
+        <li>
+          Depois de restaurares em .zip, uma cópia desse ficheiro no armazenamento privado do navegador, até ao
+          restauro em .zip seguinte.
+        </li>
+      </ul>
+      <p>
+        Podes remover tudo nas Definições, em “Remover deste navegador”. Só fica a língua que escolheste.
+      </p>
+
+      <h2>O que vai para o Google Drive</h2>
+      <ul>
+        <li>
+          Os teus ficheiros, encriptados no teu computador antes de serem enviados. A Google guarda-os, mas não
+          consegue ler o conteúdo, os nomes nem a estrutura de pastas.
+        </li>
+        <li>Ficam numa pasta chamada “XkyHold” no teu próprio Drive, que podes apagar quando quiseres.</li>
+      </ul>
+
+      <h2>O que o XkyHold vê na tua conta Google</h2>
+      <p>
+        O XkyHold pede à Google uma única permissão: ver, criar e apagar apenas os ficheiros que ele próprio cria
+        (<code>drive.file</code>). Não vê mais nada no teu Drive. Lê também o endereço de email da conta, apenas
+        para te mostrar que conta está ligada.
+      </p>
+      <p>
+        A utilização que o XkyHold faz da informação recebida das APIs da Google cumpre a
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Utilizador dos Serviços de API da Google</a>,
+        incluindo os requisitos de Utilização Limitada.
+      </p>
+
+      <h3 id="admins">Para administradores de contas de trabalho ou escola</h3>
+      <p>
+        Se a tua organização limita as apps de terceiros, aprova o XkyHold na consola de administração da Google
+        (Security → Access and data control → API controls → Manage Third-Party App Access) com o ID de cliente OAuth
+        <code>780229057994-s92kffrbro66ok9mmep62v2v94mtd62e.apps.googleusercontent.com</code> e o scope <code>https://www.googleapis.com/auth/drive.file</code>. É o único scope de que
+        o XkyHold precisa; não é preciso marcá-lo como confiável.
+      </p>
+
+      <h2 id="linux">XkyHold-lx, a app para Linux</h2>
+      <p>
+        O XkyHold-lx é instalado no teu computador e faz a cópia de segurança da tua pasta pessoal para o teu Google
+        Drive ou para uma pasta que escolheres, por exemplo num disco externo. Funciona como o XkyHold: sem
+        servidor, sem conta, e tudo é encriptado no teu computador antes de ser guardado.
+      </p>
+      <ul>
+        <li>
+          Na pasta de definições, no teu computador: onde está a cópia de segurança, o endereço de email da tua
+          conta Google, o que guardar, as tuas preferências e a data e o tamanho da última cópia.
+        </li>
+        <li>
+          No porta-chaves do teu ambiente de trabalho (como o GNOME Keyring ou o KWallet): a sessão Google e, se
+          escolheres abrir a cópia sem a palavra-passe, a chave que a abre. Sem porta-chaves, a sessão Google só
+          fica guardada enquanto a janela estiver aberta.
+        </li>
+        <li>
+          No teu computador, cópias encriptadas de partes da cópia de segurança, para ser mais rápido, um registo de
+          erros e a lista dos ficheiros que a última cópia não conseguiu ler (por exemplo ficheiros que não tens
+          permissão para abrir).
+        </li>
+        <li>No Google Drive ou no teu disco: só os teus ficheiros encriptados, como descrito acima.</li>
+      </ul>
+      <p>
+        Pede à Google a mesma única permissão (<code>drive.file</code>) e lê o endereço de email pelo mesmo motivo.
+        Nas Definições, “Remover deste computador” apaga desse computador as definições, a chave e a sessão Google;
+        a cópia de segurança fica onde está.
+      </p>
+      <p id="updates-lx">
+        Para te avisar de versões novas, o XkyHold-lx lê um ficheiro público das suas versões no GitHub (github.com)
+        quando a janela abre, no máximo uma vez por dia. O pedido não leva nada sobre ti nem sobre a tua cópia,
+        apenas o que qualquer download leva, como o teu endereço IP. Podes desligar isto nas Definições, em Acerca.
+        As atualizações só são instaladas quando escolhes “Atualizar”, e só se tiverem a assinatura do programador.
+      </p>
+      <p id="admins-lx">
+        Os administradores de contas de trabalho ou escola aprovam o XkyHold-lx como acima, com o ID de cliente OAuth
+        <code>780229057994-bq9u7g6pf2pk1fiumb84lsoi2pdd1v5j.apps.googleusercontent.com</code> e o mesmo scope.
+      </p>
+
+      <h2 id="windows">XkyHold-wd, a app para Windows</h2>
+      <p>
+        O XkyHold-wd é instalado no teu computador, só para o teu utilizador, e faz a cópia de segurança da tua pasta
+        de utilizador para o teu Google Drive ou para uma pasta que escolheres, por exemplo num disco externo.
+        Funciona como o XkyHold: sem servidor, sem conta, e tudo é encriptado no teu computador antes de ser
+        guardado.
+      </p>
+      <ul>
+        <li>
+          Na pasta de definições, no teu computador (no AppData): onde está a cópia de segurança, o endereço de email
+          da tua conta Google, o que guardar, as tuas preferências e a data e o tamanho da última cópia.
+        </li>
+        <li>
+          No Gestor de Credenciais do Windows: a sessão Google e, se escolheres abrir a cópia sem a palavra-passe, a
+          chave que a abre.
+        </li>
+        <li>
+          No teu computador, cópias encriptadas de partes da cópia de segurança, para ser mais rápido, um registo de
+          erros e a lista dos ficheiros que a última cópia não conseguiu guardar (por exemplo ficheiros que outro
+          programa mantinha abertos).
+        </li>
+        <li>
+          Se ligares os lembretes ou as cópias automáticas: uma tarefa do teu utilizador no Agendador de Tarefas do
+          Windows, e o nome que as notificações mostram. A desinstalação remove os dois.
+        </li>
+        <li>No Google Drive ou no teu disco: só os teus ficheiros encriptados, como descrito acima.</li>
+      </ul>
+      <p>
+        Pede à Google a mesma única permissão (<code>drive.file</code>) e lê o endereço de email pelo mesmo motivo.
+        Nas Definições, “Remover deste computador” apaga desse computador as definições, a chave e a sessão Google;
+        a cópia de segurança fica onde está.
+      </p>
+      <p id="updates-wd">
+        Para te avisar de versões novas, o XkyHold-wd (a partir da versão 1.0.7) lê um ficheiro público das suas
+        versões no GitHub (github.com) quando a janela abre, no máximo uma vez por dia. O pedido não leva nada sobre
+        ti nem sobre a tua cópia, apenas o que qualquer download leva, como o teu endereço IP. Podes desligar isto nas
+        Definições, em “Versão e atualizações”. Nunca descarrega nem instala uma versão nova sozinho.
+      </p>
+      <p id="admins-wd">
+        Os administradores de contas de trabalho ou escola aprovam o XkyHold-wd como acima, com o ID de cliente OAuth
+        <code>780229057994-0583pofk3onqt68ijqlip77ahvi5julr.apps.googleusercontent.com</code> e o mesmo scope.
+      </p>
+
+      <h2>O que não fazemos</h2>
+      <ul>
+        <li>Sem estatísticas, sem publicidade, sem cookies, sem rastreio.</li>
+        <li>Sem pedidos a terceiros além da Google, para iniciar sessão e para o teu Drive, e, no XkyHold-lx e no XkyHold-wd, o GitHub, para procurar versões novas.</li>
+      </ul>
+
+      <h2 id="reports">Se reportares um problema</h2>
+      <p>
+        “Reportar um problema” prepara um email que és tu a enviar, a partir do teu endereço. Leva o que escreveres e,
+        se não os desligares, detalhes técnicos que podes ler antes: a versão, o teu navegador ou sistema, o idioma, o
+        tipo de destino, e o tipo e a hora dos erros recentes. Nunca leva os nomes dos teus ficheiros ou pastas, a tua
+        palavra-passe ou as tuas chaves. Usamos a tua mensagem e o teu endereço só para te responder e corrigir o
+        problema.
+      </p>
+
+      <h2>Se te esqueceres da palavra-passe</h2>
+      <p>
+        Só a tua palavra-passe ou a tua chave de recuperação abrem a cópia de segurança. Não temos nenhuma das
+        duas e não conseguimos recuperar os teus ficheiros.
+      </p>
+
+      <p>Vê também os <a href="/pt/terms/">termos de utilização</a>.</p>
+
+      <h2>Contacto</h2>
+      <p>Privacidade: <a href="mailto:privacy@xkyhold.xkyriver.com">privacy@xkyhold.xkyriver.com</a><br />Problemas e ajuda: <a href="mailto:support@xkyhold.xkyriver.com">support@xkyhold.xkyriver.com</a></p>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <span class="brand small-brand"><img src="/favicon.svg" alt="" width="20" height="20" /> XkyHold</span>
+        <nav class="foot-links" aria-label="Mais">
+          <a href="/app/">Abrir a app</a>
+          <a href="mailto:support@xkyhold.xkyriver.com">Reportar um problema</a>
+          <a href="/pt/privacy/">Privacidade</a>
+          <a href="/pt/terms/">Termos</a>
+          <a href="https://github.com/xkyriver/xkyhold">Código-fonte</a>
+          <a href="/privacy/" hreflang="en" lang="en" data-set-lang="en">English</a>
+          <a href="https://xkyriver.com/pt/">Mais apps da XKYRIVER</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

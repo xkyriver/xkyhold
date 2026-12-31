@@ -57,4 +57,36 @@ hr {
 
 code {
   font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.foot-row,
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.foot-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot-links a:hover {
+  color: var(--text);
 }

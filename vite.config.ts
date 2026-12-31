@@ -40,7 +40,7 @@ export default defineConfig({
   // The OAuth client only accepts registered origins, so the dev port is fixed.
   server: { port: 5173, strictPort: true },
   // The landing page in English (/) and Portuguese (/pt/), the Linux and
-  // Windows apps' pages (/linux/, /windows/ and their /pt/ twins), and the
+  // Windows apps' pages, privacy and terms (each with its /pt/ twin), and the
   // app itself (/app/).
   build: {
     // Not "assets": up to 1.2.6 browsers were told to keep those files for a
@@ -54,6 +54,10 @@ export default defineConfig({
         'linux-pt': 'pt/linux/index.html',
         windows: 'windows/index.html',
         'windows-pt': 'pt/windows/index.html',
+        privacy: 'privacy/index.html',
+        'privacy-pt': 'pt/privacy/index.html',
+        terms: 'terms/index.html',
+        'terms-pt': 'pt/terms/index.html',
         app: 'app/index.html',
       },
     },

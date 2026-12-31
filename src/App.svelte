@@ -1,6 +1,7 @@
 <script lang="ts">
   import { i18n, t } from './lib/i18n.svelte'
   import { landingHref } from './lib/landing'
+  import { markNewsSeen, unseenNews } from './lib/news'
   import { reminder } from './lib/reminder'
   import { app, backupNow, canBackUp, caps, forgetBackup, signIn, start } from './state/app.svelte'
   import type { View } from './state/app.svelte'
@@ -11,6 +12,7 @@
   import Report from './ui/Report.svelte'
   import Restore from './ui/Restore.svelte'
   import Settings from './ui/Settings.svelte'
+  import WhatsNew from './ui/WhatsNew.svelte'
   import Wizard from './ui/Wizard.svelte'
 
   const tabs: { id: View; label: string }[] = [
@@ -26,6 +28,19 @@
   /** The wizard is up to move to another Google account. */
   let switching = $state(false)
   let wizard = $state<ReturnType<typeof Wizard>>()
+
+  // Said once, on the first screen that is not the wizard. Read before
+  // start(), which notes that a backup is set up here.
+  const unseen = unseenNews()
+  let newsNotice = $state(unseen.length > 0)
+  $effect(() => {
+    if (newsNotice && app.ready && !inWizard && !update.waiting) markNewsSeen()
+  })
+
+  function openNews() {
+    newsNotice = false
+    app.newsOpen = true
+  }
 
   void start().then(() => (inWizard = !app.configured))
   startUpdateChecks()
@@ -87,9 +102,7 @@
     {#if update.waiting}
       <div class="banner info" role="status">
         <span>
-          {update.version
-            ? t('There is a new version of XkyHold: {version}.', { version: update.version })
-            : t('There is a new version of XkyHold.')}
+          {t('A new version is available.')}
           {#if app.job}<span class="small muted">{t('You can update when this finishes.')}</span>{/if}
         </span>
         <button class="btn primary" onclick={reloadForUpdate} disabled={!!app.job}>{t('Update')}</button>
@@ -107,6 +120,13 @@
     {:else if inWizard}
       <Wizard bind:this={wizard} done={finishWizard} {switching} />
     {:else}
+      {#if newsNotice && !update.waiting}
+        <div class="banner info" role="status">
+          <span>{t('XkyHold has something new.')}</span>
+          <button class="btn" onclick={openNews}>{t('See what’s new')}</button>
+          <button class="link" onclick={() => (newsNotice = false)}>{t('Dismiss')}</button>
+        </div>
+      {/if}
       {#if app.missing && app.view === 'settings'}
         <!-- Home and Restore say it themselves. -->
         <div class="banner warn" role="alert">
@@ -166,12 +186,15 @@
       {/if}
     </span>
     <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
-    <a href="/privacy.html{i18n.lang === 'pt-PT' ? '#pt' : ''}">{t('Privacy')}</a>
-    <a href="/terms.html{i18n.lang === 'pt-PT' ? '#pt' : ''}">{t('Terms')}</a>
+    <a href="{i18n.lang === 'pt-PT' ? '/pt' : ''}/privacy/">{t('Privacy')}</a>
+    <a href="{i18n.lang === 'pt-PT' ? '/pt' : ''}/terms/">{t('Terms')}</a>
     <a href="https://github.com/xkyriver/xkyhold">{t('Source code')}</a>
   </footer>
 </div>
 
 {#if app.reporting}
   <Report close={() => (app.reporting = false)} />
+{/if}
+{#if app.newsOpen}
+  <WhatsNew {unseen} close={() => (app.newsOpen = false)} />
 {/if}

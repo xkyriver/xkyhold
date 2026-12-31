@@ -18,7 +18,7 @@
     t('Opening the vault…'),
     t('Looking for the right key…'),
     t('Leafing through old backups…'),
-    t('Travelling in time…'),
+    t('Traveling in time…'),
     t('Dusting the archive…'),
     t('Reading the labels…'),
     t('Counting the boxes…'),

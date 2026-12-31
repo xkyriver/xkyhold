@@ -45,11 +45,12 @@ describe('formatWhen', () => {
   const now = new Date(2026, 10, 11, 18, 0)
 
   it('says today and yesterday', () => {
-    expect(formatWhen(new Date(2026, 10, 11, 9, 12).toISOString(), now, 'en')).toMatch(/^Today, 09:12/)
-    expect(formatWhen(new Date(2026, 10, 10, 23, 59).toISOString(), now, 'pt-PT')).toMatch(/^Ontem, 23:59/)
+    expect(formatWhen(new Date(2026, 10, 11, 9, 12).toISOString(), now, 'en')).toBe('Today, 09:12')
+    expect(formatWhen(new Date(2026, 10, 10, 23, 59).toISOString(), now, 'pt-PT')).toBe('Ontem, 23:59')
   })
 
   it('gives a full date for older backups', () => {
-    expect(formatWhen(new Date(2026, 9, 3, 8, 5).toISOString(), now, 'pt-PT')).toBe('3 de outubro de 2026, 08:05')
+    expect(formatWhen(new Date(2026, 9, 3, 8, 5).toISOString(), now, 'pt-PT')).toBe('03/10/2026, 08:05')
+    expect(formatWhen(new Date(2026, 9, 3, 20, 5).toISOString(), now, 'en')).toBe('03/10/2026, 20:05')
   })
 })
