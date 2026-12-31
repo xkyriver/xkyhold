@@ -6,6 +6,7 @@
   import type { View } from './state/app.svelte'
   import { notNow, reloadForUpdate, startUpdateChecks, update } from './state/update.svelte'
   import AccountMenu from './ui/AccountMenu.svelte'
+  import Loading from './ui/Loading.svelte'
   import Home from './ui/Home.svelte'
   import Report from './ui/Report.svelte'
   import Restore from './ui/Restore.svelte'
@@ -102,7 +103,7 @@
         <p class="small"><a href={landingHref()}>{t('What is XkyHold?')}</a></p>
       </section>
     {:else if !app.ready}
-      <p class="muted">{t('Loading…')}</p>
+      <Loading local />
     {:else if inWizard}
       <Wizard bind:this={wizard} done={finishWizard} {switching} />
     {:else}

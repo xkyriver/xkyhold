@@ -393,3 +393,13 @@ Decisões do proprietário, escritas nas convenções das apps XKYRIVER. Mudou n
 - Sem sessão no Google, a palavra-passe já não é um botão desativado: o ecrã diz que é preciso entrar e tem o botão. Numa cópia da lx ou da wd, a linha diz onde se muda.
 - **Rodapé:** na assinatura, só "xkyriver" fica em destaque. Igual nas três apps.
 - Visto no navegador com dados inventados: telemóvel em claro e português, computador em escuro e inglês, abrir e voltar só com teclado, cópia só de leitura. Por ver: com uma conta Google e uma cópia a sério.
+
+## 27. Frases de espera (31/12/2026)
+
+Decisão do proprietário, escrita nas convenções das apps XKYRIVER. Feito, ainda por publicar.
+
+- `src/ui/Loading.svelte`, com as mesmas frases da XkyHold-lx: um sinal a rodar e uma frase que muda a cada 1,5 segundos. Uma espera curta só mostra a primeira, e os leitores de ecrã só ouvem essa.
+- Onde: abrir a app, abrir a cópia (Início e Restaurar), procurar as cópias no assistente e abrir uma pasta ao restaurar, que antes não mostrava nada. A lista de pastas em "Deixar de fora…" fica com texto simples, por ser uma linha pequena.
+- Não aparecem durante a cópia, o restauro, a verificação, a reparação e a limpeza, que continuam a dizer o que está a acontecer.
+- Sem rede, as frases param e a app diz que não há ligação. O motor ainda insiste uns segundos antes de dar erro, e as frases esconderiam isso.
+- Visto no navegador com uma espera simulada, no Início e no Restaurar, em inglês e português. Por ver: no assistente e numa pasta a sério, com o Google Drive.

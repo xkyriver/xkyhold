@@ -21,6 +21,7 @@
   } from '../state/app.svelte'
   import type { View } from '../state/app.svelte'
   import Folders from './Folders.svelte'
+  import Loading from './Loading.svelte'
 
   // With `switching`, a backup is already set up here: this moves to another
   // Google account, and nothing changes until a backup there is open.
@@ -202,7 +203,7 @@
   {:else if step === 'choose'}
     <h1>{t('Your backup')}</h1>
     {#if existing === null}
-      <p class="muted">{error ? '' : t('Looking for your backups…')}</p>
+      {#if !error}<Loading label={t('Looking for your backups…')} />{/if}
       {#if error}<button class="btn" onclick={loadBackups} disabled={busy}>{t('Try again')}</button>{/if}
     {:else}
       {#if existing.length > 0}

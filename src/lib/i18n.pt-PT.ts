@@ -256,6 +256,20 @@ export const ptPT: Record<string, string> = {
   'Another device is using this backup right now. Try again in a few minutes.':
     'Outro dispositivo está a usar esta cópia de segurança neste momento. Tenta novamente dentro de alguns minutos.',
 
+  // Waiting
+  'Opening the vault…': 'A abrir o cofre…',
+  'Looking for the right key…': 'A procurar a chave certa…',
+  'Leafing through old backups…': 'A folhear as cópias antigas…',
+  'Travelling in time…': 'A viajar no tempo…',
+  'Dusting the archive…': 'A limpar o pó ao arquivo…',
+  'Reading the labels…': 'A ler as etiquetas…',
+  'Counting the boxes…': 'A contar as caixas…',
+  'Waking the archivist…': 'A acordar o arquivista…',
+  'Turning the clock back…': 'A andar com o relógio para trás…',
+  'Polishing the padlock…': 'A polir o cadeado…',
+  'Following the breadcrumbs…': 'A seguir as migalhas…',
+  'Looking under the mattress…': 'A espreitar debaixo do colchão…',
+  'There is no internet connection. Check it to continue.': 'Não há ligação à internet. Verifica-a para continuar.',
   // Settings
   '{names} and {n} more': '{names} e mais {n}',
   'XkyHold never starts a backup by itself.': 'O XkyHold nunca inicia uma cópia sozinho.',

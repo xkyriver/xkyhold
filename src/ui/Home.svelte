@@ -4,6 +4,7 @@
   import { reminder } from '../lib/reminder'
   import { needsRepair } from '../state/damage'
   import { allowFolders, app, backupNow, canBackUp, caps, forgetBackup, retryOpen, signIn, stopJob } from '../state/app.svelte'
+  import Loading from './Loading.svelte'
   import MissingBackup from './MissingBackup.svelte'
 
   const last = $derived(app.lastBackup)
@@ -70,7 +71,8 @@
       <p class="small muted">{t('Keep this page open until the backup finishes.')}</p>
     {:else}
       {#if app.opening}
-        <h1>{t('Opening your backup…')}</h1>
+        <h1>{t('Your backup')}</h1>
+        <div><Loading label={t('Opening your backup…')} /></div>
       {:else if last && damaged}
         <h1>{t('Your backup needs repair')}</h1>
         <p class="muted">{t('A check found missing or damaged data in Google Drive. Make a new backup now: it sends again everything this computer still has.')}</p>

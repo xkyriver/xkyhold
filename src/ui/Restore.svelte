@@ -17,6 +17,7 @@
     signIn,
     stopJob,
   } from '../state/app.svelte'
+  import Loading from './Loading.svelte'
   import MissingBackup from './MissingBackup.svelte'
 
   interface Level {
@@ -94,7 +95,11 @@
 {:else if !app.loaded}
   <section class="card stack">
     <h1>{t('Restore')}</h1>
-    <p class="muted">{app.opening ? t('Opening your backup…') : app.connected ? t('Your backup could not be opened.') : t('Connect to Google Drive to back up or restore.')}</p>
+    {#if app.opening}
+      <Loading label={t('Opening your backup…')} />
+    {:else}
+      <p class="muted">{app.connected ? t('Your backup could not be opened.') : t('Connect to Google Drive to back up or restore.')}</p>
+    {/if}
     {#if !app.opening && !app.connected}
       <div><button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button></div>
     {:else if !app.opening}
@@ -143,7 +148,7 @@
       <p class="muted">{t('This folder is empty.')}</p>
     {:else}
       <div class="row between small">
-        <span class="muted">{t('Tick the files and folders you want back.')}</span>
+        {#if loading}<Loading />{:else}<span class="muted">{t('Tick the files and folders you want back.')}</span>{/if}
         <button class="link" onclick={() => toggleAll(chosen.length < level.entries.length)}>
           {chosen.length < level.entries.length ? t('Select all') : t('Select none')}
         </button>
