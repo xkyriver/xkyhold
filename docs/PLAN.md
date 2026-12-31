@@ -385,7 +385,7 @@ Encontrado pelo agente ao publicar a 1.2.6; já existia antes. Corrigido na vers
 
 ## 26. Definições agrupadas e assinatura do rodapé (31/12/2026)
 
-Decisões do proprietário, escritas nas convenções das apps XKYRIVER. Feito, ainda por publicar.
+Decisões do proprietário, escritas nas convenções das apps XKYRIVER. Mudou na versão 1.2.8, publicada no mesmo dia pelo agente, a pedido do proprietário. Na XkyHold-lx e na XkyHold-wd, o rodapé sai com a próxima versão de cada uma.
 
 - **Definições:** em vez de um cartão por assunto, quatro grupos: Cópia de segurança (pastas, lembrete, manter cópias), Este navegador (idioma), Dados e conta (Google Drive, palavra-passe, remover deste navegador) e Ajuda (reportar um problema, versão). Cada linha mostra o estado atual. O modelo é o da XkyHold-lx (`src/ui/Row.svelte`, `src/ui/Icon.svelte`).
 - **Ecrã próprio** (`app.page`) para as pastas, o Google Drive, a palavra-passe e remover deste navegador. O foco vai para o título ao abrir e volta à linha ao fechar.
