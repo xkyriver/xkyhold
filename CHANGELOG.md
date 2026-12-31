@@ -4,7 +4,7 @@ Versions follow `major.minor.patch`: minor for something new, patch for fixes.
 
 ## 1.3.0 (2026-12-31)
 
-- **What's new**, in Settings, lists the versions in English and Portuguese. After an update the app says once that there is something new
+- **What's new**, in Settings, lists the versions in English and Portuguese. After an update the app says that there is something new, and shows only what you have not seen yet
 - Dates are DD/MM/YYYY with a 24-hour clock in both languages
 - Privacy and terms have a page for each language; the old addresses still work. Privacy now says who is responsible, who delivers the site, for how long data is kept, that emails about problems are deleted at most 12 months after the problem is solved, and your rights. The terms now have a part about fair use
 - The technical details of a problem report say whether the app is installed and whether there is a connection

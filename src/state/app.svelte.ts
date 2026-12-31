@@ -109,8 +109,8 @@ export const app = $state({
   error: null as string | null,
   /** "Report a problem" is open. */
   reporting: false,
-  /** The list of what's new is open. */
-  newsOpen: false,
+  /** What's new is open: what was not seen yet (from the notice), or all of it. */
+  newsOpen: null as 'unseen' | 'all' | null,
   /**
    * The backup was made by XkyHold-lx (format 2): XkyHold restores from it
    * but does not back up into it or remove old backups

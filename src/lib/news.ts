@@ -77,8 +77,6 @@ export const NEWS: News[] = [
 
 /** The last version whose news this browser showed. */
 export const SEEN_KEY = 'xkyhold.newsSeen'
-/** The last version that did not keep it. */
-const BEFORE = '1.2.9'
 
 /** Is `a` a higher version than `b`? Both are x.y.z. */
 export function higher(a: string, b: string): boolean {
@@ -96,12 +94,12 @@ type Store = Pick<Storage, 'getItem' | 'setItem'>
 export function unseenNews(news = NEWS, running = __APP_VERSION__, kept?: Store): News[] {
   try {
     const store = kept ?? localStorage
-    let seen = store.getItem(SEEN_KEY)
-    if (!/^\d+\.\d+\.\d+$/.test(seen ?? '')) {
-      seen = store.getItem(RETURNING_KEY) === '1' ? BEFORE : running
-      if (seen === running) store.setItem(SEEN_KEY, running)
-    }
-    return news.filter((n) => higher(n.version, seen!))
+    const seen = store.getItem(SEEN_KEY)
+    if (seen && /^\d+\.\d+\.\d+$/.test(seen)) return news.filter((n) => higher(n.version, seen))
+    // Used before, with no version kept: only this one, never the whole list.
+    const current = store.getItem(RETURNING_KEY) === '1' ? news.filter((n) => n.version === running) : []
+    if (current.length === 0) store.setItem(SEEN_KEY, running)
+    return current
   } catch {
     // no storage: it would show every time
     return []

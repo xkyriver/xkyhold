@@ -372,4 +372,5 @@ export const ptPT: Record<string, string> = {
   'New': 'Novo',
   'XkyHold has something new.': 'O XkyHold tem novidades.',
   'See what’s new': 'Ver novidades',
+  'See all': 'Ver todas',
 }

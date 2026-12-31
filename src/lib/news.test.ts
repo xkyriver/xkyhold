@@ -18,9 +18,19 @@ describe('news', () => {
     expect(unseen()).toEqual([])
   })
 
-  it('shows what is new to someone who used a version without this list', () => {
+  it('shows only this version to someone who used one that kept nothing', () => {
     kept.set(RETURNING_KEY, '1')
-    expect(unseen()).toEqual(['1.10.0', '1.9.0', '1.3.0'])
+    expect(unseen()).toEqual(['1.10.0'])
+    // Until the notice is opened or closed.
+    expect(unseen()).toEqual(['1.10.0'])
+    markNewsSeen('1.10.0', store)
+    expect(unseen()).toEqual([])
+  })
+
+  it('says nothing to them when this version is a fix, and starts from it', () => {
+    kept.set(RETURNING_KEY, '1')
+    expect(unseen('1.9.1')).toEqual([])
+    expect(unseen('1.10.0')).toEqual(['1.10.0'])
   })
 
   it('shows every version skipped, once', () => {

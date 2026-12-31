@@ -408,7 +408,7 @@ Decisão do proprietário, escrita nas convenções das apps XKYRIVER. Mudou na 
 
 Correções autorizadas pelo proprietário. Estão na versão 1.3.0, **por publicar**. O que fica diferente das convenções, e porquê, está em `docs/DECISIONS.md`.
 
-- **Novidades:** lista em Definições → Ajuda (`src/lib/news.ts`, `src/ui/WhatsNew.svelte`) e um aviso, uma vez por versão e por navegador (`xkyhold.newsSeen`). Quem é novo não o vê; uma correção não avisa. "Remover deste navegador" também apaga esta marca.
+- **Novidades:** lista em Definições → Ajuda (`src/lib/news.ts`, `src/ui/WhatsNew.svelte`) e um aviso, uma vez por versão e por navegador (`xkyhold.newsSeen`). Aberta pelo aviso, a janela mostra só o que falta ver, com "Ver todas"; pelas Definições, a lista completa. Abrir ou fechar o aviso marca a versão como vista. Quem é novo não o vê; quem não tem versão guardada vê só a atual; uma correção não avisa. "Remover deste navegador" também apaga esta marca.
 - **`CHANGELOG.md`**, com um teste que o compara com a versão e com as novidades. Depois de publicar, `scripts/tag.mjs` marca o commit com `vX.Y.Z`; enviar a etiqueta para o GitHub é à parte. As versões até à 1.2.9 não têm etiqueta.
 - **Privacidade e termos** com uma página por língua: `/privacy/`, `/terms/` e as mesmas em `/pt/`. O texto é o mesmo, palavra por palavra. Os endereços antigos continuam a funcionar, incluindo os que a XkyHold-lx e a XkyHold-wd abrem (`/privacy.html#linux-pt`).
 - **Site:** `sitemap.xml`, `robots.txt`, rodapé igual em todas as páginas, perguntas sobre onde ficam os ficheiros e como pedir ajuda, descrição da imagem de partilha, ícone para telemóveis (maskable). `src/lib/site.test.ts` verifica as páginas.

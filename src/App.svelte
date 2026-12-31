@@ -29,17 +29,19 @@
   let switching = $state(false)
   let wizard = $state<ReturnType<typeof Wizard>>()
 
-  // Said once, on the first screen that is not the wizard. Read before
-  // start(), which notes that a backup is set up here.
+  // Read before start(), which notes that a backup is set up here. Opening
+  // or closing the notice marks this version as seen.
   const unseen = unseenNews()
   let newsNotice = $state(unseen.length > 0)
-  $effect(() => {
-    if (newsNotice && app.ready && !inWizard && !update.waiting) markNewsSeen()
-  })
+
+  function closeNotice() {
+    newsNotice = false
+    markNewsSeen()
+  }
 
   function openNews() {
-    newsNotice = false
-    app.newsOpen = true
+    closeNotice()
+    app.newsOpen = 'unseen'
   }
 
   void start().then(() => (inWizard = !app.configured))
@@ -124,7 +126,7 @@
         <div class="banner info" role="status">
           <span>{t('XkyHold has something new.')}</span>
           <button class="btn" onclick={openNews}>{t('See what’s new')}</button>
-          <button class="link" onclick={() => (newsNotice = false)}>{t('Dismiss')}</button>
+          <button class="link" onclick={closeNotice}>{t('Dismiss')}</button>
         </div>
       {/if}
       {#if app.missing && app.view === 'settings'}
@@ -196,5 +198,5 @@
   <Report close={() => (app.reporting = false)} />
 {/if}
 {#if app.newsOpen}
-  <WhatsNew {unseen} close={() => (app.newsOpen = false)} />
+  <WhatsNew {unseen} onlyUnseen={app.newsOpen === 'unseen'} close={() => (app.newsOpen = null)} />
 {/if}
