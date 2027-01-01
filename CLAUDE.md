@@ -5,6 +5,11 @@ user's own Google Drive. Web successor of BackMa. Full plan, architecture and
 phases: `docs/PLAN.md`. Opening the app to the public: `docs/LAUNCH.md`. Repository format: `docs/FORMAT.md` — the
 engine must match it; change the spec first, then the code.
 
+XkyHold follows the conventions of all XKYRIVER apps: `docs/CONVENTIONS.md` in
+the `xkyriver.com` project, next to this one. It is private: without that
+folder, this file and `docs/DECISIONS.md` are enough. What is different here,
+and why, is in `docs/DECISIONS.md`.
+
 ## Principles
 
 - Target users are non-technical. If a feature needs explanation, it is
