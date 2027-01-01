@@ -2,6 +2,11 @@
 
 Versions follow `major.minor.patch`: minor for something new, patch for fixes.
 
+## 1.4.0 (2027-01-01)
+
+- "Sign out of Google" is at the bottom of Settings, in sight. It is still in the account menu
+- **About**, in Settings, says what the app does, its version, who makes it, and has the links that were at the bottom of every screen. While setting up, the words at the bottom open it
+
 ## 1.3.0 (2026-12-31)
 
 - **What's new**, in Settings, lists the versions in English and Portuguese. After an update the app says that there is something new, and shows only what you have not seen yet

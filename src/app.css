@@ -396,10 +396,6 @@ progress {
   color: var(--muted);
 }
 
-.footer a {
-  color: inherit;
-}
-
 /* The author's credit, as in XkyNext: never translated. */
 .footer .credit {
   color: var(--accent);
@@ -453,8 +449,4 @@ progress {
 .footer .link {
   font-size: inherit;
   color: inherit;
-}
-
-.footer .update {
-  color: var(--accent);
 }

@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
@@ -15,6 +16,10 @@ function buildId(): string {
   }
 }
 const BUILD = buildId()
+
+/** When this version came out, DD/MM/YYYY: its line in CHANGELOG.md. */
+const changelog = readFileSync(new URL('./CHANGELOG.md', import.meta.url), 'utf8')
+const released = new RegExp(`^## ${pkg.version.replaceAll('.', '\\.')} \\((\\d{4})-(\\d\\d)-(\\d\\d)\\)$`, 'm').exec(changelog)
 
 /** Writes /version.json next to the pages (served with no-store). */
 function versionFile(): Plugin {
@@ -46,6 +51,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [svelte(), versionFile(), controller(loadEnv(mode, process.cwd(), 'XKYHOLD_').XKYHOLD_CONTROLLER?.trim() || 'xkyriver')],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __APP_DATE__: JSON.stringify(released ? `${released[3]}/${released[2]}/${released[1]}` : ''),
     __APP_BUILD__: JSON.stringify(BUILD),
   },
   // The OAuth client only accepts registered origins, so the dev port is fixed.

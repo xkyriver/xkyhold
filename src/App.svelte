@@ -6,6 +6,7 @@
   import { app, backupNow, canBackUp, caps, forgetBackup, signIn, start } from './state/app.svelte'
   import type { View } from './state/app.svelte'
   import { notNow, reloadForUpdate, startUpdateChecks, update } from './state/update.svelte'
+  import AboutDialog from './ui/AboutDialog.svelte'
   import AccountMenu from './ui/AccountMenu.svelte'
   import Loading from './ui/Loading.svelte'
   import Home from './ui/Home.svelte'
@@ -27,6 +28,7 @@
   let inWizard = $state(false)
   /** The wizard is up to move to another Google account. */
   let switching = $state(false)
+  let aboutOpen = $state(false)
   let wizard = $state<ReturnType<typeof Wizard>>()
 
   // Read before start(), which notes that a backup is set up here. Opening
@@ -180,20 +182,20 @@
     {/if}
   </main>
 
+  {#snippet signature()}XkyHold v{__APP_VERSION__} by <span class="credit">xkyriver</span> on xion{/snippet}
   <footer class="footer">
-    <span>
-      XkyHold v{__APP_VERSION__} by <span class="credit">xkyriver</span> on xion
-      {#if update.newer}
-        · <button class="link update" onclick={reloadForUpdate} disabled={!!app.job}>{update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}</button>
-      {/if}
-    </span>
-    <button class="link" onclick={() => (app.reporting = true)}>{t('Report a problem')}</button>
-    <a href="{i18n.lang === 'pt-PT' ? '/pt' : ''}/privacy/">{t('Privacy')}</a>
-    <a href="{i18n.lang === 'pt-PT' ? '/pt' : ''}/terms/">{t('Terms')}</a>
-    <a href="https://github.com/xkyriver/xkyhold">{t('Source code')}</a>
+    {#if app.ready && !inWizard && caps.mode !== 'unsupported'}
+      <span>{@render signature()}</span>
+    {:else}
+      <!-- No Settings yet, so About opens from here. -->
+      <button class="link" onclick={() => (aboutOpen = true)}>{@render signature()}</button>
+    {/if}
   </footer>
 </div>
 
+{#if aboutOpen}
+  <AboutDialog close={() => (aboutOpen = false)} />
+{/if}
 {#if app.reporting}
   <Report close={() => (app.reporting = false)} />
 {/if}

@@ -7,7 +7,8 @@
   import { KEEP_CHOICES, REMINDER_CHOICES } from '../lib/reminder'
   import { app, canBackUp, disconnect, forgetDevice, savePreferences, signIn } from '../state/app.svelte'
   import type { Page } from '../state/app.svelte'
-  import { reloadForUpdate, update } from '../state/update.svelte'
+  import { update } from '../state/update.svelte'
+  import About from './About.svelte'
   import Folders from './Folders.svelte'
   import Icon from './Icon.svelte'
   import Row from './Row.svelte'
@@ -18,6 +19,7 @@
     drive: { label: 'Google Drive' },
     password: { label: 'Password' },
     remove: { label: 'Remove from this browser' },
+    about: { label: 'About' },
   }
 
   let confirmForget = $state(false)
@@ -77,16 +79,14 @@
         <p class="small muted">{t('Backup')}</p>
         <p class="full">{app.repoName}</p>
       </div>
-      <div>
-        {#if app.connected}
-          <button class="btn" onclick={disconnect} disabled={!!app.job}>{t('Sign out of Google')}</button>
-        {:else}
-          <button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button>
-        {/if}
-      </div>
+      {#if !app.connected}
+        <div><button class="btn primary" onclick={signIn}>{t('Continue with Google')}</button></div>
+      {/if}
     </section>
   {:else if app.page === 'password'}
     <Password />
+  {:else if app.page === 'about'}
+    <About />
   {:else}
     <section class="card stack">
       <p>
@@ -185,15 +185,24 @@
         open={() => (app.reporting = true)}
       />
       <Row icon="star" label={t('What’s new')} open={() => (app.newsOpen = 'all')} />
-      <Row icon="info" label={t('Version')} value={__APP_VERSION__}>
-        {#if update.newer}
-          <button class="btn" onclick={reloadForUpdate} disabled={!!app.job}>
-            {update.version && update.version !== __APP_VERSION__ ? t('Update to {version}', { version: update.version }) : t('Update')}
-          </button>
-        {/if}
-      </Row>
+      <Row
+        icon="info"
+        id="line-about"
+        label={t('About')}
+        value={update.newer && update.version && update.version !== __APP_VERSION__
+          ? t('Version {v} is available', { v: update.version })
+          : update.newer
+            ? t('A new version is available.')
+            : t('Version {v}', { v: __APP_VERSION__ })}
+        open={() => (app.page = 'about')}
+      />
     </div>
   </section>
+
+  {#if app.connected}
+    <!-- Last, and outside the groups, so that nobody has to look for it. -->
+    <button class="btn block" onclick={disconnect} disabled={!!app.job || app.opening}>{t('Sign out of Google')}</button>
+  {/if}
 {/if}
 
 <style>

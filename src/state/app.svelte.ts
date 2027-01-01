@@ -26,7 +26,7 @@ import { deviceName } from './device'
 
 export type View = 'home' | 'restore' | 'settings'
 /** The parts of Settings with a page of their own. */
-export type Page = 'folders' | 'drive' | 'password' | 'remove'
+export type Page = 'folders' | 'drive' | 'password' | 'remove' | 'about'
 export type JobKind = 'backup' | 'restore' | 'check'
 
 export interface Job {

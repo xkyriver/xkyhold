@@ -69,3 +69,6 @@ XkyHold is free software under the [GNU Affero General Public License,
 version 3](LICENSE) (AGPL-3.0-only). If you run a modified version for other
 people, for example on your own website, you must offer them its source
 code under the same license.
+
+The picture of xkyriver (`public/xkyriver.webp`) is not covered by this
+license: all rights reserved.
