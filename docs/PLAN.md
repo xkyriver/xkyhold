@@ -429,7 +429,7 @@ Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secç�
 
 ## 30. Escolher a conta do Gmail ao reportar um problema (01/01/2027)
 
-Decisão do proprietário, nas convenções (secção 7). Na versão 1.4.1, **por publicar**.
+Decisão do proprietário, nas convenções (secção 7). Na versão 1.4.1, publicada a 01/01/2027 pelo agente, com o "sim" do proprietário (etiqueta `v1.4.1` em `13a5f4c`).
 
 - "Abrir no Gmail" passa sempre pela pergunta da Google sobre que conta usar. Antes abria na primeira conta com sessão no navegador. A XkyHold não guarda endereços em nenhum servidor, por isso tanto faz de que conta vem o email.
 - O limite de comprimento mede o endereço completo; o texto é codificado duas vezes e cabe menos.
