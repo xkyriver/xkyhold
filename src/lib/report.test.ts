@@ -60,35 +60,21 @@ describe('the email', () => {
     expect([...url.searchParams.keys()]).toEqual(['subject', 'body'])
   })
 
-  it('opens in Gmail in the account of the app, with the same address, subject and text', () => {
-    const address = gmail('a & b', 'Não abre?\nx: 1', 'ana+x@example.com')!
-    // A bare "+" would be read as a space.
-    expect(address).toContain('?authuser=ana%2Bx%40example.com&')
-    const url = new URL(address)
-    expect(url.searchParams.get('authuser')).toBe('ana+x@example.com')
-    expect(url.origin + url.pathname).toBe('https://mail.google.com/mail/')
-    expect(url.searchParams.get('to')).toBe(SUPPORT)
-    expect(url.searchParams.get('su')).toBe('a & b')
-    expect(url.searchParams.get('body')).toBe('Não abre?\nx: 1')
-    expect(gmail('s', 'é'.repeat(4000), 'ana@example.com')).toBeNull()
-  })
-
-  it('asks Google for the account when the app is not signed in', () => {
-    const url = new URL(gmail('a & b', 'Não abre?\nx: 1', null)!)
+  it('opens in Gmail with the same address, subject and text, once Google asks for the account', () => {
+    const url = new URL(gmail('a & b', 'Não abre?\nx: 1+1')!)
     expect(url.origin + url.pathname).toBe('https://accounts.google.com/AccountChooser')
     expect([...url.searchParams.keys()]).toEqual(['service', 'continue'])
     const message = new URL(url.searchParams.get('continue')!)
     expect(message.origin + message.pathname).toBe('https://mail.google.com/mail/')
-    expect(message.searchParams.has('authuser')).toBe(false)
+    expect([...message.searchParams.keys()]).toEqual(['view', 'fs', 'to', 'su', 'body'])
     expect(message.searchParams.get('to')).toBe(SUPPORT)
     expect(message.searchParams.get('su')).toBe('a & b')
-    expect(message.searchParams.get('body')).toBe('Não abre?\nx: 1')
+    expect(message.searchParams.get('body')).toBe('Não abre?\nx: 1+1')
   })
 
-  it('measures the whole address, which is longer when Google asks', () => {
-    const body = 'é'.repeat(900)
-    expect(gmail('s', body, 'ana@example.com')).not.toBeNull()
-    expect(gmail('s', body, null)).toBeNull()
+  it('measures the whole address, where the text is encoded twice', () => {
+    expect(gmail('s', 'é'.repeat(500))).not.toBeNull()
+    expect(gmail('s', 'é'.repeat(900))).toBeNull()
   })
 
   it('leaves the details out when asked', () => {

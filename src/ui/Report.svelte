@@ -37,10 +37,7 @@
     }
   }
 
-  /** Only Gmail is told the account: it is not in the report. */
-  const inGmail = (subject: string, body: string) => gmail(subject, body, app.connected ? app.account : null)
-
-  async function email(address: typeof mailto) {
+  async function email(address: typeof gmail) {
     said = ''
     let url = address(subject, body)
     if (!url) {
@@ -49,7 +46,7 @@
       said = t('The report is long, so it was copied. Paste it into the email.')
       url = address(subject, t('(Paste the report here.)'))!
     }
-    if (address === inGmail) window.open(url, '_blank', 'noopener')
+    if (address === gmail) window.open(url, '_blank', 'noopener')
     else location.href = url
   }
 </script>
@@ -80,7 +77,7 @@
     <div class="row end">
       <button class="btn" onclick={() => dialog?.close()}>{t('Close')}</button>
       <button class="btn" onclick={() => email(mailto)} disabled={!message.trim()}>{t('Other email app')}</button>
-      <button class="btn primary" onclick={() => email(inGmail)} disabled={!message.trim()}>{t('Open in Gmail')}</button>
+      <button class="btn primary" onclick={() => email(gmail)} disabled={!message.trim()}>{t('Open in Gmail')}</button>
     </div>
   </div>
 </dialog>

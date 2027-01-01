@@ -427,9 +427,9 @@ Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secç�
 - **Rodapé** só com a assinatura. Durante a configuração não há Definições: a assinatura abre o "Sobre", que aí também tem "Reportar um problema".
 - A imagem (`public/xkyriver.webp`) não está abrangida pela licença do código; o README di-lo.
 
-## 30. O Gmail certo ao reportar um problema (01/01/2027)
+## 30. Escolher a conta do Gmail ao reportar um problema (01/01/2027)
 
 Decisão do proprietário, nas convenções (secção 7). Na versão 1.4.1, **por publicar**.
 
-- "Abrir no Gmail" abre na conta Google com que a app está ligada: o endereço vai em `authuser`, só nesse link e nunca nos detalhes técnicos. Sem sessão, a Google pergunta que conta usar.
-- O limite de comprimento mede o endereço completo; com a pergunta da Google, o texto é codificado duas vezes e cabe menos.
+- "Abrir no Gmail" passa sempre pela pergunta da Google sobre que conta usar. Antes abria na primeira conta com sessão no navegador. A XkyHold não guarda endereços em nenhum servidor, por isso tanto faz de que conta vem o email.
+- O limite de comprimento mede o endereço completo; o texto é codificado duas vezes e cabe menos.

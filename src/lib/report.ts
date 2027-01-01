@@ -76,13 +76,12 @@ export const compose = (message: string, technical: string | null): string =>
 
 /**
  * The address of a new Gmail message with the report, or null when it is too
- * long for one. It opens in the account XkyHold is signed in to; with none,
- * Google asks which one to use. Gmail alone would take the one signed in first.
+ * long for one. Google first asks which account to use: Gmail alone would
+ * take the one signed in first.
  */
-export function gmail(subject: string, body: string, account: string | null): string | null {
-  const user = account ? `authuser=${encodeURIComponent(account)}&` : ''
-  const message = `https://mail.google.com/mail/?${user}view=cm&fs=1&to=${encodeURIComponent(SUPPORT)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  const url = account ? message : `https://accounts.google.com/AccountChooser?service=mail&continue=${encodeURIComponent(message)}`
+export function gmail(subject: string, body: string): string | null {
+  const message = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  const url = `https://accounts.google.com/AccountChooser?service=mail&continue=${encodeURIComponent(message)}`
   return url.length <= MAX_GMAIL ? url : null
 }
 
