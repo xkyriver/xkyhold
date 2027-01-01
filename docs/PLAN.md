@@ -406,7 +406,7 @@ Decisão do proprietário, escrita nas convenções das apps XKYRIVER. Mudou na 
 
 ## 28. Conformidade com as convenções das apps XKYRIVER (31/12/2026)
 
-Correções autorizadas pelo proprietário. Estão na versão 1.3.0, **por publicar**. O que fica diferente das convenções, e porquê, está em `docs/DECISIONS.md`.
+Correções autorizadas pelo proprietário. Estão na versão 1.3.0, publicada a 01/01/2027 pelo agente, com o "sim" do proprietário (etiqueta `v1.3.0` em `ba9e4b8`). Visto no site: páginas, redireções, nome do responsável, aviso de novidades e ficheiros iguais aos da build. O que fica diferente das convenções, e porquê, está em `docs/DECISIONS.md`.
 
 - **Novidades:** lista em Definições → Ajuda (`src/lib/news.ts`, `src/ui/WhatsNew.svelte`) e um aviso, uma vez por versão e por navegador (`xkyhold.newsSeen`). Aberta pelo aviso, a janela mostra só o que falta ver, com "Ver todas"; pelas Definições, a lista completa. Abrir ou fechar o aviso marca a versão como vista. Quem é novo não o vê; quem não tem versão guardada vê só a atual; uma correção não avisa. "Remover deste navegador" também apaga esta marca.
 - **`CHANGELOG.md`**, com um teste que o compara com a versão e com as novidades. Depois de publicar, `scripts/tag.mjs` marca o commit com `vX.Y.Z`; enviar a etiqueta para o GitHub é à parte. As versões até à 1.2.9 não têm etiqueta.
@@ -419,7 +419,7 @@ Correções autorizadas pelo proprietário. Estão na versão 1.3.0, **por publi
 
 ## 29. Terminar sessão e Sobre (01/01/2027)
 
-Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secções 6 e 11). Na versão 1.4.0, **por publicar**, num ramo à parte para não mudar a 1.3.0.
+Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secções 6 e 11). Na versão 1.4.0, **por publicar**.
 
 - **"Terminar sessão da Google"** no fundo das Definições, fora dos grupos, só com sessão iniciada e desativado durante uma tarefa. Saiu do ecrã "Google Drive"; continua no menu da conta.
 - **"Sobre"** no grupo Ajuda, em vez de "Versão": o que a app faz, versão e data (do `CHANGELOG.md`), atualizar, a apresentação do xkyriver (`src/ui/MadeBy.svelte`, igual nas três apps) e as ligações.
