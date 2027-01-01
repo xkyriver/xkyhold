@@ -282,7 +282,6 @@ export const ptPT: Record<string, string> = {
   'Remove from this browser': 'Remover deste navegador',
   'Your backup stays in Google Drive.': 'A tua cópia continua no Google Drive.',
   'By email, and you see everything it has.': 'Por email, e vês tudo o que leva.',
-  'Version': 'Versão',
   'Remind me to back up': 'Lembrar-me de fazer cópia',
   Never: 'Nunca',
   'Every day': 'Todos os dias',
@@ -293,7 +292,7 @@ export const ptPT: Record<string, string> = {
   'At least a year': 'Pelo menos um ano',
   'At least {n} months': 'Pelo menos {n} meses',
   'Google Drive': 'Google Drive',
-  'Sign out of Google': 'Terminar sessão no Google',
+  'Sign out of Google': 'Terminar sessão da Google',
   'Change password': 'Alterar palavra-passe',
   'Current password': 'Palavra-passe atual',
   'New password': 'Nova palavra-passe',
@@ -365,6 +364,12 @@ export const ptPT: Record<string, string> = {
   'Open in Gmail': 'Abrir no Gmail',
   'Other email app': 'Outro programa de email',
   'Help': 'Ajuda',
+  'About': 'Sobre',
+  'Version {v}': 'Versão {v}',
+  'Version {v} is available': 'A versão {v} está disponível',
+  'Published on {date}': 'Publicada a {date}',
+  'XkyHold backs up the folders you choose to your own Google Drive, encrypted in your browser.':
+    'O XkyHold guarda cópias das pastas que escolheres no teu Google Drive, encriptadas no teu navegador.',
   'Close': 'Fechar',
 
   // What's new

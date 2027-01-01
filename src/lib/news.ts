@@ -14,6 +14,17 @@ export interface News {
 
 export const NEWS: News[] = [
   {
+    version: '1.4.0',
+    date: '01/01/2027',
+    items: [
+      { en: '“Sign out of Google” is at the bottom of Settings.', 'pt-PT': '“Terminar sessão da Google” está no fundo das Definições.' },
+      {
+        en: 'About, in Settings, says who makes XkyHold, and has the privacy, terms and source code links.',
+        'pt-PT': 'Sobre, nas Definições, diz quem faz o XkyHold e tem as ligações para a privacidade, os termos e o código-fonte.',
+      },
+    ],
+  },
+  {
     version: '1.3.0',
     date: '31/12/2026',
     items: [

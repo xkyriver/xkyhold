@@ -416,3 +416,13 @@ Correções autorizadas pelo proprietário. Estão na versão 1.3.0, **por publi
 - Visto na build de produção, em local: endereços e redireções, aviso e lista em português no telemóvel, segunda abertura sem aviso, primeira utilização sem aviso, páginas legais e rodapés.
 
 **Textos legais, aprovados pelo proprietário a 31/12/2026:** responsável, quem entrega o site, porquê e durante quanto tempo, 12 meses para apagar os emails de problemas, direitos, alterações e a marca das novidades, na privacidade; uso justo, nos termos. O nome do responsável vem de `XKYHOLD_CONTROLLER` em `.env.local`, e `npm run deploy` recusa sem ele. O relatório de problemas passa a dizer se a app está instalada e se há ligação.
+
+## 29. Terminar sessão e Sobre (01/01/2027)
+
+Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secções 6 e 11). Na versão 1.4.0, **por publicar**, num ramo à parte para não mudar a 1.3.0.
+
+- **"Terminar sessão da Google"** no fundo das Definições, fora dos grupos, só com sessão iniciada e desativado durante uma tarefa. Saiu do ecrã "Google Drive"; continua no menu da conta.
+- **"Sobre"** no grupo Ajuda, em vez de "Versão": o que a app faz, versão e data (do `CHANGELOG.md`), atualizar, a apresentação do xkyriver (`src/ui/MadeBy.svelte`, igual nas três apps) e as ligações.
+- Visto no navegador com dados inventados: telemóvel em português e inglês, "Sobre" nas Definições e durante a configuração, novidades, o botão no fundo (desativado enquanto a cópia abre) e ausente sem sessão. Por ver: terminar a sessão com uma conta Google a sério.
+- **Rodapé** só com a assinatura. Durante a configuração não há Definições: a assinatura abre o "Sobre", que aí também tem "Reportar um problema".
+- A imagem (`public/xkyriver.webp`) não está abrangida pela licença do código; o README di-lo.

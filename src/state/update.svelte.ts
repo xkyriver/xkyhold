@@ -19,7 +19,7 @@ export const update = $state({
   waiting: false,
   build: null as string | null,
   version: null as string | null,
-  /** A newer build is deployed, set aside or not: the footer says so. */
+  /** A newer build is deployed, set aside or not: Settings says so. */
   newer: false,
 })
 
