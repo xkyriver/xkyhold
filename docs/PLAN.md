@@ -426,3 +426,10 @@ Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secç�
 - Visto no navegador com dados inventados: telemóvel em português e inglês, "Sobre" nas Definições e durante a configuração, novidades, o botão no fundo (desativado enquanto a cópia abre) e ausente sem sessão. Por ver: terminar a sessão com uma conta Google a sério.
 - **Rodapé** só com a assinatura. Durante a configuração não há Definições: a assinatura abre o "Sobre", que aí também tem "Reportar um problema".
 - A imagem (`public/xkyriver.webp`) não está abrangida pela licença do código; o README di-lo.
+
+## 30. O Gmail certo ao reportar um problema (01/01/2027)
+
+Decisão do proprietário, nas convenções (secção 7). Na versão 1.4.1, **por publicar**.
+
+- "Abrir no Gmail" abre na conta Google com que a app está ligada: o endereço vai em `authuser`, só nesse link e nunca nos detalhes técnicos. Sem sessão, a Google pergunta que conta usar.
+- O limite de comprimento mede o endereço completo; com a pergunta da Google, o texto é codificado duas vezes e cabe menos.

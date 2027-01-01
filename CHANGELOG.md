@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`: minor for something new, patch for fixes.
 
+## 1.4.1 (2027-01-01)
+
+- "Open in Gmail", when reporting a problem, opens in the Google account XkyHold is signed in to. When it is not signed in, Google asks which account to use
+
 ## 1.4.0 (2027-01-01)
 
 - "Sign out of Google" is at the bottom of Settings, in sight. It is still in the account menu
