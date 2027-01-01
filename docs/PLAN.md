@@ -419,7 +419,7 @@ Correções autorizadas pelo proprietário. Estão na versão 1.3.0, publicada a
 
 ## 29. Terminar sessão e Sobre (01/01/2027)
 
-Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secções 6 e 11). Na versão 1.4.0, **por publicar**.
+Decisões do proprietário para todas as apps XKYRIVER, nas convenções (secções 6 e 11). Na versão 1.4.0, publicada a 01/01/2027 pelo agente, com o "sim" do proprietário (etiqueta `v1.4.0` em `6c0dd5f`).
 
 - **"Terminar sessão da Google"** no fundo das Definições, fora dos grupos, só com sessão iniciada e desativado durante uma tarefa. Saiu do ecrã "Google Drive"; continua no menu da conta.
 - **"Sobre"** no grupo Ajuda, em vez de "Versão": o que a app faz, versão e data (do `CHANGELOG.md`), atualizar, a apresentação do xkyriver (`src/ui/MadeBy.svelte`, igual nas três apps) e as ligações.
