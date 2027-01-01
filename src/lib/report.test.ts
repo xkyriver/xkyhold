@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AuthError } from '../auth/google'
 import { EngineError } from '../engine/errors'
-import { clearProblems, compose, details, gmail, mailto, noteProblem, problemKind, SUPPORT } from './report'
+import { clearProblems, compose, details, gmail, gmailApp, mailto, noteProblem, problemKind, SUPPORT } from './report'
 
 const context = {
   version: '1.2.0',
@@ -75,6 +75,23 @@ describe('the email', () => {
   it('measures the whole address, where the text is encoded twice', () => {
     expect(gmail('s', 'é'.repeat(500))).not.toBeNull()
     expect(gmail('s', 'é'.repeat(900))).toBeNull()
+  })
+
+  it('opens in the Gmail app on an iPhone, and in the mail app on Android', () => {
+    const body = 'Não abre & pára?\nx: 1+1'
+    const url = gmailApp('a & b', body, 'ios')!
+    expect(url).toMatch(/^googlegmail:\/\/\/co\?to=/)
+    const sent = new URLSearchParams(url.slice(url.indexOf('?')))
+    expect([...sent]).toEqual([['to', SUPPORT], ['subject', 'a & b'], ['body', body.replace('\n', '\r\n')]])
+    expect(gmailApp('a & b', body, 'android')).toBe(mailto('a & b', body))
+  })
+
+  it('measures the whole address on a phone too', () => {
+    for (const device of ['ios', 'android'] as const) {
+      let n = 1700
+      while (gmailApp('s', 'a'.repeat(n + 1), device)) n++
+      expect(gmailApp('s', 'a'.repeat(n), device)).toHaveLength(1900)
+    }
   })
 
   it('leaves the details out when asked', () => {

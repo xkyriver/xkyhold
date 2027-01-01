@@ -1,6 +1,7 @@
 <script lang="ts">
   import { i18n, t } from '../lib/i18n.svelte'
-  import { compose, details, gmail, mailto, SUPPORT } from '../lib/report'
+  import { mobile } from '../lib/device'
+  import { compose, details, gmail, gmailApp, mailto, SUPPORT } from '../lib/report'
   import { app, caps } from '../state/app.svelte'
 
   let { close }: { close: () => void } = $props()
@@ -37,7 +38,10 @@
     }
   }
 
-  async function email(address: typeof gmail) {
+  const device = mobile(navigator)
+  const inGmail: typeof gmail = (s, b) => (device ? gmailApp(s, b, device) : gmail(s, b))
+
+  async function email(address: typeof gmail, tab = false) {
     said = ''
     let url = address(subject, body)
     if (!url) {
@@ -46,7 +50,7 @@
       said = t('The report is long, so it was copied. Paste it into the email.')
       url = address(subject, t('(Paste the report here.)'))!
     }
-    if (address === gmail) window.open(url, '_blank', 'noopener')
+    if (tab) window.open(url, '_blank', 'noopener')
     else location.href = url
   }
 </script>
@@ -77,7 +81,7 @@
     <div class="row end">
       <button class="btn" onclick={() => dialog?.close()}>{t('Close')}</button>
       <button class="btn" onclick={() => email(mailto)} disabled={!message.trim()}>{t('Other email app')}</button>
-      <button class="btn primary" onclick={() => email(gmail)} disabled={!message.trim()}>{t('Open in Gmail')}</button>
+      <button class="btn primary" onclick={() => email(inGmail, !device)} disabled={!message.trim()}>{t('Open in Gmail')}</button>
     </div>
   </div>
 </dialog>

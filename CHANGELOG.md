@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`: minor for something new, patch for fixes.
 
+## 1.4.2 (2027-01-01)
+
+- On an iPhone or iPad, "Open in Gmail", when reporting a problem, opens the Gmail app with the report written. Before, it showed only the inbox. On Android it opens the email app
+
 ## 1.4.1 (2027-01-01)
 
 - "Open in Gmail", when reporting a problem, asks which Google account to use. Before, it took the one signed in first

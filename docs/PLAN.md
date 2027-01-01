@@ -433,3 +433,10 @@ Decisão do proprietário, nas convenções (secção 7). Na versão 1.4.1, publ
 
 - "Abrir no Gmail" passa sempre pela pergunta da Google sobre que conta usar. Antes abria na primeira conta com sessão no navegador. A XkyHold não guarda endereços em nenhum servidor, por isso tanto faz de que conta vem o email.
 - O limite de comprimento mede o endereço completo; o texto é codificado duas vezes e cabe menos.
+
+## 31. "Abrir no Gmail" no telemóvel (01/01/2027)
+
+Na versão 1.4.2, **por publicar**. Regra nas convenções (secção 7); defeito visto e solução testada pelo proprietário num iPhone, na XkyTick.
+
+- No iPhone, a página do Gmail mostrava só a caixa de entrada, sem o relatório. Agora abre a app do Gmail (`googlegmail:///co`, um endereço que a Google não documenta). No Android abre a app de email (`mailto:`).
+- No computador nada muda. Por testar num Android real.
